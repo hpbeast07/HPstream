@@ -1154,22 +1154,6 @@
       ${heroSectionHTML()}
 
       <main class="home-content">
-        <!-- Telegram CTA Banner -->
-        <section class="telegram-home-cta reveal" aria-label="Telegram Channel">
-          <div class="telegram-cta-left">
-            <div class="telegram-icon-circle">${ic.telegram}</div>
-            <div class="telegram-cta-text">
-              <h3>Join our Telegram</h3>
-              <p>Get instant updates, new releases &amp; requests</p>
-            </div>
-          </div>
-          <span class="telegram-watermark" aria-hidden="true">${ic.telegram}</span>
-          <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="telegram-join-btn">
-            <span>Join Channel</span>
-            ${ic.chevR}
-          </a>
-        </section>
-
         <!-- Featured Selections -->
         ${railModuleHTML({
           id: 'rail-featured',
@@ -1433,6 +1417,8 @@
         const supaUrl = await getStreamUrl(item, season, epNum);
         if (supaUrl && document.getElementById('hp-player-iframe')) {
           document.getElementById('hp-player-iframe').src = supaUrl;
+          const rawBtn = document.getElementById('hp-open-raw-stream');
+          if (rawBtn) rawBtn.href = supaUrl;
           return;
         }
       } catch {}
@@ -1450,7 +1436,11 @@
             </button>
             <h1 class="section-title">${esc(item.title)} ${item.type === 'series' ? `<span style="color:var(--muted);font-weight:400;font-size:16px;">· S${String(season).padStart(2, '0')} E${String(epNum).padStart(2, '0')}</span>` : ''}</h1>
           </div>
-          <div style="display:flex;gap:8px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="${esc(fallbackUrl || '#')}" target="_blank" rel="noopener noreferrer" class="button-light" id="hp-open-raw-stream">
+              ${ic.playOutline}
+              <span>Open Stream in New Tab</span>
+            </a>
             <button type="button" class="button-glass" data-action="toggle-watchlist" data-id="${item.id}">
               <span>${state.watchlist.has(item.id) ? 'Saved in My List' : '+ Add to My List'}</span>
             </button>
@@ -1591,7 +1581,7 @@
     if (!mr) return;
     mr.innerHTML = `
       <div class="cinema-modal-backdrop" data-action="close-modal">
-        <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search HPstream" onclick="event.stopPropagation()">
+        <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search HPstream">
           <div class="search-input-row">
             ${ic.search}
             <input type="search" id="hp-search-input" placeholder="Search movies, series, genres, cast..." autofocus>
@@ -1662,7 +1652,7 @@
     if (!item || !item.youtubeTrailer || !tr) return;
     tr.innerHTML = `
       <div class="cinema-modal-backdrop" data-action="close-modal">
-        <div class="search-dialog" style="max-width:900px;padding:14px;" onclick="event.stopPropagation()">
+        <div class="search-dialog" style="max-width:900px;padding:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
             <span style="font-weight:600;color:#fff;">${esc(item.title)} — Official Trailer</span>
             <button type="button" class="icon-button" data-action="close-modal" aria-label="Close trailer">${ic.close}</button>
@@ -1687,7 +1677,7 @@
 
     mr.innerHTML = `
       <div class="cinema-modal-backdrop" data-action="close-modal">
-        <div class="search-dialog" style="max-width:520px;" onclick="event.stopPropagation()">
+        <div class="search-dialog" style="max-width:520px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
             <h3 style="margin:0;font-size:18px;color:#fff;">${esc(copy.title)}</h3>
             <button type="button" class="icon-button" data-action="close-modal" aria-label="Close">${ic.close}</button>
@@ -1845,12 +1835,20 @@
       case 'open-detail':
         navigate('detail', { id });
         break;
-      case 'go-watch':
-        navigate('watch', { id, season: 1, ep: 1 });
+      case 'go-watch': {
+        const url = `${window.location.origin}${window.location.pathname}#watch/${encodeURIComponent(id)}/1/1`;
+        const win = window.open(url, '_blank', 'noopener,noreferrer');
+        if (!win) navigate('watch', { id, season: 1, ep: 1 });
         break;
-      case 'go-watch-ep':
-        navigate('watch', { id, season: Number(el.dataset.season) || 1, ep: Number(el.dataset.ep) || 1 });
+      }
+      case 'go-watch-ep': {
+        const sNum = Number(el.dataset.season) || 1;
+        const eNum = Number(el.dataset.ep) || 1;
+        const url = `${window.location.origin}${window.location.pathname}#watch/${encodeURIComponent(id)}/${sNum}/${eNum}`;
+        const win = window.open(url, '_blank', 'noopener,noreferrer');
+        if (!win) navigate('watch', { id, season: sNum, ep: eNum });
         break;
+      }
       case 'switch-season':
         navigate('detail', { id, season: Number(el.dataset.season) || 1 });
         break;
@@ -1926,6 +1924,7 @@
         openPolicyModal(val);
         break;
       case 'close-modal':
+        if (el.classList.contains('cinema-modal-backdrop') && e.target !== el) return;
         closeModals();
         break;
       case 'open-mobile-nav':
@@ -1958,9 +1957,39 @@
   });
 
   /* ============================================================
-     BOOT
+     BOOT & HASH ROUTING (FOR NEW-TAB WATCH)
      ============================================================ */
-  render();
+  async function handleInitialHash() {
+    const h = window.location.hash || '';
+    if (h.startsWith('#watch/')) {
+      const parts = h.slice(7).split('/');
+      const id = decodeURIComponent(parts[0] || '');
+      const season = Number(parts[1]) || 1;
+      const epNum = Number(parts[2]) || 1;
+
+      if (id && !byId[id] && (id.startsWith('movie-') || id.startsWith('tv-'))) {
+        const isTv = id.startsWith('tv-');
+        const tmdbId = id.replace(/^(movie|tv)-/, '');
+        try {
+          const data = await tmdbRequest(isTv ? 'tv' : 'movie', { id: tmdbId });
+          const converted = convertTMDBTitle(data, isTv ? 'series' : 'movie');
+          TITLES.unshift(converted);
+          rebuildIndex();
+        } catch {}
+      }
+
+      if (id && byId[id]) {
+        state.view = 'watch';
+        state.params = { id, season, ep: epNum };
+        render();
+        if (byId[id].type === 'series') hydrateSeriesSeasons(byId[id]);
+        return;
+      }
+    }
+    render();
+  }
+
+  handleInitialHash();
   resetHeroTimer();
   loadHPStreamTMDB();
 })();
