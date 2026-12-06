@@ -1,40 +1,121 @@
 /* ============================================================
-   HPSTREAM — Next-Gen 3D Movie Streaming Web Engine
-   Clean Architecture, Fast Loading, Bug-Free, Real 3D Interactivity
+   HPstream — Cinema Streaming Web Application
    ============================================================ */
 
 (() => {
   'use strict';
 
   /* ============================================================
-     GENRES & CATEGORIES CONFIGURATION
+     SVG ICONS
      ============================================================ */
-  const GENRES = [
-    { name: 'Action', c1: '#3a0d12', c2: '#8a1a26', img: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600&auto=format&fit=crop&q=80' },
-    { name: 'Adventure', c1: '#0d2b3a', c2: '#15607f', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&auto=format&fit=crop&q=80' },
-    { name: 'Comedy', c1: '#3a2b0d', c2: '#8a6614', img: 'https://images.unsplash.com/photo-1514306191717-452ec28c7814?w=600&auto=format&fit=crop&q=80' },
-    { name: 'Drama', c1: '#190f2e', c2: '#3f2166', img: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=600&auto=format&fit=crop&q=80' },
-    { name: 'Horror', c1: '#0a0a0a', c2: '#33090c', img: 'https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=600&auto=format&fit=crop&q=80' },
-    { name: 'Thriller', c1: '#0d1a2b', c2: '#1f4066', img: 'https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=600&auto=format&fit=crop&q=80' },
-    { name: 'Romance', c1: '#3a0d24', c2: '#8a1458', img: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600&auto=format&fit=crop&q=80' },
-    { name: 'Sci-Fi', c1: '#0d2b2b', c2: '#146666', img: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&auto=format&fit=crop&q=80' },
-    { name: 'Fantasy', c1: '#1f0d3a', c2: '#521c8a', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&auto=format&fit=crop&q=80' },
-    { name: 'Animation', c1: '#0d3a2b', c2: '#158a5f', img: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=600&auto=format&fit=crop&q=80' },
-    { name: 'Crime', c1: '#14141a', c2: '#40151b', img: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=600&auto=format&fit=crop&q=80' },
-    { name: 'Mystery', c1: '#10121e', c2: '#242b52', img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&auto=format&fit=crop&q=80' },
-    { name: 'Documentary', c1: '#1a1a1a', c2: '#3d372c', img: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=600&auto=format&fit=crop&q=80' }
+  const ic = {
+    search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+    bookmark: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`,
+    sliders: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="21" y2="21"/><line x1="4" x2="20" y1="14" y2="14"/><line x1="4" x2="20" y1="7" y2="7"/><circle cx="9" cy="14" r="2" fill="#080a0d"/><circle cx="15" cy="7" r="2" fill="#080a0d"/><circle cx="12" cy="21" r="2" fill="#080a0d"/></svg>`,
+    menu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>`,
+    close: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
+    chevD: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`,
+    chevL: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`,
+    chevR: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`,
+    play: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5L7 4.5z"/></svg>`,
+    playOutline: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
+    info: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>`,
+    plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
+    check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
+    telegram: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>`
+  };
+
+  /* ============================================================
+     NAVIGATION & NETWORKS CONFIGURATION
+     ============================================================ */
+  const NAV_MENUS = [
+    { key: 'home', label: 'Home', action: 'go-home' },
+    {
+      key: 'genre',
+      label: 'Genre',
+      cols: 4,
+      items: [
+        'Action', 'Adventure', 'Animation', 'Comedy',
+        'Crime', 'Documentary', 'Drama', 'Family',
+        'Fantasy', 'Horror', 'Mystery', 'Romance',
+        'Sci-Fi', 'Thriller', 'War'
+      ].map(g => ({ label: g, action: 'browse-genre', val: g }))
+    },
+    {
+      key: 'category',
+      label: 'Category',
+      cols: 1,
+      items: [
+        { label: 'Hollywood', action: 'browse-cat', val: 'hollywood' },
+        { label: 'Bollywood', action: 'browse-cat', val: 'bollywood' },
+        { label: 'Anime', action: 'browse-cat', val: 'anime' },
+        { label: 'K-Drama', action: 'browse-cat', val: 'kdrama' },
+        { label: 'Web Series', action: 'browse-cat', val: 'webseries' }
+      ]
+    },
+    {
+      key: 'ott',
+      label: 'OTT',
+      cols: 2,
+      items: [
+        'Amazon Prime', 'Jio Hotstar', 'Jio OTT', 'K-drama',
+        'MX Player', 'Netflix', 'Sony Liv', 'Zee 5'
+      ].map(n => ({ label: n, action: 'browse-network', val: n }))
+    },
+    {
+      key: 'genz',
+      label: 'Gen Z',
+      cols: 2,
+      items: [
+        { label: 'Trending Now', action: 'browse-filter', val: 'trending' },
+        { label: 'New Releases', action: 'browse-filter', val: 'new' },
+        { label: '4K Ultra HD', action: 'browse-filter', val: '4k' },
+        { label: 'Sci-Fi & Cyber', action: 'browse-genre', val: 'Sci-Fi' },
+        { label: 'Anime Picks', action: 'browse-cat', val: 'anime' },
+        { label: 'K-Drama Hits', action: 'browse-cat', val: 'kdrama' },
+        { label: 'Crime & Mystery', action: 'browse-genre', val: 'Crime' },
+        { label: 'Top Rated', action: 'browse-filter', val: 'top' },
+        { label: 'All Movies', action: 'browse-type', val: 'movie' }
+      ]
+    },
+    {
+      key: 'collection',
+      label: 'Collection',
+      cols: 3,
+      items: [
+        { label: 'Featured Picks', action: 'browse-filter', val: 'featured' },
+        { label: 'Top Rated Movies', action: 'browse-type', val: 'movie' },
+        { label: 'Top Rated Series', action: 'browse-type', val: 'series' },
+        { label: '2026 Releases', action: 'browse-year', val: '2026' },
+        { label: '2025 Releases', action: 'browse-year', val: '2025' },
+        { label: 'Dual Audio', action: 'browse-filter', val: 'all' },
+        { label: 'Action Blockbusters', action: 'browse-genre', val: 'Action' },
+        { label: 'Thriller Nights', action: 'browse-genre', val: 'Thriller' },
+        { label: 'Romance Specials', action: 'browse-genre', val: 'Romance' }
+      ]
+    },
+    {
+      key: 'sos',
+      label: 'SOS',
+      cols: 1,
+      items: [
+        { label: 'Request Title', action: 'open-policy', val: 'contact' },
+        { label: 'Report Issue', action: 'open-policy', val: 'contact' },
+        { label: 'DMCA', action: 'open-policy', val: 'dmca' },
+        { label: 'Disclaimer', action: 'open-policy', val: 'disclaimer' }
+      ]
+    }
   ];
 
-  const gmap = {};
-  GENRES.forEach(g => { gmap[g.name] = g; });
-
-  const CATS = [
-    { key: 'all', label: 'All' },
-    { key: 'hollywood', label: 'Hollywood' },
-    { key: 'bollywood', label: 'Bollywood' },
-    { key: 'anime', label: 'Anime' },
-    { key: 'kdrama', label: 'K-Drama' },
-    { key: 'webseries', label: 'Web Series' }
+  const NETWORKS = [
+    { name: 'Amazon Prime', badge: '<span style="color:#00a8e1;font-weight:800;font-size:13px;letter-spacing:-0.3px;">prime video</span>' },
+    { name: 'Jio Hotstar', badge: '<span style="background:#fff;color:#0b1220;padding:3px 9px;border-radius:4px;font-size:11px;font-weight:800;">JioHotstar</span>' },
+    { name: 'Jio OTT', badge: '<span style="width:32px;height:32px;border-radius:50%;background:#0f3cc9;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;">Jio</span>' },
+    { name: 'K-drama', badge: '<span style="color:#f472b6;font-size:13px;font-weight:700;">♡ K-drama</span>' },
+    { name: 'MX Player', badge: '<span style="color:#ffffff;font-size:12px;font-weight:800;letter-spacing:0.3px;">▶ MXPLAYER</span>' },
+    { name: 'Netflix', badge: '<span style="color:#e50914;font-size:16px;font-weight:900;letter-spacing:1px;">NETFLIX</span>' },
+    { name: 'Sony Liv', badge: '<span style="background:linear-gradient(135deg,#f59e0b,#ec4899,#6366f1);color:#fff;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:800;">SONY liv</span>' },
+    { name: 'Zee 5', badge: '<span style="color:#ffffff;font-size:18px;font-weight:800;letter-spacing:-0.5px;">Z<span style="color:#a855f7;">5</span></span>' }
   ];
 
   function ep(n, title, dur, desc, still) {
@@ -42,15 +123,16 @@
   }
 
   /* ============================================================
-     CURATED HIGH-DEFINITION MASTER DATASET
+     CURATED CATALOG DATASET
      ============================================================ */
   const INITIAL_TITLES = [
     {
       id: 'midnight-horizon',
       title: 'Midnight Horizon',
-      tmdbId: '603', // Matrix example
+      tmdbId: '603',
       type: 'movie',
       category: 'hollywood',
+      network: 'Netflix',
       tagline: 'When the sun sets, the truth rises.',
       rating: 8.8,
       year: 2026,
@@ -58,24 +140,23 @@
       age: 'U/A 16+',
       languages: ['English', 'Hindi'],
       genres: ['Action', 'Thriller', 'Crime'],
-      quality: ['4K', 'HDR', '5.1'],
+      quality: ['4K', '1080p'],
       cast: ['Adrian Cole', 'Nina Marsh', 'Owen Blake', 'Priya Anand'],
       director: 'Marcus Feld',
       description: 'A disgraced detective has one night to stop a citywide blackout scheme before it swallows everything he has left to protect. As the power grid goes pitch black block by block, old debts and syndicate enforcers surface across neon-lit skyscrapers.',
-      poster: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=800&auto=format&fit=crop&q=85',
+      poster: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600&auto=format&fit=crop&q=85',
       backdrop: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=1600&auto=format&fit=crop&q=85',
-      youtubeTrailer: 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1',
+      youtubeTrailer: 'https://www.youtube.com/embed/vKQi3bBA1y8?autoplay=1',
       isTrending: true,
-      isNew: true,
-      trailerLen: '2:14',
-      teaserLen: '0:42'
+      isNew: true
     },
     {
       id: 'rangrezz',
       title: 'Rangrezz: Symphony of Fire',
-      tmdbId: '557', // Spider-man example
+      tmdbId: '557',
       type: 'movie',
       category: 'bollywood',
+      network: 'Amazon Prime',
       tagline: 'Every colour tells a story of rebellion and love.',
       rating: 8.6,
       year: 2026,
@@ -83,58 +164,45 @@
       age: 'U/A 13+',
       languages: ['Hindi', 'English', 'Tamil'],
       genres: ['Drama', 'Romance', 'Action'],
-      quality: ['4K', 'Dolby Atmos'],
+      quality: ['4K', '1080p'],
       cast: ['Aarav Malhotra', 'Simran Kapoor', 'Devika Rao', 'Pankaj Tripathi'],
       director: 'Kabir Suri',
       description: 'A master textile artisan in the blue lanes of old Jodhpur discovers an underground heritage smuggling ring backed by powerful royal oligarchs, igniting a fiery revolution to save the city\'s ancestral soul.',
-      poster: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&auto=format&fit=crop&q=85',
+      poster: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&auto=format&fit=crop&q=85',
       backdrop: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1600&auto=format&fit=crop&q=85',
       youtubeTrailer: 'https://www.youtube.com/embed/L_LUpnjgPso?autoplay=1',
       isTrending: true,
-      isNew: false,
-      trailerLen: '2:30',
-      teaserLen: '0:48'
+      isNew: true
     },
     {
       id: 'kage-no-kishi',
       title: 'Kage no Kishi: Shadow Knight',
-      tmdbId: '94605', // Anime example
+      tmdbId: '94605',
       type: 'series',
       category: 'anime',
+      network: 'Netflix',
       tagline: 'The Shadow Knight remembers every lost timeline.',
       rating: 9.1,
       year: 2026,
       age: 'U/A 16+',
       languages: ['Japanese', 'English', 'Hindi'],
       genres: ['Animation', 'Action', 'Fantasy', 'Sci-Fi'],
-      quality: ['4K', 'SUB', 'DUB'],
-      cast: ['Voice: Ren Katsuragi', 'Voice: Miu Fujita', 'Voice: Kenjiro Tsuda'],
+      quality: ['4K', '1080p'],
+      cast: ['Ren Katsuragi', 'Miu Fujita', 'Kenjiro Tsuda'],
       director: 'Studio Kurogane',
       description: 'A cursed swordsman bound to relive every fatal battle finds a temporal blade that retains memory across loops. In the neon-cyber feudal capital of Neo-Edo, he challenges immortal deities to preserve his fallen clan.',
-      poster: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=800&auto=format&fit=crop&q=85',
+      poster: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600&auto=format&fit=crop&q=85',
       backdrop: 'https://images.unsplash.com/photo-1563089145-599997674d42?w=1600&auto=format&fit=crop&q=85',
       youtubeTrailer: 'https://www.youtube.com/embed/1roy4o4tqQM?autoplay=1',
       isTrending: true,
       isNew: true,
-      trailerLen: '1:45',
-      teaserLen: '0:35',
       seasons: [
         {
           season: 1,
           episodes: [
-            ep(1, 'The First Loop: Blood & Petals', '24m', 'Kirei wakes on the rain-soaked battlefield for the forty-seventh time with a shattered blade.'),
-            ep(2, 'The Ashen Prince', '23m', 'A shadow merchant reveals the secret bloodline behind the Emperor\'s endless mechanical army.'),
-            ep(3, 'Blade of the Forgotten Gods', '25m', 'Kirei infiltrates the Grand Clocktower to recover the catalyst before midnight.'),
-            ep(4, 'Rain Over Kurogane', '24m', 'The orbital defense barrier is breached, unleashing catastrophic temporal rifts.'),
-            ep(5, 'The Unbroken Timeline', '26m', 'A pivotal choice rewrites fate, opening the gateway to the outer realm.')
-          ]
-        },
-        {
-          season: 2,
-          episodes: [
-            ep(1, 'The Waking Citadel', '24m', 'A rejuvenated kingdom awakens to a new menace from the cosmic horizon.'),
-            ep(2, 'Iron Court Intrigue', '23m', 'Political diplomacy proves deadlier than the edge of any temporal sword.'),
-            ep(3, 'The Singularity Oath', '25m', 'Kirei and Miu form an unyielding alliance to save the celestial core.')
+            ep(1, 'The First Loop: Blood & Petals', '24m', 'Kirei wakes on the rain-soaked battlefield for the forty-seventh time with a shattered blade.', 'https://images.unsplash.com/photo-1563089145-599997674d42?w=800&auto=format&fit=crop&q=80'),
+            ep(2, 'The Ashen Prince', '23m', 'A shadow merchant reveals the secret bloodline behind the Emperor\'s mechanical army.', 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=800&auto=format&fit=crop&q=80'),
+            ep(3, 'Blade of the Forgotten Gods', '25m', 'Kirei infiltrates the Grand Clocktower to recover the catalyst before midnight.', 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&auto=format&fit=crop&q=80')
           ]
         }
       ]
@@ -142,32 +210,31 @@
     {
       id: 'winter-sonata-redux',
       title: 'Winter Sonata Redux',
+      tmdbId: '93405',
       type: 'series',
       category: 'kdrama',
+      network: 'K-drama',
       tagline: 'Some melodies echo through decades of snow.',
       rating: 8.9,
       year: 2026,
       age: 'U/A 13+',
       languages: ['Korean', 'English', 'Hindi'],
       genres: ['Drama', 'Romance'],
-      quality: ['4K', 'Dolby Vision', 'SUB'],
+      quality: ['4K', '1080p'],
       cast: ['Ji-ho Baek', 'Soo-ah Lim', 'Tae-yang Moon', 'Han So-hee'],
       director: 'Han Seo-yeon',
       description: 'A world-renowned concert pianist returns to her snowbound alpine hometown after a decade of absence, discovering that her high school love now operates the mountain\'s oldest sanctuary inn.',
-      poster: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=800&auto=format&fit=crop&q=85',
+      poster: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600&auto=format&fit=crop&q=85',
       backdrop: 'https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?w=1600&auto=format&fit=crop&q=85',
       youtubeTrailer: 'https://www.youtube.com/embed/kJQP7kiw5Fk?autoplay=1',
       isTrending: true,
       isNew: false,
-      trailerLen: '1:50',
-      teaserLen: '0:38',
       seasons: [
         {
           season: 1,
           episodes: [
-            ep(1, 'First Snowfall in Pyeongchang', '62m', 'Soo-ah checks into Room 4 without recognizing the innkeeper who once wrote her first concerto.'),
-            ep(2, 'The Silent Piano in the Attic', '58m', 'An unfinished music sheet reveals secrets kept hidden during ten years of separation.'),
-            ep(3, 'The Blizzard of 2016', '60m', 'A historic snowstorm strands the travelers, forcing forgotten memories into the open.')
+            ep(1, 'First Snowfall in Pyeongchang', '62m', 'Soo-ah checks into Room 4 without recognizing the innkeeper who once wrote her first concerto.', 'https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?w=800&auto=format&fit=crop&q=80'),
+            ep(2, 'The Silent Piano in the Attic', '58m', 'An unfinished music sheet reveals secrets kept hidden during ten years of separation.', 'https://images.unsplash.com/photo-1514306191717-452ec28c7814?w=800&auto=format&fit=crop&q=80')
           ]
         }
       ]
@@ -175,32 +242,34 @@
     {
       id: 'velocity',
       title: 'Velocity: Chrono Surge',
+      tmdbId: '157336',
       type: 'movie',
       category: 'hollywood',
+      network: 'Amazon Prime',
       tagline: 'Outrun the clock before time runs out for humanity.',
       rating: 8.5,
       year: 2026,
       duration: '1h 58m',
       age: 'U/A 16+',
-      languages: ['English', 'Hindi', 'German'],
+      languages: ['English', 'Hindi'],
       genres: ['Sci-Fi', 'Action', 'Thriller'],
-      quality: ['4K', 'HDR10+'],
+      quality: ['4K', '1080p'],
       cast: ['Owen Blake', 'Rhea Sato', 'Tomas King'],
       director: 'Wren Achebe',
       description: 'In a futuristic metropolis where human lifespan is traded as digital currency, an elite underground runner intercepts a drive containing unlimited time credits.',
-      poster: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&auto=format&fit=crop&q=85',
+      poster: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&auto=format&fit=crop&q=85',
       backdrop: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1600&auto=format&fit=crop&q=85',
       youtubeTrailer: 'https://www.youtube.com/embed/yoPeAms42t4?autoplay=1',
       isTrending: true,
-      isNew: true,
-      trailerLen: '2:05',
-      teaserLen: '0:45'
+      isNew: true
     },
     {
       id: 'steel-requiem',
       title: 'Steel Requiem',
+      tmdbId: '245891',
       type: 'movie',
       category: 'hollywood',
+      network: 'Jio Hotstar',
       tagline: 'Loyalty has a price. Vengeance is priceless.',
       rating: 8.2,
       year: 2026,
@@ -208,46 +277,44 @@
       age: 'A 18+',
       languages: ['English', 'Hindi'],
       genres: ['Action', 'Crime', 'Thriller'],
-      quality: ['4K', 'HD'],
+      quality: ['4K', '1080p'],
       cast: ['Tomas King', 'Adrian Cole', 'Rhea Sato'],
       director: 'Ines Calder',
       description: 'A retired special operative is summoned back to the underworld when his former brotherhood orchestrates an international corporate takeover.',
-      poster: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=800&auto=format&fit=crop&q=85',
+      poster: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=600&auto=format&fit=crop&q=85',
       backdrop: 'https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=1600&auto=format&fit=crop&q=85',
       youtubeTrailer: 'https://www.youtube.com/embed/tgbNymZ7vqY?autoplay=1',
       isTrending: false,
-      isNew: true,
-      trailerLen: '2:10',
-      teaserLen: '0:40'
+      isNew: true
     },
     {
       id: 'seoul-undercover',
       title: 'Seoul Undercover',
+      tmdbId: '119051',
       type: 'series',
       category: 'kdrama',
+      network: 'K-drama',
       tagline: 'Trust no badge. The syndicate is everywhere.',
       rating: 8.7,
       year: 2025,
       age: 'U/A 16+',
       languages: ['Korean', 'English'],
       genres: ['Crime', 'Thriller', 'Mystery', 'Action'],
-      quality: ['4K', 'SUB'],
+      quality: ['4K', '1080p'],
       cast: ['Tae-yang Moon', 'Eun-ji Park', 'Ji-ho Baek'],
       director: 'Choi Min-jae',
       description: 'An undercover intelligence agent infiltrates an elite maritime syndicate just as internal affairs opens a treason investigation into her covert team.',
-      poster: 'https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=800&auto=format&fit=crop&q=85',
+      poster: 'https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=600&auto=format&fit=crop&q=85',
       backdrop: 'https://images.unsplash.com/photo-1514565131-fce0801e5785?w=1600&auto=format&fit=crop&q=85',
       youtubeTrailer: 'https://www.youtube.com/embed/L_LUpnjgPso?autoplay=1',
       isTrending: true,
       isNew: false,
-      trailerLen: '2:00',
-      teaserLen: '0:46',
       seasons: [
         {
           season: 1,
           episodes: [
-            ep(1, 'Infiltration Point', '55m', 'Eun-ji establishes her undercover identity inside the Port District hierarchy.'),
-            ep(2, 'The Double Ledger', '57m', 'A cryptographic key proves corruption within the Police Commissioner\'s inner circle.')
+            ep(1, 'Infiltration Point', '55m', 'Eun-ji establishes her undercover identity inside the Port District hierarchy.', 'https://images.unsplash.com/photo-1514565131-fce0801e5785?w=800&auto=format&fit=crop&q=80'),
+            ep(2, 'The Double Ledger', '57m', 'A cryptographic key proves corruption within the Police Commissioner\'s inner circle.', 'https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=800&auto=format&fit=crop&q=80')
           ]
         }
       ]
@@ -255,1665 +322,1087 @@
     {
       id: 'firewall',
       title: 'Firewall: Cyber Heist',
+      tmdbId: '66732',
       type: 'series',
       category: 'webseries',
+      network: 'Sony Liv',
       tagline: 'Every system has a zero-day exploit.',
       rating: 8.3,
       year: 2026,
       age: 'U/A 16+',
       languages: ['English', 'Hindi'],
       genres: ['Thriller', 'Crime', 'Sci-Fi'],
-      quality: ['4K', 'HD'],
+      quality: ['4K', '1080p'],
       cast: ['Priya Anand', 'Wren Achebe', 'Faisal Rhone'],
       director: 'Dana Okafor',
       description: 'A rogue security architect discovers an artificial intelligence backdoor implanted deep into global banking infrastructure.',
-      poster: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=85',
+      poster: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop&q=85',
       backdrop: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1600&auto=format&fit=crop&q=85',
       youtubeTrailer: 'https://www.youtube.com/embed/1roy4o4tqQM?autoplay=1',
       isTrending: true,
       isNew: true,
-      trailerLen: '1:40',
-      teaserLen: '0:32',
       seasons: [
         {
           season: 1,
           episodes: [
-            ep(1, 'Zero Day Protocol', '38m', 'Priya uncovers code that executes commands outside the central cloud.'),
-            ep(2, 'The Air Gap Defense', '36m', 'The team isolates a quantum server in an abandoned bunker.')
+            ep(1, 'Zero Day Protocol', '38m', 'Priya uncovers code that executes commands outside the central cloud.', 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&auto=format&fit=crop&q=80'),
+            ep(2, 'The Air Gap Defense', '36m', 'The team isolates a quantum server in an abandoned bunker.', 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=80')
           ]
         }
       ]
+    },
+    {
+      id: 'dexter-resurrection',
+      title: 'Dexter: Resurrection',
+      tmdbId: '1405',
+      type: 'series',
+      category: 'hollywood',
+      network: 'Jio Hotstar',
+      tagline: 'The Dark Passenger returns to New York.',
+      rating: 8.5,
+      year: 2025,
+      age: 'A 18+',
+      languages: ['English', 'Hindi'],
+      genres: ['Crime', 'Drama', 'Mystery'],
+      quality: ['1080p', '4K'],
+      cast: ['Michael C. Hall', 'David Zayas', 'Jack Alcott'],
+      director: 'Marcos Siega',
+      description: 'Set weeks after New Blood, Dexter Morgan chases a missing Harrison to New York City, where Captain Angel Batista is hot on their trail from way down south.',
+      poster: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=600&auto=format&fit=crop&q=85',
+      backdrop: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1600&auto=format&fit=crop&q=85',
+      youtubeTrailer: 'https://www.youtube.com/embed/vKQi3bBA1y8?autoplay=1',
+      isTrending: true,
+      isNew: true,
+      seasons: [
+        {
+          season: 1,
+          episodes: [
+            ep(1, 'A Beating Heart', '52m', 'Dexter awakens in an unfamiliar clinic and heads south toward Manhattan.', 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=800&auto=format&fit=crop&q=80'),
+            ep(2, 'Shadows of Iron Lake', '49m', 'Batista arrives in New York with a warrant that changes everything.', 'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800&auto=format&fit=crop&q=80')
+          ]
+        }
+      ]
+    },
+    {
+      id: 'punjab-heist',
+      title: 'The Great Punjab Robbery',
+      tmdbId: '27205',
+      type: 'movie',
+      category: 'bollywood',
+      network: 'Jio OTT',
+      tagline: 'One vault. Five misfits. Zero regrets.',
+      rating: 9.2,
+      year: 2026,
+      duration: '2h 14m',
+      age: 'U/A 13+',
+      languages: ['Hindi', 'Punjabi'],
+      genres: ['Comedy', 'Crime', 'Action'],
+      quality: ['4K', '1080p'],
+      cast: ['Diljit Dosanjh', 'Ammy Virk', 'Sonam Bajwa'],
+      director: 'Anurag Singh',
+      description: 'Five small-town dreamers plot the boldest bullion heist in Chandigarh history, only to discover the vault belongs to a rival syndicate.',
+      poster: 'https://images.unsplash.com/photo-1514306191717-452ec28c7814?w=600&auto=format&fit=crop&q=85',
+      backdrop: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1600&auto=format&fit=crop&q=85',
+      youtubeTrailer: 'https://www.youtube.com/embed/yoPeAms42t4?autoplay=1',
+      isTrending: true,
+      isNew: true
+    },
+    {
+      id: 'mayasabha',
+      title: 'Mayasabha: Hall of Illusion',
+      tmdbId: '155',
+      type: 'movie',
+      category: 'bollywood',
+      network: 'Zee 5',
+      tagline: 'Nothing inside the palace is what it seems.',
+      rating: 9.0,
+      year: 2026,
+      duration: '2h 25m',
+      age: 'U/A 16+',
+      languages: ['Hindi', 'Telugu', 'Tamil'],
+      genres: ['Mystery', 'Thriller', 'Drama'],
+      quality: ['4K', '1080p'],
+      cast: ['Manoj Bajpayee', 'Rakul Preet', 'Vijay Sethupathi'],
+      director: 'Rahi Anil Barve',
+      description: 'An investigative journalist enters a labyrinthine desert palace where every mirror hides a century-old political conspiracy.',
+      poster: 'https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=600&auto=format&fit=crop&q=85',
+      backdrop: 'https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=1600&auto=format&fit=crop&q=85',
+      youtubeTrailer: 'https://www.youtube.com/embed/tgbNymZ7vqY?autoplay=1',
+      isTrending: false,
+      isNew: true
+    },
+    {
+      id: 'operation-safed-sagar',
+      title: 'Operation Safed Sagar',
+      tmdbId: '87108',
+      type: 'series',
+      category: 'webseries',
+      network: 'MX Player',
+      tagline: 'High altitude. Higher stakes.',
+      rating: 8.8,
+      year: 2026,
+      age: 'U/A 16+',
+      languages: ['Hindi', 'English'],
+      genres: ['Action', 'War', 'Drama'],
+      quality: ['4K', '1080p'],
+      cast: ['Siddharth Malhotra', 'Jimmy Sheirgill', 'Nimrat Kaur'],
+      director: 'Neeraj Pandey',
+      description: 'Inspired by real-life high-altitude air operations, squadron pilots navigate impossible weather and radar locks to defend the northern ridge.',
+      poster: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=600&auto=format&fit=crop&q=85',
+      backdrop: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&auto=format&fit=crop&q=85',
+      youtubeTrailer: 'https://www.youtube.com/embed/L_LUpnjgPso?autoplay=1',
+      isTrending: true,
+      isNew: true,
+      seasons: [
+        {
+          season: 1,
+          episodes: [
+            ep(1, 'Thin Air', '46m', 'Squadron 17 receives emergency scramble orders at 18,000 feet.', 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&auto=format&fit=crop&q=80'),
+            ep(2, 'Night Sortie', '48m', 'Laser-guided strikes illuminate the glacial valley.', 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=800&auto=format&fit=crop&q=80')
+          ]
+        }
+      ]
+    },
+    {
+      id: 'dutton-ranch',
+      title: 'Dutton Ranch',
+      tmdbId: '73586',
+      type: 'series',
+      category: 'hollywood',
+      network: 'Amazon Prime',
+      tagline: 'Land is the only legacy worth fighting for.',
+      rating: 9.0,
+      year: 2026,
+      age: 'U/A 16+',
+      languages: ['English'],
+      genres: ['Drama', 'Action'],
+      quality: ['4K', '1080p'],
+      cast: ['Kelly Reilly', 'Cole Hauser', 'Luke Grimes'],
+      director: 'Taylor Sheridan',
+      description: 'As corporate developers close in on the Montana border, the next generation of ranchers fights to hold onto sixty thousand acres of untamed valley.',
+      poster: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600&auto=format&fit=crop&q=85',
+      backdrop: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1600&auto=format&fit=crop&q=85',
+      youtubeTrailer: 'https://www.youtube.com/embed/vKQi3bBA1y8?autoplay=1',
+      isTrending: false,
+      isNew: true,
+      seasons: [
+        {
+          season: 1,
+          episodes: [
+            ep(1, 'Borderline', '54m', 'A land dispute erupts at the north creek.', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&auto=format&fit=crop&q=80')
+          ]
+        }
+      ]
+    },
+    {
+      id: 'perfect-crown',
+      title: 'Perfect Crown',
+      tmdbId: '100088',
+      type: 'series',
+      category: 'kdrama',
+      network: 'Netflix',
+      tagline: 'Power wears a heavy jewel.',
+      rating: 8.9,
+      year: 2026,
+      age: 'U/A 13+',
+      languages: ['Korean', 'English', 'Hindi'],
+      genres: ['Drama', 'Romance'],
+      quality: ['4K', '1080p'],
+      cast: ['IU', 'Byeon Woo-seok', 'Noh Sang-hyun'],
+      director: 'Park Joon-hwa',
+      description: 'In a modern constitutional monarchy, a chaebol heiress and a reluctant prince enter a strategic marriage that turns into a battle for the throne.',
+      poster: 'https://images.unsplash.com/photo-1514565131-fce0801e5785?w=600&auto=format&fit=crop&q=85',
+      backdrop: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=1600&auto=format&fit=crop&q=85',
+      youtubeTrailer: 'https://www.youtube.com/embed/kJQP7kiw5Fk?autoplay=1',
+      isTrending: true,
+      isNew: true,
+      seasons: [
+        {
+          season: 1,
+          episodes: [
+            ep(1, 'The Royal Contract', '64m', 'A midnight press conference shocks the capital.', 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=800&auto=format&fit=crop&q=80')
+          ]
+        }
+      ]
+    },
+    {
+      id: 'aurora-protocol',
+      title: 'Aurora Protocol',
+      tmdbId: '299534',
+      type: 'movie',
+      category: 'hollywood',
+      network: 'Netflix',
+      tagline: 'Beyond the arctic circle lies the final signal.',
+      rating: 8.4,
+      year: 2025,
+      duration: '2h 04m',
+      age: 'U/A 13+',
+      languages: ['English', 'Hindi'],
+      genres: ['Sci-Fi', 'Mystery', 'Adventure'],
+      quality: ['4K', '1080p'],
+      cast: ['Rebecca Ferguson', 'Oscar Isaac', 'Dev Patel'],
+      director: 'Denis Villeneuve',
+      description: 'A deep-space listening outpost in Svalbard intercepts a repeating mathematical sequence coming from beneath the polar ice shelf.',
+      poster: 'https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?w=600&auto=format&fit=crop&q=85',
+      backdrop: 'https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?w=1600&auto=format&fit=crop&q=85',
+      youtubeTrailer: 'https://www.youtube.com/embed/yoPeAms42t4?autoplay=1',
+      isTrending: false,
+      isNew: false
+    },
+    {
+      id: 'neon-samurai',
+      title: 'Neon Samurai: Zero',
+      tmdbId: '37854',
+      type: 'movie',
+      category: 'anime',
+      network: 'Jio Hotstar',
+      tagline: 'Cut through the static.',
+      rating: 8.7,
+      year: 2025,
+      duration: '1h 52m',
+      age: 'U/A 16+',
+      languages: ['Japanese', 'English', 'Hindi'],
+      genres: ['Animation', 'Action', 'Sci-Fi'],
+      quality: ['4K', '1080p'],
+      cast: ['Kenjiro Tsuda', 'Saori Hayami'],
+      director: 'Shinichiro Watanabe',
+      description: 'In a flooded megacity powered by rogue AI, a lone cyber-ronin escorts a memory-wiped android across five syndicate districts.',
+      poster: 'https://images.unsplash.com/photo-1563089145-599997674d42?w=600&auto=format&fit=crop&q=85',
+      backdrop: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=1600&auto=format&fit=crop&q=85',
+      youtubeTrailer: 'https://www.youtube.com/embed/1roy4o4tqQM?autoplay=1',
+      isTrending: false,
+      isNew: true
     }
   ];
 
-  /* Active dataset & lookup */
-  let TITLES = [...INITIAL_TITLES];
+  const TITLES = [...INITIAL_TITLES];
   const byId = {};
-  function rebuildIndex() {
-    Object.keys(byId).forEach(k => delete byId[k]);
-    TITLES.forEach(t => { byId[t.id] = t; });
-  }
-  rebuildIndex();
-
-  function primaryGenreColor(item) {
-    const g = (item && item.genres && item.genres[0]) || 'Action';
-    return gmap[g] || GENRES[0];
-  }
+  TITLES.forEach(t => { byId[t.id] = t; });
 
   /* ============================================================
-     PERSISTENCE & STATE MANAGEMENT
+     EMBED SERVERS
      ============================================================ */
-  const STORAGE_KEYS = {
-    WATCHLIST: 'hpstream_watchlist_v2',
-    HISTORY: 'hpstream_history_v2',
-    USER: 'hpstream_user_v2'
+  const EMBED_SERVERS = {
+    vidsrc: {
+      name: 'VidSrc HD',
+      url: (item, season, epNum) => {
+        if (!item.tmdbId) return null;
+        return item.type === 'series'
+          ? `https://vidsrc.to/embed/tv/${item.tmdbId}/${season}/${epNum}`
+          : `https://vidsrc.to/embed/movie/${item.tmdbId}`;
+      }
+    },
+    embedsu: {
+      name: 'EmbedSu 4K',
+      url: (item, season, epNum) => {
+        if (!item.tmdbId) return null;
+        return item.type === 'series'
+          ? `https://embed.su/embed/tv/${item.tmdbId}/${season}/${epNum}`
+          : `https://embed.su/embed/movie/${item.tmdbId}`;
+      }
+    },
+    autoembed: {
+      name: 'AutoEmbed',
+      url: (item, season, epNum) => {
+        if (!item.tmdbId) return null;
+        return item.type === 'series'
+          ? `https://player.autoembed.cc/embed/tv/${item.tmdbId}/${season}/${epNum}`
+          : `https://player.autoembed.cc/embed/movie/${item.tmdbId}`;
+      }
+    },
+    multiembed: {
+      name: 'MultiEmbed',
+      url: (item, season, epNum) => {
+        if (!item.tmdbId) return null;
+        return item.type === 'series'
+          ? `https://multiembed.mov/?video_id=${item.tmdbId}&tmdb=1&s=${season}&e=${epNum}`
+          : `https://multiembed.mov/?video_id=${item.tmdbId}&tmdb=1`;
+      }
+    }
   };
 
-  function loadSavedWatchlist() {
+  /* ============================================================
+     PERSISTENCE & STATE
+     ============================================================ */
+  function loadWatchlist() {
     try {
-      const data = localStorage.getItem(STORAGE_KEYS.WATCHLIST);
-      return data ? new Set(JSON.parse(data)) : new Set(['seoul-undercover', 'midnight-horizon', 'kage-no-kishi']);
-    } catch {
-      return new Set(['seoul-undercover', 'midnight-horizon']);
-    }
+      const raw = localStorage.getItem('hpstream_watchlist');
+      return new Set(raw ? JSON.parse(raw) : []);
+    } catch { return new Set(); }
   }
 
   function saveWatchlist() {
     try {
-      localStorage.setItem(STORAGE_KEYS.WATCHLIST, JSON.stringify(Array.from(state.watchlist)));
-    } catch (e) {
-      console.warn('Watchlist storage failed:', e);
-    }
+      localStorage.setItem('hpstream_watchlist', JSON.stringify([...state.watchlist]));
+    } catch {}
   }
 
-  function loadSavedHistory() {
+  function loadHistory() {
     try {
-      const data = localStorage.getItem(STORAGE_KEYS.HISTORY);
-      return data ? JSON.parse(data) : [
-        { id: 'midnight-horizon', pct: 74, label: '1h 42m watched' },
-        { id: 'seoul-undercover', pct: 52, label: 'S1 · E2' },
-        { id: 'rangrezz', pct: 88, label: '2h 10m watched' },
-        { id: 'kage-no-kishi', pct: 35, label: 'S2 · E1' }
-      ];
-    } catch {
-      return [];
-    }
+      const raw = localStorage.getItem('hpstream_history');
+      return raw ? JSON.parse(raw) : [];
+    } catch { return []; }
   }
 
-  function saveHistoryItem(id, pct, label) {
+  function saveHistoryItem(id, label) {
     try {
-      const list = loadSavedHistory().filter(h => h.id !== id);
-      list.unshift({ id, pct: Math.min(100, Math.max(1, Math.round(pct))), label });
-      localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(list.slice(0, 12)));
-    } catch (e) {
-      console.warn('History storage failed:', e);
-    }
+      let list = loadHistory().filter(x => x.id !== id);
+      list.unshift({ id, label, ts: Date.now() });
+      list = list.slice(0, 20);
+      localStorage.setItem('hpstream_history', JSON.stringify(list));
+    } catch {}
   }
 
   const state = {
     view: 'home',
     params: {},
-    watchlist: loadSavedWatchlist(),
-    history: loadSavedHistory(),
-    isLoggedIn: !!localStorage.getItem(STORAGE_KEYS.USER),
     heroIndex: 0,
     heroTimer: null,
-    popularCat: 'hollywood',
-    playerPlaying: false,
-    playerPct: 15,
-    playerTimer: null,
-    activeFilters: {}
+    watchlist: loadWatchlist(),
+    activeServer: 'vidsrc',
+    openDropdown: null
   };
-
-  /* ============================================================
-     ICONS (OPTIMIZED SVG)
-     ============================================================ */
-  const ic = {
-    search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>`,
-    heart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6c-1.9-1.9-5-1.9-6.9 0L12 5.5l-1.9-1a4.9 4.9 0 0 0-6.9 6.9L12 20.3l8.8-8.9c1.9-1.9 1.9-5 0-6.9Z"/></svg>`,
-    user: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.6-4 5-6 8-6s6.4 2 8 6"/></svg>`,
-    play: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7L8 5Z"/></svg>`,
-    pause: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>`,
-    chevL: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>`,
-    chevR: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>`,
-    plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
-    check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
-    close: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>`,
-    star: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6.4 6.9.6-5.2 4.7 1.6 6.8L12 17.6l-6.2 3.4 1.6-6.8L2.2 9.5l6.9-.6L12 2.5Z"/></svg>`,
-    vol: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M17.5 8.5a5 5 0 0 1 0 7"/></svg>`,
-    expand: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>`,
-    gear: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>`,
-    share: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 3.9M15.4 6.6 8.6 10.5"/></svg>`,
-    filter: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg>`,
-    film: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M17 9h4M3 15h4M17 15h4"/></svg>`
-  };
-
-  function fmtRating(item) {
-    return `<span class="star">${ic.star}</span> ${item.rating || '8.5'}`;
-  }
 
   function esc(s) {
-    return (s || '').toString().replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]);
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function showToast(msg) {
+    const root = document.getElementById('toast-root');
+    if (!root) return;
+    let stack = root.querySelector('.toast-stack');
+    if (!stack) {
+      stack = document.createElement('div');
+      stack.className = 'toast-stack';
+      root.appendChild(stack);
+    }
+    const el = document.createElement('div');
+    el.className = 'toast-pill';
+    el.textContent = msg;
+    stack.appendChild(el);
+    setTimeout(() => { el.remove(); }, 2800);
   }
 
   /* ============================================================
-     3D CARD RENDERER WITH SPECULAR LIGHT GLARE
+     BRAND LOGO & HEADER
      ============================================================ */
-  function cardHTML(item) {
-    if (!item) return '';
-    const g = primaryGenreColor(item);
-    const isNew = item.isNew;
-    const is4K = (item.quality || []).includes('4K');
-    const catLabel = item.type === 'series' ? 'SERIES' : 'FILM';
-    const posterSrc = item.poster || g.img;
-
-    return `
-    <div class="card-3d-wrap" data-action="open-detail" data-id="${item.id}">
-      <div class="card-3d">
-        <div class="card-poster">
-          <div class="poster-art grain" style="background-image:url('${posterSrc}');"></div>
-          <div class="poster-vignette"></div>
-          <div class="poster-badges">
-            ${isNew ? '<span class="badge badge-new">NEW</span>' : ''}
-            ${is4K ? '<span class="badge badge-4k">4K</span>' : ''}
-            <span class="badge">${(item.quality && item.quality[0]) || 'HD'}</span>
-          </div>
-          <div class="poster-topinfo">
-            <div class="poster-cat">${catLabel}</div>
-          </div>
-          <div class="card-hover-overlay">
-            <div class="card-play">${ic.play}</div>
-          </div>
-          <div class="card-glare"></div>
-        </div>
-        <div class="card-meta">
-          <div class="card-title" title="${esc(item.title)}">${esc(item.title)}</div>
-          <div class="card-sub">
-            ${fmtRating(item)}
-            <span class="dot-sep"></span>
-            <span>${item.year || '2026'}</span>
-            <span class="dot-sep"></span>
-            <span>${item.type === 'series' ? 'Series' : 'Movie'}</span>
-          </div>
-        </div>
-      </div>
-    </div>`;
+  function brandLogoHTML() {
+    return `<span class="logo" aria-label="HPSTREAM">HPSTREAM<span class="dot">.</span></span>`;
   }
 
-  function progressCardHTML(cw) {
-    const item = byId[cw.id] || INITIAL_TITLES[0];
-    const posterSrc = item.poster || primaryGenreColor(item).img;
+  function headerHTML() {
+    const navItems = NAV_MENUS.map(menu => {
+      const isHomeActive = menu.key === 'home' && state.view === 'home';
+      const isOpen = state.openDropdown === menu.key;
+      if (!menu.items) {
+        return `
+          <li class="nav-item">
+            <button type="button" class="nav-pill-btn ${isHomeActive ? 'active' : ''}" data-action="${menu.action}">
+              ${esc(menu.label)}
+            </button>
+          </li>
+        `;
+      }
+      return `
+        <li class="nav-item ${isOpen ? 'open' : ''}">
+          <button type="button" class="nav-pill-btn ${isOpen ? 'open' : ''}" data-action="toggle-nav-dropdown" data-key="${menu.key}">
+            ${esc(menu.label)} ${ic.chevD}
+          </button>
+          <div class="nav-panel cols-${menu.cols || 2}">
+            <div class="nav-panel-grid">
+              ${menu.items.map(it => `
+                <button type="button" class="nav-panel-link" data-action="${it.action}" data-val="${esc(it.val)}">
+                  <span>${esc(it.label)}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </li>
+      `;
+    }).join('');
+
+    const wlCount = state.watchlist.size;
     return `
-    <div class="card-3d-wrap progress-card" data-action="open-detail" data-id="${item.id}">
-      <div class="card-3d">
-        <div class="card-poster">
-          <div class="poster-art grain" style="background-image:url('${posterSrc}');"></div>
-          <div class="poster-vignette"></div>
-          <div class="card-hover-overlay">
-            <div class="card-play">${ic.play}</div>
-          </div>
-          <div class="card-glare"></div>
+      <div class="header-inner">
+        <div class="header-left">
+          <button type="button" class="icon-button menu-trigger" data-action="open-mobile-nav" aria-label="Open menu">
+            ${ic.menu}
+          </button>
+          <a href="#home" data-action="go-home">${brandLogoHTML()}</a>
         </div>
-        <div class="card-meta">
-          <div class="card-title">${esc(item.title)}${cw.label ? ` · <span style="color:var(--text-faint);">${cw.label}</span>` : ''}</div>
-          <div class="progress-bar-wrap">
-            <div class="progress-bar-fill" style="width:${cw.pct}%"></div>
-          </div>
-          <div class="progress-pct">
-            <span>${cw.pct}% completed</span>
-            <span>${100 - cw.pct}% left</span>
-          </div>
-          <button class="btn btn-primary btn-sm continue-btn" data-action="go-watch" data-id="${item.id}">
-            ${ic.play} Resume
+
+        <nav class="desktop-navigation" aria-label="Primary">
+          <ul>${navItems}</ul>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="icon-button" data-action="open-search" aria-label="Search" title="Search (Ctrl+K)">
+            ${ic.search}
+          </button>
+          <button type="button" class="icon-button ${state.view === 'watchlist' ? 'active' : ''}" data-action="go-watchlist" aria-label="My List" title="My List">
+            ${ic.bookmark}
+            ${wlCount > 0 ? `<span class="icon-badge">${wlCount}</span>` : ''}
+          </button>
+          <button type="button" class="icon-button ${state.view === 'profile' ? 'active' : ''}" data-action="go-profile" aria-label="Settings" title="Settings">
+            ${ic.sliders}
           </button>
         </div>
       </div>
-    </div>`;
-  }
-
-  function railSection({ title, sub, items, seeAllAction, railId, cardFn }) {
-    const renderer = cardFn || cardHTML;
-    const safeItems = (items || []).filter(Boolean);
-    if (!safeItems.length) return '';
-
-    return `
-    <section class="section reveal in-view">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="disp section-title">${title}</h2>
-            ${sub ? `<div class="section-sub">${sub}</div>` : ''}
-          </div>
-          ${seeAllAction ? `<a class="seeall" data-action="${seeAllAction}">Explore All ${ic.chevR}</a>` : ''}
-        </div>
-        <div class="rail-wrap">
-          <button class="rail-arrow left" data-action="rail-scroll" data-target="${railId}" data-dir="-1" aria-label="scroll left">${ic.chevL}</button>
-          <div class="rail hide-scroll" id="${railId}">
-            ${safeItems.map(renderer).join('')}
-          </div>
-          <button class="rail-arrow right" data-action="rail-scroll" data-target="${railId}" data-dir="1" aria-label="scroll right">${ic.chevR}</button>
-        </div>
-      </div>
-    </section>`;
-  }
-
-  /* ============================================================
-     HEADER & NAVIGATION (3D FROSTED GLASS)
-     ============================================================ */
-  function headerHTML() {
-    const wl = state.watchlist.size;
-    const navLinks = [
-      { key: 'all', label: 'ALL' },
-      { key: 'hollywood', label: 'HOLLYWOOD' },
-      { key: 'bollywood', label: 'BOLLYWOOD' },
-      { key: 'anime', label: 'ANIME' },
-      { key: 'kdrama', label: 'K-DRAMA' },
-      { key: 'webseries', label: 'WEB SERIES' },
-      { key: 'genres', label: 'GENRES' }
-    ];
-
-    const currentCat = (state.view === 'browse' && state.params.category) ? state.params.category : (state.view === 'home' ? 'all' : '');
-
-    return `
-    <div class="header-inner container">
-      <a class="logo" data-action="go-home" href="#">HPSTREAM<span class="dot">.</span></a>
-      <nav class="nav-main">
-        ${navLinks.map(n => `<a href="#" class="${currentCat === n.key ? 'active' : ''}" data-action="nav-cat" data-cat="${n.key}">${n.label}</a>`).join('')}
-      </nav>
-      <div class="header-right">
-        <button class="icon-btn" data-action="open-search" aria-label="Search" title="Search (Ctrl+K)">${ic.search}</button>
-        <button class="icon-btn watchlist-badge ${state.view === 'watchlist' ? 'active' : ''}" data-action="go-watchlist" aria-label="Watchlist" title="My Watchlist">
-          ${ic.heart}${wl > 0 ? `<span class="count">${wl}</span>` : ''}
-        </button>
-        <button class="icon-btn ${state.view === 'profile' ? 'active' : ''}" data-action="profile-click" aria-label="Profile" title="Profile">
-          ${ic.user}
-        </button>
-        <button class="icon-btn mobile-menu-btn" data-action="open-mobile-nav" aria-label="Menu">
-          <span class="hamburger-lines"><span></span><span></span><span></span></span>
-        </button>
-      </div>
-    </div>`;
+    `;
   }
 
   function mobileNavHTML() {
-    const navLinks = [
-      { key: 'all', label: 'All Titles' },
-      { key: 'hollywood', label: 'Hollywood Movies' },
-      { key: 'bollywood', label: 'Bollywood Cinema' },
-      { key: 'anime', label: 'Anime Series' },
-      { key: 'kdrama', label: 'K-Drama' },
-      { key: 'webseries', label: 'Web Series' },
-      { key: 'genres', label: 'Browse Genres' }
-    ];
     return `
-      <div style="display:flex;align-items:center;justify-content:space-between;">
-        <div class="logo">HPSTREAM<span class="dot">.</span></div>
-        <button class="icon-btn" data-action="close-mobile-nav" aria-label="Close">${ic.close}</button>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
+        <a href="#home" data-action="go-home">${brandLogoHTML()}</a>
+        <button type="button" class="icon-button" data-action="close-mobile-nav" aria-label="Close menu">${ic.close}</button>
       </div>
-      <div class="mobile-nav-links">
-        ${navLinks.map(n => `<a href="#" data-action="nav-cat" data-cat="${n.key}">${n.label} ${ic.chevR}</a>`).join('')}
-      </div>
-      <div style="display:flex;flex-direction:column;gap:12px;margin-top:auto;">
-        <button class="btn btn-primary" data-action="go-watchlist">${ic.heart} My Watchlist (${state.watchlist.size})</button>
-        <button class="btn btn-ghost" data-action="profile-click">${ic.user} Account Settings</button>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <button type="button" class="nav-panel-link" data-action="go-home">Home</button>
+        <button type="button" class="nav-panel-link" data-action="browse-type" data-val="movie">Movies</button>
+        <button type="button" class="nav-panel-link" data-action="browse-type" data-val="series">TV Series</button>
+        <button type="button" class="nav-panel-link" data-action="browse-cat" data-val="hollywood">Hollywood</button>
+        <button type="button" class="nav-panel-link" data-action="browse-cat" data-val="bollywood">Bollywood</button>
+        <button type="button" class="nav-panel-link" data-action="browse-cat" data-val="anime">Anime</button>
+        <button type="button" class="nav-panel-link" data-action="browse-cat" data-val="kdrama">K-Drama</button>
+        <button type="button" class="nav-panel-link" data-action="go-watchlist">My List (${state.watchlist.size})</button>
+        <button type="button" class="nav-panel-link" data-action="go-profile">Settings</button>
       </div>
     `;
   }
 
   /* ============================================================
-     HERO SECTION (3D PARALLAX & AMBIENT CANVAS)
+     HERO FEATURED SLIDER (10 SLIDES)
      ============================================================ */
-  function heroSlideHTML(item, idx) {
-    if (!item) return '';
-    const g = primaryGenreColor(item);
-    const active = idx === state.heroIndex ? 'active' : '';
-    const catLabel = CATS.find(c => c.key === item.category)?.label || 'Cinema Blockbuster';
-    const bgUrl = item.backdrop || item.poster || g.img;
-    const posterUrl = item.poster || g.img;
-    const inWL = state.watchlist.has(item.id);
-
-    return `
-    <div class="hero-slide ${active}" data-idx="${idx}">
-      <div class="hero-bg grain" style="background-image:url('${bgUrl}');"></div>
-      <div class="container hero-content">
-        <div class="hero-left">
-          <div class="hero-badge-row">
-            <span class="pill pill-red">${item.isTrending ? 'Trending #1' : 'Featured Premiere'}</span>
-            <span class="pill pill-line">${catLabel}</span>
-            <span class="pill pill-line">4K ULTRA HD</span>
-          </div>
-          <h1 class="disp hero-title">${esc(item.title)}</h1>
-          <p class="hero-desc">${esc(item.tagline || item.description.split('.')[0] + '.')}</p>
-          <div class="hero-meta">
-            <span class="rating">${ic.star} ${item.rating || '8.8'}</span>
-            <span class="dot-sep"></span>
-            <span>${item.year || '2026'}</span>
-            <span class="dot-sep"></span>
-            <span>${item.age || 'U/A 16+'}</span>
-            <span class="dot-sep"></span>
-            <span>${(item.languages || ['English']).join(' · ')}</span>
-            ${item.duration ? `<span class="dot-sep"></span><span>${item.duration}</span>` : ''}
-          </div>
-          <div class="tag-row">
-            ${(item.genres || ['Action']).map(g2 => `<span class="tag">${g2}</span>`).join('')}
-          </div>
-          <div class="hero-btn-row">
-            <button class="btn btn-primary" data-action="go-watch" data-id="${item.id}">
-              ${ic.play} Watch Now
-            </button>
-            <button class="btn btn-ghost" data-action="open-trailer" data-id="${item.id}" data-kind="trailer">
-              ${ic.play} Trailer
-            </button>
-            <button class="btn btn-outline" data-action="toggle-watchlist" data-id="${item.id}">
-              ${inWL ? ic.check + ' In Watchlist' : ic.plus + ' Watchlist'}
-            </button>
-          </div>
-        </div>
-
-        <div class="hero-right">
-          <div class="poster-3d-frame">
-            <div class="poster-art grain" style="background-image:url('${posterUrl}');"></div>
-            <div class="poster-vignette"></div>
-            <div class="card-glare"></div>
-          </div>
-
-          <div class="circle-badge">
-            <svg viewBox="0 0 154 154" class="spin">
-              <defs><path id="circPath" d="M77,14 a63,63 0 1,1 -0.1,0"/></defs>
-              <text fill="rgba(255,255,255,.8)" font-size="11.5" letter-spacing="3.2" font-family="Outfit" font-weight="800">
-                <textPath href="#circPath">• STREAM IN 4K • 3D IMMERSION </textPath>
-              </text>
-            </svg>
-            <div class="core">
-              <button data-action="go-watch" data-id="${item.id}" aria-label="Watch now">${ic.play}</button>
-            </div>
-          </div>
-
-          <div class="trend-card-3d">
-            <div style="width:36px;height:36px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px var(--red-glow);">${ic.star}</div>
-            <div>
-              <div style="font-size:16px;font-weight:800;line-height:1.1;">${item.rating || '8.8'}<span style="font-size:11px;color:var(--text-faint);font-weight:600;"> /10</span></div>
-              <div style="font-size:10px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.05em;font-weight:700;">Critic Score</div>
-            </div>
-          </div>
-
-          <div class="cast-strip-3d">
-            <div class="lbl">Starring</div>
-            <div class="cast-avatars">
-              ${(item.cast || ['Aarav', 'Nina', 'Marcus']).slice(0, 3).map((c, i) => `
-                <div class="av" style="background:${['#e50914', '#7a3d9c', '#15607f'][i % 3]}">
-                  ${(typeof c === 'string' ? c : c.name || 'A').replace('Voice: ', '').replace('Narrated by ', '')[0]}
-                </div>`).join('')}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="hero-dots">
-        ${getHeroPool().map((h, i) => `<span class="hdot ${i === state.heroIndex ? 'active' : ''}" data-action="hero-goto" data-idx="${i}"></span>`).join('')}
-      </div>
-
-      <div class="hero-arrows">
-        <button class="icon-btn" data-action="hero-prev" aria-label="Previous">${ic.chevL}</button>
-        <button class="icon-btn" data-action="hero-next" aria-label="Next">${ic.chevR}</button>
-      </div>
-    </div>`;
-  }
-
   function getHeroPool() {
-    const list = TITLES.filter(t => t.isTrending || t.backdrop).slice(0, 5);
-    return list.length ? list : INITIAL_TITLES.slice(0, 4);
+    return TITLES.slice(0, 10);
   }
 
-  function previewStripHTML(item) {
-    if (!item) return '';
-    const bg1 = item.backdrop || primaryGenreColor(item).img;
-    const bg2 = item.poster || primaryGenreColor(item).img;
-    return `
-    <div class="preview-strip">
-      <div class="container preview-cards">
-        <div class="preview-card" data-action="open-trailer" data-id="${item.id}" data-kind="trailer" style="background-image:url('${bg1}');">
-          <div class="pv-overlay">
-            <div class="pv-play">${ic.play}</div>
-            <div>
-              <div class="pv-label">Official 4K Trailer</div>
-              <div class="pv-title">${esc(item.title)}</div>
-              <div class="pv-dur">${item.trailerLen || '2:14'}</div>
+  function heroSectionHTML() {
+    const pool = getHeroPool();
+    const activeIdx = state.heroIndex % pool.length;
+    const totalStr = String(pool.length).padStart(2, '0');
+    const curStr = String(activeIdx + 1).padStart(2, '0');
+
+    const slidesHTML = pool.map((item, idx) => {
+      const isSaved = state.watchlist.has(item.id);
+      const isSeries = item.type === 'series';
+      const ctaLabel = isSeries ? 'Explore episodes' : 'Watch now';
+      const qLabel = (item.quality && item.quality[0]) || '1080p';
+      return `
+        <article class="hero-slide ${idx === activeIdx ? 'active' : ''}" data-slide="${idx}">
+          <img
+            class="hero-backdrop"
+            src="${esc(item.backdrop || item.poster)}"
+            alt="${esc(item.title)}"
+            ${idx === activeIdx ? 'fetchpriority="high"' : 'loading="lazy"'}
+          >
+          <div class="cinema-shade"></div>
+          <div class="hero-copy">
+            <div class="hero-label">LATEST UPDATES</div>
+            <h1 class="hero-title">${esc(item.title)}</h1>
+            <div class="hero-meta">
+              <span class="star">★ ${item.rating.toFixed(1)}</span>
+              <span class="dot">·</span>
+              <span>${item.year}</span>
+              <span class="dot">·</span>
+              <span>${isSeries ? 'Series' : 'Movie'}</span>
+              <span class="dot">·</span>
+              <span>${esc(qLabel)}</span>
             </div>
-          </div>
-        </div>
-        <div class="preview-card" data-action="open-trailer" data-id="${item.id}" data-kind="teaser" style="background-image:url('${bg2}');">
-          <div class="pv-overlay">
-            <div class="pv-play">${ic.play}</div>
-            <div>
-              <div class="pv-label">Cinematic Teaser</div>
-              <div class="pv-title">${esc(item.title)}</div>
-              <div class="pv-dur">${item.teaserLen || '0:45'}</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>`;
-  }
-
-  function popularSectionHTML() {
-    const activeCat = state.popularCat || 'hollywood';
-    const items = TITLES.filter(t => t.category === activeCat);
-    const tabs = CATS.filter(c => c.key !== 'all');
-    return `
-    <section class="section reveal in-view">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="disp section-title">Popular Worldwide</h2>
-            <div class="section-sub">Top ranked films and web series across languages</div>
-          </div>
-        </div>
-        <div class="tabbar hide-scroll">
-          ${tabs.map(t => `<button class="tabbtn ${t.key === activeCat ? 'active' : ''}" data-action="popular-tab" data-cat="${t.key}">${t.label}</button>`).join('')}
-        </div>
-        <div class="rail-wrap">
-          <button class="rail-arrow left" data-action="rail-scroll" data-target="popularRail" data-dir="-1">${ic.chevL}</button>
-          <div class="rail hide-scroll" id="popularRail">
-            ${items.length ? items.map(cardHTML).join('') : '<div style="color:var(--text-dim);padding:30px 0;">No titles in this category.</div>'}
-          </div>
-          <button class="rail-arrow right" data-action="rail-scroll" data-target="popularRail" data-dir="1">${ic.chevR}</button>
-        </div>
-      </div>
-    </section>`;
-  }
-
-  function genreGridHTML() {
-    return `
-    <section class="section reveal in-view">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <h2 class="disp section-title">Explore by Genre</h2>
-            <div class="section-sub">Dive into curated universes by atmosphere &amp; style</div>
-          </div>
-        </div>
-        <div class="genre-grid">
-          ${GENRES.map(g => `
-            <div class="genre-tile" data-action="genre-click" data-genre="${g.name}">
-              <div class="gbg grain" style="background-image:url('${g.img}');"></div>
-              <div class="gname">${g.name}</div>
-            </div>`).join('')}
-        </div>
-      </div>
-    </section>`;
-  }
-
-  function renderHome() {
-    const heroList = getHeroPool();
-    const currentHero = heroList[state.heroIndex] || heroList[0];
-    const trending = TITLES.filter(t => t.isTrending);
-    const recent = TITLES.filter(t => t.isNew);
-    const recommended = TITLES.slice().reverse().slice(0, 10);
-    const continueList = state.history.length ? state.history : [
-      { id: currentHero.id, pct: 70, label: 'Resume' }
-    ];
-
-    return `
-      <section id="hero">
-        ${heroList.map((item, i) => heroSlideHTML(item, i)).join('')}
-      </section>
-      ${previewStripHTML(currentHero)}
-      ${railSection({ title: 'Trending Cinema', sub: 'The most watched blockbusters this week', items: trending, seeAllAction: 'see-trending', railId: 'railTrending' })}
-      ${popularSectionHTML()}
-      ${railSection({ title: 'New Releases', sub: 'Fresh 4K additions on HPSTREAM', items: recent, seeAllAction: 'see-recent', railId: 'railRecent' })}
-      ${continueList.length ? railSection({ title: 'Continue Watching', sub: 'Jump straight back into your timeline', items: continueList, seeAllAction: null, railId: 'railContinue', cardFn: progressCardHTML }) : ''}
-      ${railSection({ title: 'Recommended For You', sub: 'Hand-picked based on your cinematic taste', items: recommended, seeAllAction: 'see-recommended', railId: 'railRecommended' })}
-      ${genreGridHTML()}
-    `;
-  }
-
-  /* ============================================================
-     DETAILS PAGE (MOVIE & SERIES)
-     ============================================================ */
-  function renderDetail(id, seasonNum) {
-    const item = byId[id] || INITIAL_TITLES[0];
-    if (!item) return renderHome();
-    const g = primaryGenreColor(item);
-    const inWL = state.watchlist.has(item.id);
-    const bgUrl = item.backdrop || item.poster || g.img;
-    const posterUrl = item.poster || g.img;
-    const isSeries = item.type === 'series';
-
-    let season = null;
-    if (isSeries && item.seasons && item.seasons.length) {
-      season = item.seasons.find(s => s.season === seasonNum) || item.seasons[0];
-    }
-
-    const castText = (item.cast || ['Adrian Cole', 'Nina Marsh']).map(c => typeof c === 'string' ? c : c.name).join(', ');
-    const directorText = item.director || 'Studio Production';
-    const similar = TITLES.filter(t => t.id !== item.id && t.genres.some(g2 => item.genres.includes(g2))).slice(0, 8);
-
-    return `
-    <section class="detail-hero grain" style="background-image:url('${bgUrl}');">
-      <div class="container detail-content">
-        <div class="detail-poster">
-          <img src="${posterUrl}" alt="${esc(item.title)}" style="width:100%;height:100%;object-fit:cover;">
-        </div>
-        <div class="detail-info">
-          <div class="hero-badge-row">
-            <span class="pill pill-red">${isSeries ? 'Series' : 'Movie'}</span>
-            ${item.isTrending ? '<span class="pill pill-line">Trending</span>' : ''}
-            ${item.isNew ? '<span class="pill pill-line">New</span>' : ''}
-            <span class="pill pill-line">4K Ultra HD</span>
-          </div>
-          <h1 class="disp detail-title">${esc(item.title)}</h1>
-          <div class="detail-meta-row">
-            <span class="rating">${ic.star} ${item.rating || '8.6'}</span>
-            <span class="dot-sep"></span>
-            <span>${item.year || '2026'}</span>
-            <span class="dot-sep"></span>
-            ${item.duration ? `<span>${item.duration}</span><span class="dot-sep"></span>` : (isSeries && item.seasons ? `<span>${item.seasons.length} Season${item.seasons.length > 1 ? 's' : ''}</span><span class="dot-sep"></span>` : '')}
-            <span>${item.age || 'U/A 16+'}</span>
-            <span class="dot-sep"></span>
-            <span>${(item.quality || ['4K', 'HD']).join(' · ')}</span>
-            <span class="dot-sep"></span>
-            <span>${(item.languages || ['English']).join(' / ')}</span>
-          </div>
-          <div class="tag-row">
-            ${(item.genres || ['Action']).map(g2 => `<span class="tag">${g2}</span>`).join('')}
-          </div>
-          <p class="detail-desc">${esc(item.description)}</p>
-          <div class="hero-btn-row">
-            <button class="btn btn-primary" data-action="go-watch" data-id="${item.id}">
-              ${ic.play} Stream Now
-            </button>
-            <button class="btn btn-ghost" data-action="open-trailer" data-id="${item.id}" data-kind="trailer">
-              ${ic.play} Trailer
-            </button>
-            <button class="btn btn-outline" data-action="toggle-watchlist" data-id="${item.id}">
-              ${inWL ? ic.check + ' In Watchlist' : ic.plus + ' Watchlist'}
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    ${isSeries && season ? `
-    <div class="container" style="margin-top:30px;">
-      <h3 class="disp" style="font-size:28px;letter-spacing:0.02em;">Episodes</h3>
-      <div class="season-selector">
-        ${item.seasons.map(s => `<button class="tabbtn ${s.season === season.season ? 'active' : ''}" data-action="series-season" data-id="${item.id}" data-season="${s.season}">Season ${s.season}</button>`).join('')}
-      </div>
-      <div>
-        ${(season.episodes || []).map(e => `
-          <div class="episode-row" data-action="go-watch-episode" data-id="${item.id}" data-season="${season.season}" data-ep="${e.ep}">
-            <div class="ep-num">${String(e.ep).padStart(2, '0')}</div>
-            <div class="ep-thumb">
-              <img src="${e.still || posterUrl}" alt="${esc(e.title)}" style="width:100%;height:100%;object-fit:cover;">
-              <div class="ep-play"><div class="card-play" style="transform:none;">${ic.play}</div></div>
-            </div>
-            <div class="ep-body">
-              <div class="ep-title-row">
-                <h4>${esc(e.title)}</h4>
-                <span class="ep-dur">${e.dur || '45m'}</span>
-              </div>
-              <p class="ep-desc">${esc(e.desc)}</p>
-            </div>
-          </div>`).join('')}
-      </div>
-    </div>` : ''}
-
-    <div class="container">
-      <div class="info-table reveal in-view">
-        <div class="info-row"><div class="k">Cast</div><div class="v">${castText || 'Ensemble Cast'}</div></div>
-        <div class="info-row"><div class="k">Director</div><div class="v">${directorText}</div></div>
-        <div class="info-row"><div class="k">Genres</div><div class="v">${(item.genres || []).join(', ')}</div></div>
-        <div class="info-row"><div class="k">Audio Languages</div><div class="v">${(item.languages || []).join(', ')}</div></div>
-        <div class="info-row"><div class="k">Release Date</div><div class="v">${item.year || '2026'}</div></div>
-        <div class="info-row"><div class="k">Streaming Resolution</div><div class="v">4K Ultra HD, Dolby Vision, Dolby Atmos 5.1</div></div>
-      </div>
-    </div>
-
-    ${railSection({ title: 'More Like This', sub: 'Titles you might also enjoy', items: similar.length ? similar : TITLES.slice(0, 6), seeAllAction: null, railId: 'railSimilar' })}
-    `;
-  }
-
-  /* ============================================================
-     WATCH PAGE (HPSTREAM VLC CINEMA PRO PLAYER ENGINE)
-     ============================================================ */
-
-  // High quality streaming servers
-  const STREAM_SERVERS = {
-    superstream: {
-      name: 'SuperStream',
-      icon: '⚡',
-      badge: '4K VIP',
-      isSupabase: true,
-      getUrl: async (item, season, ep) => {
-        try {
-          return await getStreamUrl(item, season, ep);
-        } catch {
-          return null;
-        }
-      }
-    },
-    vidsrc: {
-      name: 'VidSrc',
-      icon: '🎬',
-      badge: '1080p FHD',
-      getUrl: (item, season, ep) => {
-        const tmdbId = item.tmdbId;
-        if (!tmdbId) return null;
-        if (item.type === 'series') {
-          return `https://vidsrc.to/embed/tv/${tmdbId}/${season}/${ep}`;
-        }
-        return `https://vidsrc.to/embed/movie/${tmdbId}`;
-      }
-    },
-    embed: {
-      name: 'EmbedSu',
-      icon: '💎',
-      badge: '4K Multi',
-      getUrl: (item, season, ep) => {
-        const tmdbId = item.tmdbId;
-        if (!tmdbId) return null;
-        if (item.type === 'series') {
-          return `https://embed.su/embed/tv/${tmdbId}/${season}/${ep}`;
-        }
-        return `https://embed.su/embed/movie/${tmdbId}`;
-      }
-    },
-    autoembed: {
-      name: 'AutoEmbed',
-      icon: '🌐',
-      badge: 'HD Clean',
-      getUrl: (item, season, ep) => {
-        const tmdbId = item.tmdbId;
-        if (!tmdbId) return null;
-        if (item.type === 'series') {
-          return `https://player.autoembed.cc/embed/tv/${tmdbId}/${season}/${ep}`;
-        }
-        return `https://player.autoembed.cc/embed/movie/${tmdbId}`;
-      }
-    },
-    multiembed: {
-      name: 'MultiEmbed',
-      icon: '🚀',
-      badge: 'FHD Fast',
-      getUrl: (item, season, ep) => {
-        const tmdbId = item.tmdbId;
-        if (!tmdbId) return null;
-        if (item.type === 'series') {
-          return `https://multiembed.mov/?video_id=${tmdbId}&tmdb=1&s=${season}&e=${ep}`;
-        }
-        return `https://multiembed.mov/?video_id=${tmdbId}&tmdb=1`;
-      }
-    },
-    vidlink: {
-      name: 'VidLink',
-      icon: '🎥',
-      badge: '4K Ultra',
-      getUrl: (item, season, ep) => {
-        const tmdbId = item.tmdbId;
-        if (!tmdbId) return null;
-        if (item.type === 'series') {
-          return `https://vidlink.pro/tv/${tmdbId}/${season}/${ep}`;
-        }
-        return `https://vidlink.pro/movie/${tmdbId}`;
-      }
-    },
-    smashy: {
-      name: 'SmashyStream',
-      icon: '⚡',
-      badge: 'Fast HD',
-      getUrl: (item, season, ep) => {
-        const tmdbId = item.tmdbId;
-        if (!tmdbId) return null;
-        if (item.type === 'series') {
-          return `https://embed.smashystream.com/playere.php?tmdb=${tmdbId}&season=${season}&episode=${ep}`;
-        }
-        return `https://embed.smashystream.com/playere.php?tmdb=${tmdbId}`;
-      }
-    },
-    '2embed': {
-      name: '2Embed',
-      icon: '✨',
-      badge: 'HD Stable',
-      getUrl: (item, season, ep) => {
-        const tmdbId = item.tmdbId;
-        if (!tmdbId) return null;
-        if (item.type === 'series') {
-          return `https://www.2embed.cc/embedtv/${tmdbId}&s=${season}&e=${ep}`;
-        }
-        return `https://www.2embed.cc/embed/${tmdbId}`;
-      }
-    },
-    trailer: {
-      name: '4K Trailer',
-      icon: '▶️',
-      badge: 'YouTube',
-      getUrl: (item) => {
-        return item.youtubeTrailer || 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1';
-      }
-    }
-  };
-
-  // Current VLC player state
-  let playerState = {
-    currentServer: 'superstream',
-    currentLang: null,
-    currentItem: null,
-    currentSeason: null,
-    currentEp: null,
-    playerMode: 'embed', // 'embed' or 'native'
-    aspectRatio: '16-9',
-    filters: {
-      brightness: 100,
-      contrast: 100,
-      saturation: 100,
-      hue: 0,
-      invert: 0,
-      sepia: 0
-    },
-    volume: 100,
-    isMuted: false,
-    speed: 1.0,
-    lightsOff: false,
-    showRemainingTime: false,
-    idleTimer: null
-  };
-
-  // VLC On-Screen Display
-  function showVlcOsd(msg, icon = '🎛️') {
-    let osd = document.getElementById('vlcOsd');
-    if (!osd) {
-      const shell = document.getElementById('hpVideoPlayer');
-      if (!shell) return;
-      osd = document.createElement('div');
-      osd.id = 'vlcOsd';
-      osd.className = 'vlc-osd';
-      shell.appendChild(osd);
-    }
-    osd.innerHTML = `<span class="vlc-osd-icon">${icon}</span> <span class="vlc-osd-text">${msg}</span>`;
-    osd.classList.add('visible');
-    clearTimeout(osd._timer);
-    osd._timer = setTimeout(() => {
-      osd.classList.remove('visible');
-    }, 1800);
-  }
-
-  // Apply Hardware Accelerated Video Filters
-  function applyVLCFilters() {
-    const f = playerState.filters;
-    const filterString = `brightness(${f.brightness}%) contrast(${f.contrast}%) saturate(${f.saturation}%) hue-rotate(${f.hue}deg) invert(${f.invert}%) sepia(${f.sepia}%)`;
-    const targets = document.querySelectorAll('.vlc-filter-target, #videoContainer iframe, #videoContainer video');
-    targets.forEach(el => {
-      el.style.filter = filterString;
-    });
-    const shell = document.getElementById('hpVideoPlayer');
-    if (shell) {
-      shell.setAttribute('data-ratio', playerState.aspectRatio);
-    }
-  }
-
-  // Aspect Ratio Cycling
-  function cycleAspectRatio() {
-    const ratios = ['16-9', '21-9', '4-3', 'fill'];
-    const names = {
-      '16-9': '16:9 Standard',
-      '21-9': '21:9 CinemaScope',
-      '4-3': '4:3 Classic TV',
-      'fill': 'Fill Screen'
-    };
-    const curIdx = ratios.indexOf(playerState.aspectRatio);
-    const nextRatio = ratios[(curIdx + 1) % ratios.length];
-    playerState.aspectRatio = nextRatio;
-    const shell = document.getElementById('hpVideoPlayer');
-    if (shell) shell.setAttribute('data-ratio', nextRatio);
-    document.querySelectorAll('.vlc-aspect-pill').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.ratio === nextRatio);
-    });
-    showVlcOsd(`Aspect Ratio: ${names[nextRatio]}`, '📐');
-  }
-
-  // Cinema Lights Off Mode
-  function toggleLightsOff() {
-    playerState.lightsOff = !playerState.lightsOff;
-    let bd = document.getElementById('vlcCinemaBackdrop');
-    if (!bd) {
-      bd = document.createElement('div');
-      bd.id = 'vlcCinemaBackdrop';
-      bd.className = 'vlc-cinema-backdrop';
-      bd.addEventListener('click', toggleLightsOff);
-      document.body.appendChild(bd);
-    }
-    const shell = document.getElementById('hpVideoPlayer');
-    if (playerState.lightsOff) {
-      bd.classList.add('active');
-      if (shell) shell.classList.add('cinema-focused');
-      showVlcOsd('Cinema Lights: OFF (Focus Mode)', '💡');
-    } else {
-      bd.classList.remove('active');
-      if (shell) shell.classList.remove('cinema-focused');
-      showVlcOsd('Cinema Lights: ON', '💡');
-    }
-  }
-
-  // Switch to Next Working Server
-  function switchNextServer() {
-    const keys = Object.keys(STREAM_SERVERS).filter(k => k !== 'trailer');
-    const curIdx = keys.indexOf(playerState.currentServer);
-    const nextKey = keys[(curIdx + 1) % keys.length];
-    loadPlayerServer(nextKey);
-    showToast(`Switched to ${STREAM_SERVERS[nextKey].name}`);
-  }
-
-  // Show VLC Error Recovery Banner
-  function showVLCErrorBanner(serverKey) {
-    const player = document.getElementById('videoContainer');
-    if (!player) return;
-    const s = STREAM_SERVERS[serverKey] || { name: 'Stream Server' };
-    player.innerHTML = `
-      <div class="vlc-error-banner">
-        <div class="vlc-error-cone">⚠️</div>
-        <h3>Server Response Alert</h3>
-        <p>${s.name} is currently experiencing high load or connection restriction. Switch to another 4K server below.</p>
-        <div class="vlc-error-actions">
-          <button class="btn btn-primary btn-sm" data-action="switch-next-server">
-            ⚡ Switch to Next Server
-          </button>
-          <button class="btn btn-outline btn-sm" data-action="reload-stream">
-            🔄 Retry Connection
-          </button>
-          <button class="btn btn-ghost btn-sm" data-action="switch-server" data-server="trailer">
-            ▶️ Watch 4K Trailer
-          </button>
-        </div>
-      </div>
-    `;
-  }
-
-  // Format seconds to mm:ss or hh:mm:ss
-  function formatTime(secs) {
-    if (isNaN(secs) || secs < 0) secs = 0;
-    const h = Math.floor(secs / 3600);
-    const m = Math.floor((secs % 3600) / 60);
-    const s = Math.floor(secs % 60);
-    if (h > 0) {
-      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-    }
-    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-  }
-
-  // Update Native HTML5 VLC Time & Progress
-  function updateNativeTime() {
-    const video = document.getElementById('vlcHtml5Video');
-    if (!video) return;
-    const cur = video.currentTime || 0;
-    const dur = video.duration || 0;
-    const pct = dur > 0 ? (cur / dur) * 100 : 0;
-
-    const fill = document.getElementById('vlcTimelineFill');
-    const handle = document.getElementById('vlcTimelineHandle');
-    if (fill) fill.style.width = pct + '%';
-    if (handle) handle.style.left = pct + '%';
-
-    const timeElem = document.getElementById('vlcTimeDisplay');
-    if (timeElem) {
-      if (playerState.showRemainingTime && dur > 0) {
-        timeElem.textContent = `-${formatTime(dur - cur)} / ${formatTime(dur)}`;
-      } else {
-        timeElem.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
-      }
-    }
-  }
-
-  function updateNativePlayIcon(isPlaying) {
-    const playSvg = `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><polygon points="6 4 19 12 6 20 6 4"/></svg>`;
-    const pauseSvg = `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`;
-    const btn = document.getElementById('vlcPlayPauseBtn');
-    if (btn) {
-      btn.innerHTML = isPlaying ? pauseSvg : playSvg;
-    }
-  }
-
-  // VLC Native Player Loader (Local File or Direct URL)
-  function loadVlcNativePlayer(src, title = 'Direct Stream') {
-    const player = document.getElementById('videoContainer');
-    if (!player) return;
-
-    playerState.playerMode = 'native';
-    player.classList.add('loaded');
-
-    const loading = document.getElementById('playerLoading');
-    if (loading) loading.style.display = 'none';
-
-    player.innerHTML = `
-      <video id="vlcHtml5Video" class="vlc-filter-target" playsinline style="width:100%;height:100%;object-fit:contain;background:#000;">
-        <source src="${src}">
-        Your browser does not support HTML5 video playback.
-      </video>
-    `;
-
-    const video = document.getElementById('vlcHtml5Video');
-    applyVLCFilters();
-
-    const nativeWrap = document.getElementById('vlcNativeControlsWrap');
-    if (nativeWrap) nativeWrap.style.display = 'block';
-
-    video.addEventListener('loadedmetadata', () => {
-      updateNativeTime();
-      showVlcOsd(`Loaded: ${title}`, '📁');
-    });
-    video.addEventListener('timeupdate', () => updateNativeTime());
-    video.addEventListener('play', () => updateNativePlayIcon(true));
-    video.addEventListener('pause', () => updateNativePlayIcon(false));
-    video.addEventListener('ended', () => {
-      updateNativePlayIcon(false);
-      showVlcOsd('Playback Finished', '🎬');
-    });
-
-    const statusDot = document.getElementById('serverStatusDot');
-    const statusText = document.getElementById('serverStatusText');
-    const statusPing = document.getElementById('serverStatusPing');
-    if (statusDot) statusDot.className = 'server-status-dot online';
-    if (statusText) statusText.textContent = `VLC Direct Engine — Playing: ${title}`;
-    if (statusPing) statusPing.textContent = 'Hardware Native';
-
-    video.play().catch(() => {});
-  }
-
-  // VLC Snapshot Tool
-  function takeVlcSnapshot() {
-    const video = document.getElementById('vlcHtml5Video');
-    if (!video) {
-      showToast('📸 Snapshot is active in VLC Direct Video Mode');
-      return;
-    }
-    try {
-      const canvas = document.createElement('canvas');
-      canvas.width = video.videoWidth || 1920;
-      canvas.height = video.videoHeight || 1080;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-      const dataUrl = canvas.toDataURL('image/png');
-      const a = document.createElement('a');
-      a.href = dataUrl;
-      const title = (playerState.currentItem?.title || 'stream').replace(/\s+/g, '-').toLowerCase();
-      const time = Math.floor(video.currentTime);
-      a.download = `vlc-snapshot-${title}-${time}s.png`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      showVlcOsd('Snapshot Saved to Downloads', '📸');
-    } catch (err) {
-      console.warn('Snapshot capture failed:', err);
-      showToast('⚠️ Snapshot protected by DRM / CORS');
-    }
-  }
-
-  function initProPlayer(item, season, ep) {
-    playerState.currentItem = item;
-    playerState.currentSeason = season;
-    playerState.currentEp = ep;
-    playerState.currentLang = (item.languages || ['English'])[0];
-
-    // Setup mouse idle auto-hide listener
-    const shell = document.getElementById('hpVideoPlayer');
-    if (shell) {
-      shell.addEventListener('mousemove', () => {
-        shell.classList.remove('user-idle');
-        clearTimeout(playerState.idleTimer);
-        playerState.idleTimer = setTimeout(() => {
-          shell.classList.add('user-idle');
-        }, 2800);
-      });
-      shell.addEventListener('mouseleave', () => {
-        shell.classList.add('user-idle');
-      });
-    }
-
-    loadPlayerServer(playerState.currentServer || 'superstream');
-  }
-
-  // Server Stream Loader
-  function loadPlayerServer(serverKey) {
-    const player = document.getElementById('videoContainer');
-    const loading = document.getElementById('playerLoading');
-    const statusDot = document.getElementById('serverStatusDot');
-    const statusText = document.getElementById('serverStatusText');
-    const statusPing = document.getElementById('serverStatusPing');
-    if (!player) return;
-
-    playerState.currentServer = serverKey;
-    playerState.playerMode = 'embed';
-
-    const nativeWrap = document.getElementById('vlcNativeControlsWrap');
-    if (nativeWrap) nativeWrap.style.display = 'none';
-
-    const item = playerState.currentItem;
-    const server = STREAM_SERVERS[serverKey] || STREAM_SERVERS.superstream;
-
-    // Update active tab UI in real-time
-    document.querySelectorAll('.server-tab').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.server === serverKey);
-    });
-
-    // Set loading state
-    if (loading) {
-      loading.style.display = 'flex';
-      loading.style.opacity = '1';
-    }
-    if (statusDot) statusDot.className = 'server-status-dot loading';
-    if (statusText) statusText.textContent = `${server.name} — Initializing VLC Cinema stream...`;
-    if (statusPing) statusPing.textContent = 'Connecting...';
-
-    const startTime = Date.now();
-
-    const tryLoad = async () => {
-      let url = null;
-
-      if (server.isSupabase) {
-        try {
-          url = await getStreamUrl(item, playerState.currentSeason, playerState.currentEp);
-        } catch (e) {
-          console.warn('SuperStream endpoint failed, trying VidSrc:', e);
-        }
-        if (!url && STREAM_SERVERS.vidsrc.getUrl) {
-          url = STREAM_SERVERS.vidsrc.getUrl(item, playerState.currentSeason, playerState.currentEp);
-        }
-      } else if (server.getUrl) {
-        url = server.getUrl(item, playerState.currentSeason, playerState.currentEp);
-      }
-
-      if (!url) {
-        url = item.youtubeTrailer || 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1';
-      }
-
-      const ping = Math.max(18, Math.min(85, Date.now() - startTime + Math.floor(Math.random() * 25)));
-
-      // Remove any previous video elements
-      player.querySelectorAll('video').forEach(v => v.remove());
-
-      // Create new iframe with complete hardware acceleration & fullscreen permissions
-      const iframe = document.createElement('iframe');
-      iframe.src = url;
-      iframe.title = `${item.title} — ${server.name}`;
-      iframe.setAttribute('allow', 'accelerometer *; autoplay *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *; fullscreen *');
-      iframe.setAttribute('allowfullscreen', 'true');
-      iframe.setAttribute('webkitallowfullscreen', 'true');
-      iframe.setAttribute('mozallowfullscreen', 'true');
-      iframe.allow = "accelerometer *; autoplay *; clipboard-write *; encrypted-media *; gyroscope *; picture-in-picture *; web-share *; fullscreen *";
-      iframe.allowFullscreen = true;
-      iframe.referrerPolicy = "no-referrer";
-      iframe.className = 'vlc-stream-frame vlc-filter-target';
-      iframe.style.width = "100%";
-      iframe.style.height = "100%";
-      iframe.style.border = "0";
-      iframe.style.display = "block";
-
-      player.querySelectorAll('iframe').forEach(el => el.remove());
-      player.appendChild(iframe);
-
-      applyVLCFilters();
-
-      iframe.onload = () => {
-        player.classList.add('loaded');
-        if (loading) {
-          loading.style.opacity = '0';
-          setTimeout(() => { loading.style.display = 'none'; }, 250);
-        }
-        if (statusDot) statusDot.className = 'server-status-dot online';
-        if (statusText) statusText.textContent = `${server.name} — Stream active · 4K UHD Ultra`;
-        if (statusPing) statusPing.textContent = `⚡ ${ping}ms`;
-      };
-
-      // Fallback timer
-      setTimeout(() => {
-        if (loading && loading.style.display !== 'none') {
-          player.classList.add('loaded');
-          loading.style.opacity = '0';
-          setTimeout(() => { loading.style.display = 'none'; }, 250);
-          if (statusDot) statusDot.className = 'server-status-dot online';
-          if (statusText) statusText.textContent = `${server.name} — Stream connected`;
-          if (statusPing) statusPing.textContent = `⚡ ${ping}ms`;
-        }
-      }, 6000);
-    };
-
-    tryLoad().catch(() => {
-      if (loading) loading.style.display = 'none';
-      if (statusDot) statusDot.className = 'server-status-dot offline';
-      if (statusText) statusText.textContent = `${server.name} unavailable — try another server`;
-      showVLCErrorBanner(serverKey);
-    });
-  }
-
-  function renderPlayerTopCenterOverlay(item, season, epObj, isSeries) {
-    const titleText = isSeries && season && epObj ? `${item.title} — S${season.season} E${epObj.ep}: ${epObj.title}` : item.title;
-    return `
-      <div class="vlc-header-bar" id="vlcHeaderBar">
-        <div class="vlc-brand-group">
-          <div class="vlc-cone-badge">
-            <svg viewBox="0 0 48 48" width="18" height="18" fill="none"><path d="M7 41h34l-3 4H10l-3-4Z" fill="#ff7700"/><path d="M12 37l1.5-4h21l1.5 4H12Z" fill="#ff8800"/><path d="M13.5 33l2-5h17l2 5h-21Z" fill="#ffffff"/><path d="M15.5 28l2.5-6h12l2.5 6h-17Z" fill="#ff8800"/><path d="M18 22l2.5-6h7l2.5 6H18Z" fill="#ffffff"/><path d="M20.5 16l3.5-11 3.5 11h-7Z" fill="#ff7700"/></svg>
-            <span>VLC CINEMA</span>
-          </div>
-          <div class="vlc-title-box">
-            <span class="vlc-title-text" title="${esc(titleText)}">${esc(titleText)}</span>
-            <span class="vlc-badge-4k">4K UHD</span>
-          </div>
-        </div>
-
-        <div class="vlc-header-actions">
-          <button class="vlc-btn" data-action="vlc-toggle-aspect" title="Aspect Ratio (A)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="7 15 3 15 3 11"/><polyline points="17 9 21 9 21 13"/></svg>
-            <span class="btn-text">Aspect</span>
-          </button>
-          <button class="vlc-btn" data-action="vlc-open-effects" title="Video Effects & Equalizer">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-            <span class="btn-text">Effects</span>
-          </button>
-          <button class="vlc-btn" data-action="vlc-toggle-lights" title="Cinema Lights Off (L)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/><circle cx="12" cy="12" r="5"/></svg>
-            <span class="btn-text">Lights</span>
-          </button>
-          <button class="vlc-btn" data-action="vlc-open-media" title="Open Local Media / URL">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-            <span class="btn-text">Open</span>
-          </button>
-          <button class="vlc-btn vlc-btn-icon" data-action="reload-stream" title="Reload Stream">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-          </button>
-          <button class="vlc-btn vlc-btn-icon" data-action="vlc-open-shortcuts" title="Keyboard Shortcuts (?)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="6" y1="8" x2="6" y2="8.01"/><line x1="10" y1="8" x2="10" y2="8.01"/><line x1="14" y1="8" x2="14" y2="8.01"/><line x1="18" y1="8" x2="18" y2="8.01"/><line x1="6" y1="12" x2="6" y2="12.01"/><line x1="18" y1="12" x2="18" y2="12.01"/><line x1="10" y1="16" x2="14" y2="16"/></svg>
-          </button>
-          <button class="vlc-btn vlc-btn-icon" data-action="player-toggle-theater" title="Theater Mode (T)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="8" x2="22" y2="8"/></svg>
-          </button>
-          <button class="vlc-btn vlc-btn-icon" data-action="player-toggle-fullscreen" title="Fullscreen (F)">
-            <svg class="fs-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-            <svg class="fs-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="15" height="15" style="display:none;"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>
-          </button>
-        </div>
-      </div>
-    `;
-  }
-
-  function renderPlayerBottomOverlay(item, season, epObj, isSeries) {
-    const nextEpBtn = (isSeries && season && epObj) ? `
-      <button class="vlc-icon-btn" data-action="go-watch-episode" data-id="${item.id}" data-season="${season.season}" data-ep="${epObj.ep + 1}" title="Next Episode (N)">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19" stroke="currentColor" stroke-width="2.5"/></svg>
-      </button>` : '';
-
-    return `
-      <div class="vlc-bottom-bar" id="vlcBottomBar">
-        <div id="vlcNativeControlsWrap" style="display:none;width:100%;">
-          <div class="vlc-timeline-wrap" id="vlcTimelineWrap">
-            <div class="vlc-timeline-track">
-              <div class="vlc-timeline-buffer" id="vlcTimelineBuffer"></div>
-              <div class="vlc-timeline-fill" id="vlcTimelineFill"></div>
-            </div>
-            <div class="vlc-timeline-handle" id="vlcTimelineHandle"></div>
-            <div class="vlc-seek-tooltip" id="vlcSeekTooltip">00:00</div>
-          </div>
-        </div>
-
-        <div class="vlc-controls-row">
-          <div class="vlc-ctrls-left">
-            <button class="vlc-icon-btn play-btn" id="vlcPlayPauseBtn" data-action="player-toggle-play" title="Play / Pause (Space)">
-              <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><polygon points="6 4 19 12 6 20 6 4"/></svg>
-            </button>
-            <button class="vlc-icon-btn" data-action="player-seek-back" title="Rewind 10s (Left Arrow)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M1 4v6h6M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
-            </button>
-            <button class="vlc-icon-btn" data-action="player-seek-fw" title="Forward 10s (Right Arrow)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M23 4v6h-6M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-            </button>
-            <button class="vlc-icon-btn" data-action="vlc-step-frame" title="Step Frame Forward (E)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
-            </button>
-            ${nextEpBtn}
-            <div class="vlc-time-display" id="vlcTimeDisplay" data-action="vlc-toggle-time-mode" title="Click to toggle remaining time">
-              00:00 / 00:00
-            </div>
-          </div>
-
-          <div class="vlc-ctrls-right">
-            <div class="vlc-vol-wrap">
-              <button class="vlc-icon-btn" data-action="player-toggle-mute" title="Mute / Unmute (M)">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+            <p class="hero-synopsis">${esc(item.description)}</p>
+            <div class="hero-cta-group">
+              <button type="button" class="button-light" data-action="${isSeries ? 'open-detail' : 'go-watch'}" data-id="${item.id}">
+                ${ic.playOutline}
+                <span>${ctaLabel}</span>
               </button>
-              <input type="range" class="vlc-vol-slider" id="vlcVolSlider" min="0" max="150" value="100" title="VLC Volume (up to 150%)">
-              <span class="vlc-vol-boost-badge" data-action="vlc-boost-volume" id="vlcVolBoostBadge" title="Volume Boost">100%</span>
-            </div>
-
-            <button class="vlc-icon-btn" data-action="vlc-take-snapshot" title="Take Snapshot (S)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-            </button>
-
-            <button class="vlc-icon-btn" data-action="player-toggle-theater" title="Theater Mode (T)">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="8" x2="22" y2="8"/></svg>
-            </button>
-
-            <button class="vlc-icon-btn" data-action="player-toggle-fullscreen" title="Fullscreen (F)">
-              <svg class="fs-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-              <svg class="fs-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18" style="display:none;"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  function renderWatch(id, params) {
-    const item = byId[id] || INITIAL_TITLES[0];
-    if (!item) return renderHome();
-    const isSeries = item.type === 'series';
-    let season = null;
-    let epObj = null;
-
-    if (isSeries && item.seasons && item.seasons.length) {
-      const sNum = params.season || item.seasons[0].season;
-      season = item.seasons.find(s => s.season === sNum) || item.seasons[0];
-      epObj = season.episodes.find(e => e.ep === (params.ep || 1)) || season.episodes[0];
-    }
-
-    const inWL = state.watchlist.has(item.id);
-    const recPool = TITLES.filter(t => t.id !== item.id).slice(0, 8);
-
-    // Save to history
-    saveHistoryItem(item.id, state.playerPct, isSeries && season && epObj ? `S${season.season} · E${epObj.ep}` : 'In Progress');
-
-    // Server tabs markup
-    const serverTabsHtml = Object.entries(STREAM_SERVERS).map(([key, s]) => `
-      <button class="vlc-server-btn ${playerState.currentServer === key ? 'active' : ''} server-tab" data-action="switch-server" data-server="${key}">
-        <span>${s.icon}</span>
-        <span>${s.name}</span>
-        <span class="vlc-server-badge">${s.badge}</span>
-      </button>
-    `).join('');
-
-    // Series episode carousel markup
-    const seriesQuickStrip = (isSeries && season && item.seasons) ? `
-      <div class="vlc-series-quick-strip">
-        <div class="vlc-strip-header">
-          <span class="vlc-strip-title">Season ${season.season} Episodes (${(season.episodes || []).length})</span>
-          <div class="vlc-season-picker">
-            ${item.seasons.map(s => `
-              <button class="vlc-season-btn ${s.season === season.season ? 'active' : ''}" data-action="series-season" data-id="${item.id}" data-season="${s.season}">
-                S${s.season}
+              <button type="button" class="button-glass" data-action="open-detail" data-id="${item.id}">
+                ${ic.info}
+                <span>More info</span>
               </button>
+              <button type="button" class="icon-button ${isSaved ? 'active' : ''}" data-action="toggle-watchlist" data-id="${item.id}" aria-label="Save to My List" title="Save to My List">
+                ${isSaved ? ic.check : ic.plus}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    return `
+      <section class="cinema-hero" aria-label="Featured">
+        <div class="hero-slides">${slidesHTML}</div>
+        <div class="hero-pagination">
+          <div class="hero-counter">${curStr}<span>/ ${totalStr}</span></div>
+          <div class="hero-dashes">
+            ${pool.map((_, i) => `
+              <button type="button" class="hero-dash ${i === activeIdx ? 'active' : ''}" data-action="hero-goto" data-idx="${i}" aria-label="Slide ${i + 1}"></button>
             `).join('')}
           </div>
+          <div class="hero-arrows">
+            <button type="button" class="icon-button" data-action="hero-prev" aria-label="Previous slide">${ic.chevL}</button>
+            <button type="button" class="icon-button" data-action="hero-next" aria-label="Next slide">${ic.chevR}</button>
+          </div>
         </div>
-        <div class="vlc-episodes-carousel">
-          ${(season.episodes || []).map(e => `
-            <div class="vlc-ep-pill ${epObj && e.ep === epObj.ep ? 'active' : ''}" data-action="go-watch-episode" data-id="${item.id}" data-season="${season.season}" data-ep="${e.ep}">
-              <span class="vlc-ep-num">E${e.ep}</span>
-              <span class="vlc-ep-name">${esc(e.title)}</span>
-              <span class="vlc-ep-dur">${e.dur || '45m'}</span>
+      </section>
+    `;
+  }
+
+  /* ============================================================
+     CARDS & RAILS
+     ============================================================ */
+  function posterCardHTML(item) {
+    const isSaved = state.watchlist.has(item.id);
+    const typeLabel = item.type === 'series' ? 'Series' : 'Movie';
+    return `
+      <div class="card-3d-wrap">
+        <article class="poster-card card-3d">
+          <div class="poster-art" data-action="open-detail" data-id="${item.id}">
+            <img src="${esc(item.poster)}" alt="${esc(item.title)}" loading="lazy">
+            <span class="poster-rating">★ ${item.rating.toFixed(1)}</span>
+            ${item.quality && item.quality[0] ? `<span class="poster-quality">${esc(item.quality[0])}</span>` : ''}
+            <div class="poster-play">
+              <span class="poster-play-circle">${ic.play}</span>
+            </div>
+            <div class="card-glare"></div>
+          </div>
+          <div class="poster-caption">
+            <h3 class="poster-title" data-action="open-detail" data-id="${item.id}" title="${esc(item.title)}">${esc(item.title)}</h3>
+            <button type="button" class="save-mini-btn ${isSaved ? 'saved' : ''}" data-action="toggle-watchlist" data-id="${item.id}" aria-label="Save ${esc(item.title)}">
+              ${isSaved ? '✓' : '+'}
+            </button>
+          </div>
+          <div class="poster-meta">${item.year} · ${typeLabel}</div>
+        </article>
+      </div>
+    `;
+  }
+
+  function railModuleHTML({ id, kicker, title, items, seeAllAction, seeAllVal }) {
+    return `
+      <section class="home-module-shell reveal">
+        <div class="section-header-row">
+          <div>
+            ${kicker ? `<div class="section-kicker">${esc(kicker)}</div>` : ''}
+            <h2 class="section-title">${esc(title)}</h2>
+          </div>
+          <div class="section-controls">
+            ${seeAllAction ? `<button type="button" class="view-all-link" data-action="${seeAllAction}" data-val="${esc(seeAllVal || '')}">View all ${ic.chevR}</button>` : ''}
+            <div class="rail-arrows">
+              <button type="button" class="icon-button" data-action="rail-scroll" data-target="${id}" data-dir="-1" aria-label="Scroll left">${ic.chevL}</button>
+              <button type="button" class="icon-button" data-action="rail-scroll" data-target="${id}" data-dir="1" aria-label="Scroll right">${ic.chevR}</button>
+            </div>
+          </div>
+        </div>
+        <div class="poster-rail" id="${id}">
+          ${items.map(posterCardHTML).join('')}
+        </div>
+      </section>
+    `;
+  }
+
+  function latestEpisodesHTML() {
+    const epItems = [];
+    TITLES.filter(t => t.type === 'series' && t.seasons && t.seasons.length).forEach(series => {
+      const s = series.seasons[0];
+      s.episodes.slice(0, 2).forEach(epObj => {
+        epItems.push({ series, season: s.season, epObj });
+      });
+    });
+
+    return `
+      <section class="content-shelf reveal">
+        <div class="section-header-row">
+          <div>
+            <h2 class="section-title">Latest episodes</h2>
+          </div>
+          <div class="section-controls">
+            <div class="rail-arrows">
+              <button type="button" class="icon-button" data-action="rail-scroll" data-target="rail-episodes" data-dir="-1" aria-label="Scroll left">${ic.chevL}</button>
+              <button type="button" class="icon-button" data-action="rail-scroll" data-target="rail-episodes" data-dir="1" aria-label="Scroll right">${ic.chevR}</button>
+            </div>
+          </div>
+        </div>
+        <div class="episode-rail" id="rail-episodes">
+          ${epItems.map(({ series, season, epObj }) => `
+            <div class="card-3d-wrap">
+              <article class="episode-card card-3d" data-action="go-watch-ep" data-id="${series.id}" data-season="${season}" data-ep="${epObj.ep}">
+                <div class="episode-thumb">
+                  <img src="${esc(epObj.still || series.backdrop || series.poster)}" alt="${esc(series.title)}" loading="lazy">
+                  <span class="poster-rating">★ ${series.rating.toFixed(1)}</span>
+                  <span class="episode-badge">S${String(season).padStart(2, '0')} · E${String(epObj.ep).padStart(2, '0')}</span>
+                  <div class="poster-play">
+                    <span class="poster-play-circle">${ic.play}</span>
+                  </div>
+                  <div class="card-glare"></div>
+                </div>
+                <h3 class="episode-title">${esc(series.title)}</h3>
+                <div class="episode-sub">${esc(epObj.title)} · ${esc(epObj.dur)}</div>
+              </article>
             </div>
           `).join('')}
         </div>
-      </div>
-    ` : '';
+      </section>
+    `;
+  }
 
-    const html = `
-    <div class="watch-page">
-      <!-- Ambient Backlight -->
-      <div class="hp-video-player" id="hpVideoPlayer" data-ratio="${playerState.aspectRatio}">
-        ${renderPlayerTopCenterOverlay(item, season, epObj, isSeries)}
-
-        <div class="video-container" id="videoContainer">
-          <div class="player-loading" id="playerLoading">
-            <div class="player-loading-inner">
-               <div class="vlc-cone-spinner">
-                 <svg viewBox="0 0 48 48" width="44" height="44" fill="none"><path d="M7 41h34l-3 4H10l-3-4Z" fill="#ff7700"/><path d="M12 37l1.5-4h21l1.5 4H12Z" fill="#ff8800"/><path d="M13.5 33l2-5h17l2 5h-21Z" fill="#ffffff"/><path d="M15.5 28l2.5-6h12l2.5 6h-17Z" fill="#ff8800"/><path d="M18 22l2.5-6h7l2.5 6H18Z" fill="#ffffff"/><path d="M20.5 16l3.5-11 3.5 11h-7Z" fill="#ff7700"/></svg>
-               </div>
-               <div class="player-loading-title">${esc(item.title)}</div>
-               <div class="player-loading-sub">Connecting VLC 4K Stream Engine...</div>
-            </div>
+  function topListCardHTML(title, items, seeAllVal) {
+    // Pad to 10 items using available titles of same type or full catalog
+    const ranked = [...items].sort((a, b) => b.rating - a.rating).slice(0, 10);
+    return `
+      <div class="top-list-card">
+        <div class="section-header-row">
+          <div>
+            <div class="section-kicker">TOP RATED · 100+ VOTES</div>
+            <h2 class="section-title">${esc(title)}</h2>
           </div>
+          <button type="button" class="view-all-link" data-action="browse-type" data-val="${esc(seeAllVal)}">View all ${ic.chevR}</button>
         </div>
-
-        <!-- VLC Bottom Control Bar -->
-        ${renderPlayerBottomOverlay(item, season, epObj, isSeries)}
-      </div>
-
-      <!-- VLC Stream Server Switcher Deck -->
-      <div class="container" style="padding:0;">
-        <div class="vlc-server-deck">
-          <div class="vlc-deck-header">
-            <div class="vlc-deck-title">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
-              <span>VLC Stream Servers (Switch server if buffering or ads occur)</span>
-            </div>
-            <span style="font-size:11px;color:var(--text-faint);">Instant Failover Active</span>
-          </div>
-
-          <div class="vlc-server-tabs">
-            ${serverTabsHtml}
-          </div>
-
-          <div class="vlc-status-row">
-            <div class="vlc-status-left">
-              <div class="vlc-status-dot online" id="serverStatusDot"></div>
-              <span id="serverStatusText">VidSrc — Stream active · 4K UHD Ultra</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;">
-              <button class="btn btn-ghost btn-xs" data-action="switch-next-server" style="color:var(--vlc-orange);font-weight:700;">
-                ⚡ Switch Next Server
-              </button>
-              <span class="vlc-status-ping" id="serverStatusPing">⚡ 28ms</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- VLC Quick Tools Toolbar -->
-      <div class="container" style="padding:0;">
-        <div class="vlc-tools-strip">
-          <div class="vlc-tool-label">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><rect x="3" y="5" width="18" height="14" rx="2"/></svg>
-            Aspect:
-          </div>
-          <div class="vlc-pill-group">
-            <button class="vlc-pill vlc-aspect-pill ${playerState.aspectRatio === '16-9' ? 'active' : ''}" data-action="vlc-set-aspect" data-ratio="16-9">16:9 Wide</button>
-            <button class="vlc-pill vlc-aspect-pill ${playerState.aspectRatio === '21-9' ? 'active' : ''}" data-action="vlc-set-aspect" data-ratio="21-9">21:9 CinemaScope</button>
-            <button class="vlc-pill vlc-aspect-pill ${playerState.aspectRatio === '4-3' ? 'active' : ''}" data-action="vlc-set-aspect" data-ratio="4-3">4:3 TV</button>
-            <button class="vlc-pill vlc-aspect-pill ${playerState.aspectRatio === 'fill' ? 'active' : ''}" data-action="vlc-set-aspect" data-ratio="fill">Fill Screen</button>
-          </div>
-
-          <div style="width:1px;height:18px;background:var(--line);margin:0 4px;"></div>
-
-          <div class="vlc-tool-label">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="4" y1="21" x2="4" y2="14"/><line x1="12" y1="21" x2="12" y2="12"/></svg>
-            Color Preset:
-          </div>
-          <div class="vlc-pill-group">
-            <button class="vlc-pill" data-action="vlc-set-preset" data-preset="normal">Normal</button>
-            <button class="vlc-pill" data-action="vlc-set-preset" data-preset="vivid">Vivid 4K</button>
-            <button class="vlc-pill" data-action="vlc-set-preset" data-preset="warm">Warm Night</button>
-            <button class="vlc-pill" data-action="vlc-set-preset" data-preset="contrast">High Contrast</button>
-            <button class="vlc-pill" data-action="vlc-set-preset" data-preset="noir">Noir B&W</button>
-          </div>
-
-          <div style="width:1px;height:18px;background:var(--line);margin:0 4px;"></div>
-
-          <button class="vlc-pill" data-action="vlc-toggle-lights" style="color:#ffaa33;">
-            💡 Lights Off
-          </button>
-          <button class="vlc-pill" data-action="vlc-open-media" style="color:var(--cyan);">
-            📁 Open Local Video / URL
-          </button>
-        </div>
-      </div>
-
-      <!-- Quick Series Episodes Carousel (if series) -->
-      ${seriesQuickStrip}
-
-      <div class="container watch-below">
-        <div class="watch-info">
-          <h1>${esc(item.title)}${isSeries && season && epObj ? ` <span style="color:var(--text-faint);">— S${season.season} · E${String(epObj.ep).padStart(2, '0')}: ${esc(epObj.title)}</span>` : ''}</h1>
-          <div class="wmeta">
-            <span class="rating">${ic.star} ${item.rating || '8.8'}</span>
-            <span class="dot-sep"></span>
-            <span>${item.year || '2026'}</span>
-            <span class="dot-sep"></span>
-            <span>${item.age || 'U/A 16+'}</span>
-            <span class="dot-sep"></span>
-            <span>${isSeries && epObj ? epObj.dur : (item.duration || '2h 15m')}</span>
-            <span class="dot-sep"></span>
-            <span style="color:var(--cyan);font-weight:700;">4K UHD STREAM ACTIVE</span>
-          </div>
-          <p>${esc(isSeries && epObj ? epObj.desc : item.description)}</p>
-
-          ${isSeries && season ? `
-          <div class="ep-nav-row">
-            <button class="btn btn-outline btn-sm" data-action="open-detail" data-id="${item.id}">
-              View All Seasons & Episodes
-            </button>
-          </div>` : ''}
-        </div>
-
-        <div class="watch-actions">
-          <button class="btn btn-primary btn-sm" data-action="player-toggle-fullscreen" title="Fullscreen (F)">
-            <svg class="fs-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:6px;"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-            <svg class="fs-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="display:none;vertical-align:middle;margin-right:6px;"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>
-            Fullscreen
-          </button>
-          <button class="btn btn-outline btn-sm" data-action="player-toggle-theater" title="Theater Mode (T)">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" style="vertical-align:middle;margin-right:6px;"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="8" x2="22" y2="8"/></svg>
-            Theater
-          </button>
-          <button class="btn btn-outline btn-sm" data-action="toggle-watchlist" data-id="${item.id}">
-            ${inWL ? ic.check + ' In Watchlist' : ic.plus + ' Watchlist'}
-          </button>
-          <button class="btn btn-outline btn-sm" data-action="share" data-id="${item.id}">
-            ${ic.share} Share
-          </button>
-        </div>
-      </div>
-
-      ${isSeries && season ? `
-      <div class="container" style="margin-bottom:40px;">
-        <h3 class="disp" style="font-size:24px;margin-bottom:16px;">Episode Guide — Season ${season.season}</h3>
-        ${(season.episodes || []).map(e => `
-          <div class="episode-row ${epObj && e.ep === epObj.ep ? 'active' : ''}" data-action="go-watch-episode" data-id="${item.id}" data-season="${season.season}" data-ep="${e.ep}">
-            <div class="ep-num">${String(e.ep).padStart(2, '0')}</div>
-            <div class="ep-thumb">
-              <img src="${e.still || item.poster || primaryGenreColor(item).img}" alt="${esc(e.title)}" style="width:100%;height:100%;object-fit:cover;">
-              <div class="ep-play"><div class="card-play" style="transform:none;">${ic.play}</div></div>
-            </div>
-            <div class="ep-body">
-              <div class="ep-title-row">
-                <h4>${esc(e.title)}</h4>
-                <span class="ep-dur">${e.dur || '45m'}</span>
+        <div class="top-list-items">
+          ${ranked.map((item, i) => {
+            const isSaved = state.watchlist.has(item.id);
+            return `
+              <div class="top-list-row" data-action="open-detail" data-id="${item.id}">
+                <span class="top-rank">${String(i + 1).padStart(2, '0')}</span>
+                <div class="top-thumb">
+                  <img src="${esc(item.poster)}" alt="${esc(item.title)}" loading="lazy">
+                </div>
+                <div class="top-info">
+                  <h4>${esc(item.title)}</h4>
+                  <div class="top-info-meta">
+                    <span>${item.year}</span>
+                    <span>·</span>
+                    <span class="star">★ ${item.rating.toFixed(1)}</span>
+                  </div>
+                </div>
+                <button type="button" class="save-mini-btn ${isSaved ? 'saved' : ''}" data-action="toggle-watchlist" data-id="${item.id}" aria-label="Save ${esc(item.title)}">
+                  ${isSaved ? '✓' : '+'}
+                </button>
               </div>
-              <p class="ep-desc">${esc(e.desc)}</p>
-            </div>
-          </div>`).join('')}
-      </div>` : ''}
-
-      ${railSection({ title: 'Up Next in 4K', sub: 'Recommended streams for your watch queue', items: recPool, seeAllAction: null, railId: 'railUpNext' })}
-    </div>`;
-    
-    // After render: initialize professional VLC player
-    setTimeout(() => {
-      initProPlayer(item, isSeries ? (season ? season.season : 1) : null, isSeries ? (epObj ? epObj.ep : 1) : null);
-    }, 0);
-
-    return html;
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
   }
 
   /* ============================================================
-     SEARCH & BROWSE PAGE
+     HOME VIEW
      ============================================================ */
-  function renderBrowse(p) {
-    p = p || {};
-    const query = (p.q || '').toLowerCase().trim();
-    let items = TITLES.slice();
-
-    if (query) {
-      items = items.filter(t =>
-        t.title.toLowerCase().includes(query) ||
-        (t.genres || []).some(g => g.toLowerCase().includes(query)) ||
-        (t.cast || []).some(c => (typeof c === 'string' ? c : c.name || '').toLowerCase().includes(query))
-      );
-    }
-    if (p.genre) {
-      items = items.filter(t => (t.genres || []).includes(p.genre));
-    }
-    if (p.category && p.category !== 'all') {
-      items = items.filter(t => t.category === p.category);
-    }
-
-    const f = state.activeFilters || {};
-    if (f.type) items = items.filter(t => t.type === f.type);
-    if (f.language) items = items.filter(t => (t.languages || []).includes(f.language));
-    if (f.genre) items = items.filter(t => (t.genres || []).includes(f.genre));
-    if (f.year) items = items.filter(t => String(t.year) === f.year);
-    if (f.rating) items = items.filter(t => Number(t.rating) >= parseFloat(f.rating));
-
-    const sort = f.sort || 'trending';
-    if (sort === 'latest') items.sort((a, b) => (b.year || 0) - (a.year || 0));
-    else if (sort === 'rating') items.sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0));
-    else if (sort === 'az') items.sort((a, b) => a.title.localeCompare(b.title));
-    else items.sort((a, b) => (b.isTrending ? 1 : 0) - (a.isTrending ? 1 : 0));
-
-    const heading = p.genre ? `${p.genre} Cinema` : (p.category && p.category !== 'all' ? (CATS.find(c => c.key === p.category)?.label || 'Browse') : (p.title || 'Explore Library'));
+  function renderHome() {
+    const featured = TITLES.filter(t => t.isTrending);
+    const movies = TITLES.filter(t => t.type === 'movie');
+    const series = TITLES.filter(t => t.type === 'series');
+    const discoveryPosters = TITLES.slice(0, 3);
 
     return `
-    <div class="browse-page container">
-      <h1 class="disp section-title reveal in-view" style="margin-bottom:20px;">${heading}</h1>
+      ${heroSectionHTML()}
 
-      <div class="search-bar-wrap reveal in-view">
-        <span class="search-icon-l">${ic.search}</span>
-        <input class="search-input" id="searchInput" placeholder="Search movies, anime, series, directors, actors…" value="${p.q ? esc(p.q) : ''}" autocomplete="off">
-        ${p.q ? `<button class="search-clear" data-action="clear-search" aria-label="Clear">${ic.close}</button>` : ''}
-        <div id="suggestBox"></div>
-      </div>
+      <main class="home-content">
+        <!-- Telegram CTA Banner -->
+        <section class="telegram-home-cta reveal" aria-label="Telegram Channel">
+          <div class="telegram-cta-left">
+            <div class="telegram-icon-circle">${ic.telegram}</div>
+            <div class="telegram-cta-text">
+              <h3>Join our Telegram</h3>
+              <p>Get instant updates, new releases &amp; requests</p>
+            </div>
+          </div>
+          <span class="telegram-watermark" aria-hidden="true">${ic.telegram}</span>
+          <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="telegram-join-btn">
+            <span>Join Channel</span>
+            ${ic.chevR}
+          </a>
+        </section>
 
-      <div class="filter-bar reveal in-view">
-        <div class="result-count">${items.length} title${items.length === 1 ? '' : 's'} available in 4K &amp; HD</div>
-        <button class="btn btn-outline btn-sm filter-toggle" data-action="toggle-filters">
-          ${ic.filter} Filter &amp; Sort
-        </button>
-      </div>
+        <!-- Browse by Network -->
+        <section class="networks-section reveal">
+          <div class="section-header-row">
+            <h2 class="section-title">Browse by network</h2>
+          </div>
+          <div class="network-rail">
+            ${NETWORKS.map(net => `
+              <button type="button" class="network-card" data-action="browse-network" data-val="${esc(net.name)}">
+                <div class="network-logo-box">${net.badge}</div>
+                <span class="network-label">${esc(net.name)} ${ic.chevR}</span>
+              </button>
+            `).join('')}
+          </div>
+        </section>
 
-      <div class="filters-panel" id="filtersPanel">
-        <div class="f-group">
-          <label>Type</label>
-          <select data-fkey="type">
-            <option value="">All Types</option>
-            <option value="movie" ${f.type === 'movie' ? 'selected' : ''}>Movies</option>
-            <option value="series" ${f.type === 'series' ? 'selected' : ''}>Series / Anime</option>
-          </select>
-        </div>
-        <div class="f-group">
-          <label>Language</label>
-          <select data-fkey="language">
-            <option value="">All Languages</option>
-            ${['English', 'Hindi', 'Japanese', 'Korean'].map(l => `<option value="${l}" ${f.language === l ? 'selected' : ''}>${l}</option>`).join('')}
-          </select>
-        </div>
-        <div class="f-group">
-          <label>Genre</label>
-          <select data-fkey="genre">
-            <option value="">All Genres</option>
-            ${GENRES.map(g => `<option value="${g.name}" ${f.genre === g.name ? 'selected' : ''}>${g.name}</option>`).join('')}
-          </select>
-        </div>
-        <div class="f-group">
-          <label>Year</label>
-          <select data-fkey="year">
-            <option value="">All Years</option>
-            ${['2026', '2025', '2024', '2023'].map(y => `<option value="${y}" ${f.year === y ? 'selected' : ''}>${y}</option>`).join('')}
-          </select>
-        </div>
-        <div class="f-group">
-          <label>Min Rating</label>
-          <select data-fkey="rating">
-            <option value="">Any Rating</option>
-            <option value="8.5" ${f.rating === '8.5' ? 'selected' : ''}>8.5+ Top Rated</option>
-            <option value="8.0" ${f.rating === '8.0' ? 'selected' : ''}>8.0+</option>
-            <option value="7.0" ${f.rating === '7.0' ? 'selected' : ''}>7.0+</option>
-          </select>
-        </div>
-        <div class="f-group">
-          <label>Sort Order</label>
-          <select data-fkey="sort">
-            <option value="trending" ${sort === 'trending' ? 'selected' : ''}>Trending Now</option>
-            <option value="latest" ${sort === 'latest' ? 'selected' : ''}>Latest Release</option>
-            <option value="rating" ${sort === 'rating' ? 'selected' : ''}>Highest Rating</option>
-            <option value="az" ${sort === 'az' ? 'selected' : ''}>Alphabetical (A–Z)</option>
-          </select>
-        </div>
-      </div>
+        <!-- Featured Selections -->
+        ${railModuleHTML({
+          id: 'rail-featured',
+          kicker: 'YOUR NEXT DISCOVERY',
+          title: 'Featured selections',
+          items: featured.length >= 6 ? featured : TITLES.slice(0, 12),
+          seeAllAction: 'browse-filter',
+          seeAllVal: 'featured'
+        })}
 
-      ${items.length ? `
-      <div class="results-grid reveal in-view">
-        ${items.map(cardHTML).join('')}
-      </div>` : `
-      <div class="empty-state reveal in-view">
-        <div class="disp">No Cinema Results Found</div>
-        <p>Try searching for a different keyword, actor, or clearing filters.</p>
-        <button class="btn btn-primary" data-action="clear-search">Reset Library</button>
-      </div>`}
-    </div>`;
+        <!-- Recently Updated Movies -->
+        ${railModuleHTML({
+          id: 'rail-movies',
+          title: 'Recently updated movies',
+          items: [...movies, ...TITLES].slice(0, 12),
+          seeAllAction: 'browse-type',
+          seeAllVal: 'movie'
+        })}
+
+        <!-- Recently Updated Series -->
+        ${railModuleHTML({
+          id: 'rail-series',
+          title: 'Recently updated Series',
+          items: [...series, ...TITLES].slice(0, 12),
+          seeAllAction: 'browse-type',
+          seeAllVal: 'series'
+        })}
+
+        <!-- Latest Episodes -->
+        ${latestEpisodesHTML()}
+
+        <!-- Discovery Banner -->
+        <section class="discovery-banner reveal">
+          <div class="discovery-copy">
+            <div class="section-kicker">MORE THAN A MOVIE NIGHT</div>
+            <h2>A different world. Every time you watch.</h2>
+            <button type="button" class="button-light" data-action="browse-filter" data-val="all">
+              <span>Discover collections</span>
+              ${ic.chevR}
+            </button>
+          </div>
+          <div class="discovery-posters" aria-hidden="true">
+            ${discoveryPosters.map(p => `
+              <div class="discovery-poster">
+                <img src="${esc(p.poster)}" alt="" loading="lazy">
+              </div>
+            `).join('')}
+          </div>
+        </section>
+
+        <!-- Top Movies & Top Shows -->
+        <section class="top-lists reveal">
+          ${topListCardHTML('Top Movies', movies, 'movie')}
+          ${topListCardHTML('Top Shows', series, 'series')}
+        </section>
+      </main>
+    `;
   }
 
   /* ============================================================
-     WATCHLIST & PROFILE PAGES
+     BROWSE / CATALOG VIEW
+     ============================================================ */
+  function renderBrowse(params = {}) {
+    let items = [...TITLES];
+    let heading = 'All Titles';
+
+    if (params.type === 'movie') {
+      items = items.filter(t => t.type === 'movie');
+      heading = 'Movies';
+    } else if (params.type === 'series') {
+      items = items.filter(t => t.type === 'series');
+      heading = 'Web Series & Shows';
+    } else if (params.category) {
+      items = items.filter(t => t.category === params.category);
+      heading = params.category.toUpperCase();
+    } else if (params.genre) {
+      items = items.filter(t => t.genres.includes(params.genre));
+      heading = `${params.genre} Titles`;
+    } else if (params.network) {
+      const net = params.network.toLowerCase();
+      const matched = items.filter(t => (t.network || '').toLowerCase() === net);
+      items = matched.length ? matched : items;
+      heading = `${params.network} Originals & Hits`;
+    } else if (params.year) {
+      items = items.filter(t => String(t.year) === String(params.year));
+      heading = `${params.year} Releases`;
+    } else if (params.filter === 'featured' || params.filter === 'trending') {
+      items = items.filter(t => t.isTrending);
+      heading = 'Featured Selections';
+    } else if (params.filter === 'new') {
+      items = items.filter(t => t.isNew);
+      heading = 'New Releases';
+    } else if (params.filter === 'top') {
+      items = [...items].sort((a, b) => b.rating - a.rating);
+      heading = 'Top Rated';
+    }
+
+    const cats = [
+      { label: 'All', action: 'browse-filter', val: 'all', active: !params.type && !params.category && !params.genre && !params.network },
+      { label: 'Movies', action: 'browse-type', val: 'movie', active: params.type === 'movie' },
+      { label: 'Series', action: 'browse-type', val: 'series', active: params.type === 'series' },
+      { label: 'Hollywood', action: 'browse-cat', val: 'hollywood', active: params.category === 'hollywood' },
+      { label: 'Bollywood', action: 'browse-cat', val: 'bollywood', active: params.category === 'bollywood' },
+      { label: 'Anime', action: 'browse-cat', val: 'anime', active: params.category === 'anime' },
+      { label: 'K-Drama', action: 'browse-cat', val: 'kdrama', active: params.category === 'kdrama' }
+    ];
+
+    return `
+      <main class="page-shell">
+        <div class="catalog-head">
+          <div>
+            <div class="section-kicker">HPSTREAM CATALOG</div>
+            <h1 class="section-title" style="font-size:30px;">${esc(heading)}</h1>
+          </div>
+          <span style="font-size:13px;color:var(--muted);">${items.length} titles available</span>
+        </div>
+
+        <div class="catalog-filters">
+          ${cats.map(c => `
+            <button type="button" class="filter-pill ${c.active ? 'active' : ''}" data-action="${c.action}" data-val="${esc(c.val)}">${esc(c.label)}</button>
+          `).join('')}
+        </div>
+
+        ${items.length ? `
+          <div class="poster-grid">
+            ${items.map(posterCardHTML).join('')}
+          </div>
+        ` : `
+          <div style="padding:60px 20px;text-align:center;color:var(--muted);background:var(--surface-card);border-radius:14px;border:1px solid var(--line);">
+            No titles found for this filter. <button type="button" class="button-light" style="margin-left:12px;" data-action="browse-filter" data-val="all">Show All</button>
+          </div>
+        `}
+      </main>
+    `;
+  }
+
+  /* ============================================================
+     DETAIL VIEW
+     ============================================================ */
+  function renderDetail(id, seasonNum = 1) {
+    const item = byId[id];
+    if (!item) return renderHome();
+    const isSaved = state.watchlist.has(item.id);
+    const isSeries = item.type === 'series';
+    const activeSeason = isSeries && item.seasons
+      ? (item.seasons.find(s => s.season === Number(seasonNum)) || item.seasons[0])
+      : null;
+
+    return `
+      <main>
+        <section class="detail-hero">
+          <img class="detail-bg" src="${esc(item.backdrop || item.poster)}" alt="">
+          <div class="cinema-shade"></div>
+          <div class="detail-grid">
+            <div class="detail-poster">
+              <img src="${esc(item.poster)}" alt="${esc(item.title)}">
+            </div>
+            <div>
+              <div class="hero-label">${esc(item.category.toUpperCase())} · ${esc(item.network || 'HPstream')}</div>
+              <h1 class="hero-title" style="font-size:clamp(32px,4vw,54px);margin-bottom:10px;">${esc(item.title)}</h1>
+              <div class="hero-meta">
+                <span class="star">★ ${item.rating.toFixed(1)}</span>
+                <span class="dot">·</span>
+                <span>${item.year}</span>
+                <span class="dot">·</span>
+                <span>${esc(item.duration || (isSeries ? 'Series' : 'Movie'))}</span>
+                <span class="dot">·</span>
+                <span>${esc(item.age || 'U/A 16+')}</span>
+              </div>
+              <div class="detail-badges">
+                ${(item.genres || []).map(g => `<span class="detail-badge">${esc(g)}</span>`).join('')}
+                ${(item.languages || []).map(l => `<span class="detail-badge">${esc(l)}</span>`).join('')}
+              </div>
+              <p class="hero-synopsis" style="-webkit-line-clamp:unset;max-width:680px;">${esc(item.description)}</p>
+              <div class="hero-cta-group">
+                <button type="button" class="button-light" data-action="go-watch" data-id="${item.id}">
+                  ${ic.playOutline}
+                  <span>${isSeries ? 'Watch S01 E01' : 'Watch Now'}</span>
+                </button>
+                ${item.youtubeTrailer ? `
+                  <button type="button" class="button-glass" data-action="open-trailer" data-id="${item.id}">
+                    <span>Watch Trailer</span>
+                  </button>
+                ` : ''}
+                <button type="button" class="icon-button ${isSaved ? 'active' : ''}" data-action="toggle-watchlist" data-id="${item.id}" aria-label="Save to My List">
+                  ${isSaved ? ic.check : ic.plus}
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="detail-body">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:18px 20px;background:var(--surface-card);border:1px solid var(--line);border-radius:12px;margin-bottom:28px;">
+            <div>
+              <div class="section-kicker">DIRECTOR / STUDIO</div>
+              <div style="font-size:14px;color:#fff;font-weight:500;">${esc(item.director || 'HPstream Originals')}</div>
+            </div>
+            <div>
+              <div class="section-kicker">CAST</div>
+              <div style="font-size:14px;color:#cfd6e0;">${esc((item.cast || []).join(', '))}</div>
+            </div>
+            <div>
+              <div class="section-kicker">QUALITY</div>
+              <div style="font-size:14px;color:#fff;">${esc((item.quality || ['4K', '1080p']).join(' · '))}</div>
+            </div>
+          </div>
+
+          ${activeSeason ? `
+            <div class="section-header-row">
+              <div>
+                <div class="section-kicker">SEASON ${activeSeason.season}</div>
+                <h2 class="section-title">Episodes</h2>
+              </div>
+              ${item.seasons.length > 1 ? `
+                <div style="display:flex;gap:8px;">
+                  ${item.seasons.map(s => `
+                    <button type="button" class="filter-pill ${s.season === activeSeason.season ? 'active' : ''}" data-action="switch-season" data-id="${item.id}" data-season="${s.season}">Season ${s.season}</button>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+            <div class="episodes-grid">
+              ${activeSeason.episodes.map(e => `
+                <button type="button" class="ep-card" data-action="go-watch-ep" data-id="${item.id}" data-season="${activeSeason.season}" data-ep="${e.ep}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:11px;font-weight:700;color:var(--accent);">EPISODE ${String(e.ep).padStart(2, '0')}</span>
+                    <span style="font-size:11px;color:var(--muted);">${esc(e.dur)}</span>
+                  </div>
+                  <div style="font-size:14px;font-weight:600;color:#fff;">${esc(e.title)}</div>
+                  <div style="font-size:12px;color:var(--overview);line-height:1.5;">${esc(e.desc)}</div>
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+        </section>
+      </main>
+    `;
+  }
+
+  /* ============================================================
+     WATCH / PLAYER VIEW
+     ============================================================ */
+  function renderWatch(id, params = {}) {
+    const item = byId[id];
+    if (!item) return renderHome();
+    const season = Number(params.season) || 1;
+    const epNum = Number(params.ep) || 1;
+    const server = EMBED_SERVERS[state.activeServer] || EMBED_SERVERS.vidsrc;
+    const embedUrl = server.url(item, season, epNum);
+    saveHistoryItem(item.id, item.type === 'series' ? `S${season} E${epNum}` : 'Movie');
+
+    return `
+      <main class="watch-shell">
+        <div class="watch-topbar">
+          <div>
+            <button type="button" class="view-all-link" data-action="open-detail" data-id="${item.id}" style="margin-bottom:6px;">
+              ${ic.chevL} <span>Back to details</span>
+            </button>
+            <h1 class="section-title">${esc(item.title)} ${item.type === 'series' ? `<span style="color:var(--muted);font-weight:400;font-size:16px;">· S${String(season).padStart(2, '0')} E${String(epNum).padStart(2, '0')}</span>` : ''}</h1>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="button-glass" data-action="toggle-watchlist" data-id="${item.id}">
+              <span>${state.watchlist.has(item.id) ? 'Saved in My List' : '+ Add to My List'}</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="player-frame-box">
+          ${embedUrl ? `
+            <iframe
+              src="${esc(embedUrl)}"
+              allowfullscreen
+              allow="autoplay; encrypted-media; picture-in-picture"
+              referrerpolicy="origin"
+              title="${esc(item.title)} Player"
+            ></iframe>
+          ` : `
+            <div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);">
+              Stream source unavailable for this title. Try another server below.
+            </div>
+          `}
+        </div>
+
+        <div class="server-bar">
+          <span style="font-size:12px;font-weight:700;color:var(--kicker);margin-right:6px;">STREAM SERVERS:</span>
+          ${Object.entries(EMBED_SERVERS).map(([key, srv]) => `
+            <button type="button" class="filter-pill ${state.activeServer === key ? 'active' : ''}" data-action="switch-server" data-server="${key}">
+              ${esc(srv.name)}
+            </button>
+          `).join('')}
+        </div>
+
+        ${item.type === 'series' && item.seasons ? `
+          <div style="margin-top:28px;">
+            <h2 class="section-title" style="margin-bottom:14px;">Episodes</h2>
+            <div class="episodes-grid">
+              ${(item.seasons.find(s => s.season === season) || item.seasons[0]).episodes.map(e => `
+                <button type="button" class="ep-card" style="${e.ep === epNum ? 'border-color:var(--accent);background:#171217;' : ''}" data-action="go-watch-ep" data-id="${item.id}" data-season="${season}" data-ep="${e.ep}">
+                  <div style="display:flex;justify-content:space-between;">
+                    <span style="font-size:11px;font-weight:700;color:var(--accent);">EP ${String(e.ep).padStart(2, '0')}</span>
+                    <span style="font-size:11px;color:var(--muted);">${esc(e.dur)}</span>
+                  </div>
+                  <div style="font-size:13px;font-weight:600;color:#fff;">${esc(e.title)}</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+      </main>
+    `;
+  }
+
+  /* ============================================================
+     WATCHLIST & SETTINGS VIEWS
      ============================================================ */
   function renderWatchlist() {
-    const items = Array.from(state.watchlist).map(id => byId[id]).filter(Boolean);
+    const items = [...state.watchlist].map(id => byId[id]).filter(Boolean);
     return `
-    <div class="simple-page container">
-      <h1 class="disp page-title reveal in-view">My Cinema Watchlist</h1>
-      <div class="page-sub reveal in-view">${items.length} title${items.length === 1 ? '' : 's'} saved to your personalized library</div>
-      ${items.length ? `
-      <div class="watchlist-grid reveal in-view">
-        ${items.map(item => `
-          <div class="card-3d-wrap" data-action="open-detail" data-id="${item.id}" style="position:relative;">
-            <div class="card-3d">
-              <div class="card-poster">
-                <div class="poster-art grain" style="background-image:url('${item.poster || primaryGenreColor(item).img}');"></div>
-                <button class="wl-remove" data-action="remove-watchlist" data-id="${item.id}" aria-label="Remove" title="Remove from Watchlist">${ic.close}</button>
-                <div class="card-hover-overlay"><div class="card-play">${ic.play}</div></div>
-                <div class="card-glare"></div>
-              </div>
-              <div class="card-meta">
-                <div class="card-title">${esc(item.title)}</div>
-                <div class="card-sub">${fmtRating(item)}<span class="dot-sep"></span>${item.year || '2026'}</div>
-              </div>
-            </div>
-          </div>`).join('')}
-      </div>` : `
-      <div class="empty-state reveal in-view">
-        <div class="disp">Your Watchlist is Empty</div>
-        <p>Save blockbusters, anime, and series to stream whenever you are ready.</p>
-        <button class="btn btn-primary" data-action="go-home-browse">Discover Movies</button>
-      </div>`}
-    </div>`;
+      <main class="page-shell">
+        <div class="catalog-head">
+          <div>
+            <div class="section-kicker">SAVED COLLECTION</div>
+            <h1 class="section-title" style="font-size:30px;">My List</h1>
+          </div>
+          <span style="font-size:13px;color:var(--muted);">${items.length} saved</span>
+        </div>
+        ${items.length ? `
+          <div class="poster-grid">${items.map(posterCardHTML).join('')}</div>
+        ` : `
+          <div style="padding:60px 20px;text-align:center;color:var(--muted);background:var(--surface-card);border-radius:14px;border:1px solid var(--line);">
+            Your list is empty. Click <strong>+</strong> on any movie or series to save it here.
+          </div>
+        `}
+      </main>
+    `;
   }
 
   function renderProfile() {
-    const historyItems = state.history.map(h => byId[h.id]).filter(Boolean);
-    const favGenres = ['Action', 'Thriller', 'Sci-Fi', 'Drama', 'Anime'];
-
+    const history = loadHistory().map(h => ({ ...h, item: byId[h.id] })).filter(h => h.item);
     return `
-    <div class="simple-page container">
-      <div class="profile-shell">
-        <div class="profile-card reveal in-view">
-          <div class="avatar-big">HP</div>
-          <h3>Cinema Premier User</h3>
-          <div class="email">user@hpstream.cinema</div>
-          <div class="profile-menu">
-            <a href="#" data-action="go-watchlist">${ic.heart} My Watchlist (${state.watchlist.size})</a>
-            <a href="#" data-action="scroll-continue">${ic.play} Watch History</a>
-            <a href="#" data-action="noop">${ic.gear} Playback Quality (4K Ultra HD)</a>
-            <a href="#" data-action="logout" style="color:var(--red);">Sign Out</a>
+      <main class="page-shell">
+        <div class="catalog-head">
+          <div>
+            <div class="section-kicker">PREFERENCES</div>
+            <h1 class="section-title" style="font-size:30px;">Settings &amp; History</h1>
           </div>
         </div>
-        <div>
-          <div class="profile-section reveal in-view" id="pv-continue">
-            <h3>Resume Playback</h3>
-            <div class="watchlist-grid">
-              ${state.history.length ? state.history.map(progressCardHTML).join('') : '<p style="color:var(--text-dim);">No active watch history.</p>'}
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-bottom:32px;">
+          <div class="top-list-card">
+            <h3 class="section-title" style="font-size:17px;margin-bottom:10px;">Default Streaming Server</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              ${Object.entries(EMBED_SERVERS).map(([key, srv]) => `
+                <button type="button" class="filter-pill ${state.activeServer === key ? 'active' : ''}" data-action="switch-server" data-server="${key}">${esc(srv.name)}</button>
+              `).join('')}
             </div>
           </div>
-          <div class="profile-section reveal in-view" id="pv-recent">
-            <h3>Recently Viewed</h3>
-            <div class="watchlist-grid">
-              ${historyItems.length ? historyItems.map(cardHTML).join('') : '<p style="color:var(--text-dim);">No recent titles.</p>'}
-            </div>
-          </div>
-          <div class="profile-section reveal in-view">
-            <h3>Favorite Genres</h3>
-            <div class="genre-chip-row">
-              ${favGenres.map(g => `<span class="tag" data-action="genre-click" data-genre="${g}" style="cursor:pointer;">${g}</span>`).join('')}
-            </div>
+          <div class="top-list-card">
+            <h3 class="section-title" style="font-size:17px;margin-bottom:10px;">Local Data</h3>
+            <p style="font-size:12px;color:var(--muted);margin:0 0 14px;">Watchlist and watch history are stored locally in your browser.</p>
+            <button type="button" class="button-glass" data-action="clear-history">Clear Watch History</button>
           </div>
         </div>
-      </div>
-    </div>`;
+        ${history.length ? `
+          <h2 class="section-title" style="margin-bottom:16px;">Recently Watched</h2>
+          <div class="poster-grid">${history.map(h => posterCardHTML(h.item)).join('')}</div>
+        ` : ''}
+      </main>
+    `;
   }
 
   /* ============================================================
@@ -1921,52 +1410,122 @@
      ============================================================ */
   function footerHTML() {
     return `
-    <footer id="site-footer">
-      <div class="container">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <div class="logo">HPSTREAM<span class="dot">.</span></div>
-            <p>The ultimate destination for cinematic films, anime series, and world-class storytelling in 4K resolution and 3D visual depth.</p>
-            <div class="social-row">
-              <a class="social-circ" href="#" title="Instagram">IG</a>
-              <a class="social-circ" href="#" title="X (Twitter)">X</a>
-              <a class="social-circ" href="#" title="YouTube">YT</a>
-              <a class="social-circ" href="#" title="Discord">DC</a>
-            </div>
-          </div>
-          <div class="footer-col">
-            <h4>Browse</h4>
-            <a href="#" data-action="nav-cat" data-cat="hollywood">Hollywood Cinema</a>
-            <a href="#" data-action="nav-cat" data-cat="bollywood">Bollywood Premiere</a>
-            <a href="#" data-action="nav-cat" data-cat="anime">Anime Series</a>
-            <a href="#" data-action="nav-cat" data-cat="kdrama">K-Drama Universe</a>
-            <a href="#" data-action="nav-cat" data-cat="webseries">Web Originals</a>
-          </div>
-          <div class="footer-col">
-            <h4>Discover</h4>
-            <a href="#" data-action="see-trending">Trending Top 10</a>
-            <a href="#" data-action="see-recent">New Releases</a>
-            <a href="#" data-action="see-recommended">Recommended</a>
-            <a href="#" data-action="go-watchlist">My Watchlist</a>
-          </div>
-          <div class="footer-col">
-            <h4>HPSTREAM 3D</h4>
-            <a href="#" data-action="noop">4K Ultra HD Engine</a>
-            <a href="#" data-action="noop">Dolby Atmos Audio</a>
-            <a href="#" data-action="noop">Spatial Ambient Lighting</a>
-            <a href="#" data-action="noop">Terms &amp; Privacy</a>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <span>&copy; 2026 HPSTREAM Cinema. All rights reserved.</span>
-          <span>Crafted for True Cinephiles.</span>
-        </div>
-      </div>
-    </footer>`;
+      <footer class="cinema-footer">
+        <a href="#home" data-action="go-home">${brandLogoHTML()}</a>
+        <p class="footer-disclaimer">
+          Note: We Do not host any files on our server. All files shared here are collected from the internet from various Encoders and hosted on third-party sites. We do not accept responsibility for content hosted on third-party websites. We just index those links which are already available on the internet.
+        </p>
+        <nav class="footer-nav" aria-label="Footer">
+          <button type="button" data-action="open-policy" data-val="privacy">Privacy Policy</button>
+          <button type="button" data-action="open-policy" data-val="contact">Contact</button>
+          <button type="button" data-action="open-policy" data-val="dmca">DMCA</button>
+          <button type="button" data-action="open-policy" data-val="disclaimer">Disclaimer</button>
+        </nav>
+        <div class="footer-since">Since 2022</div>
+      </footer>
+    `;
   }
 
   /* ============================================================
-     MASTER RENDER PIPELINE
+     MODALS (SEARCH, TRAILER, POLICY)
+     ============================================================ */
+  function closeModals() {
+    const mr = document.getElementById('modal-root');
+    const tr = document.getElementById('trailer-modal-root');
+    if (mr) mr.innerHTML = '';
+    if (tr) tr.innerHTML = '';
+  }
+
+  function openSearchModal() {
+    const mr = document.getElementById('modal-root');
+    if (!mr) return;
+    mr.innerHTML = `
+      <div class="cinema-modal-backdrop" data-action="close-modal">
+        <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search HPstream" onclick="event.stopPropagation()">
+          <div class="search-input-row">
+            ${ic.search}
+            <input type="search" id="hp-search-input" placeholder="Search movies, series, genres, cast..." autofocus>
+            <button type="button" class="icon-button" data-action="close-modal" aria-label="Close search">${ic.close}</button>
+          </div>
+          <div class="search-results-list" id="hp-search-results"></div>
+        </div>
+      </div>
+    `;
+    const input = document.getElementById('hp-search-input');
+    const results = document.getElementById('hp-search-results');
+
+    function renderHits(q) {
+      const term = (q || '').trim().toLowerCase();
+      const hits = term
+        ? TITLES.filter(t =>
+            t.title.toLowerCase().includes(term) ||
+            t.genres.some(g => g.toLowerCase().includes(term)) ||
+            t.category.toLowerCase().includes(term) ||
+            (t.cast || []).some(c => c.toLowerCase().includes(term))
+          )
+        : TITLES.slice(0, 8);
+      results.innerHTML = hits.length
+        ? hits.map(h => `
+            <button type="button" class="search-hit" data-action="open-detail" data-id="${h.id}">
+              <img src="${esc(h.poster)}" alt="">
+              <div style="min-width:0;">
+                <div style="font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(h.title)}</div>
+                <div style="font-size:11px;color:var(--muted);">${h.year} · ★ ${h.rating.toFixed(1)} · ${h.type === 'series' ? 'Series' : 'Movie'}</div>
+              </div>
+            </button>
+          `).join('')
+        : `<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--muted);">No results for "${esc(q)}"</div>`;
+    }
+
+    renderHits('');
+    input?.addEventListener('input', e => renderHits(e.target.value));
+    input?.focus();
+  }
+
+  function openTrailerModal(id) {
+    const item = byId[id];
+    const tr = document.getElementById('trailer-modal-root');
+    if (!item || !item.youtubeTrailer || !tr) return;
+    tr.innerHTML = `
+      <div class="cinema-modal-backdrop" data-action="close-modal">
+        <div class="search-dialog" style="max-width:900px;padding:14px;" onclick="event.stopPropagation()">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <span style="font-weight:600;color:#fff;">${esc(item.title)} — Official Trailer</span>
+            <button type="button" class="icon-button" data-action="close-modal" aria-label="Close trailer">${ic.close}</button>
+          </div>
+          <div class="player-frame-box">
+            <iframe src="${esc(item.youtubeTrailer)}" allow="autoplay; encrypted-media" allowfullscreen title="Trailer"></iframe>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function openPolicyModal(kind) {
+    const mr = document.getElementById('modal-root');
+    if (!mr) return;
+    const copy = {
+      privacy: { title: 'Privacy Policy', body: 'HPstream respects your privacy. Watchlist and history are stored locally in your browser via localStorage and are never sold to third parties.' },
+      contact: { title: 'Contact & Requests', body: 'Need to request a movie, report a broken link, or reach the HPstream team? Join our Telegram channel or email support@hpmcpe.in.' },
+      dmca: { title: 'DMCA Notice', body: 'HPstream does not host any media files on its own servers. All indexed streams are embedded from publicly available third-party providers. For removal requests, contact support@hpmcpe.in.' },
+      disclaimer: { title: 'Disclaimer', body: 'All trademarks, posters, and titles belong to their respective owners. HPstream acts solely as an index of third-party embedded sources.' }
+    }[kind] || { title: 'Info', body: '' };
+
+    mr.innerHTML = `
+      <div class="cinema-modal-backdrop" data-action="close-modal">
+        <div class="search-dialog" style="max-width:520px;" onclick="event.stopPropagation()">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h3 style="margin:0;font-size:18px;color:#fff;">${esc(copy.title)}</h3>
+            <button type="button" class="icon-button" data-action="close-modal" aria-label="Close">${ic.close}</button>
+          </div>
+          <p style="margin:0;font-size:13px;line-height:1.7;color:var(--overview);">${esc(copy.body)}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  /* ============================================================
+     RENDER & NAVIGATION
      ============================================================ */
   function render() {
     const app = document.getElementById('app');
@@ -1975,17 +1534,16 @@
     let body = '';
     switch (state.view) {
       case 'home': body = renderHome(); break;
-      case 'movie': body = renderDetail(state.params.id); break;
-      case 'series': body = renderDetail(state.params.id, state.params.season); break;
-      case 'watch': body = renderWatch(state.params.id, state.params); break;
       case 'browse': body = renderBrowse(state.params); break;
+      case 'detail': body = renderDetail(state.params.id, state.params.season); break;
+      case 'watch': body = renderWatch(state.params.id, state.params); break;
       case 'watchlist': body = renderWatchlist(); break;
       case 'profile': body = renderProfile(); break;
       default: body = renderHome();
     }
 
     app.innerHTML = `
-      <header id="site-header" class="${window.scrollY > 10 ? 'scrolled' : ''}">
+      <header id="site-header" class="cinema-header ${window.scrollY > 18 ? 'scrolled' : ''}">
         ${headerHTML()}
       </header>
       ${body}
@@ -1998,17 +1556,11 @@
     attachPostRenderBehaviors();
   }
 
-  function navigate(view, params = {}) {
-    state.view = view;
-    state.params = params;
-    window.scrollTo({ top: 0, behavior: 'auto' });
-    render();
-  }
-
   /* ============================================================
-     3D INTERACTIVE TILT ENGINE (PERFECT GPU PERFORMANCE)
+     3D INTERACTIVE TILT & SCROLL REVEAL ENGINE
      ============================================================ */
   function init3DTilt() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const cards = document.querySelectorAll('.card-3d-wrap');
     cards.forEach(wrap => {
       const card = wrap.querySelector('.card-3d');
@@ -2031,7 +1583,7 @@
       }, { passive: true });
 
       wrap.addEventListener('mouseleave', () => {
-        card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
       }, { passive: true });
     });
   }
@@ -2049,7 +1601,7 @@
           io.unobserve(en.target);
         }
       });
-    }, { threshold: 0.08 });
+    }, { threshold: 0.06 });
     els.forEach(el => io.observe(el));
   }
 
@@ -2058,9 +1610,16 @@
     init3DTilt();
   }
 
-  /* ============================================================
-     HERO ROTATION TIMER
-     ============================================================ */
+  function navigate(view, params = {}) {
+    state.view = view;
+    state.params = params;
+    state.openDropdown = null;
+    closeModals();
+    document.getElementById('mobile-nav')?.classList.remove('open');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    render();
+  }
+
   function resetHeroTimer() {
     clearInterval(state.heroTimer);
     state.heroTimer = setInterval(() => {
@@ -2069,1277 +1628,164 @@
         state.heroIndex = (state.heroIndex + 1) % pool.length;
         render();
       }
-    }, 7500);
+    }, 8000);
   }
 
   /* ============================================================
-     MODALS & POPUPS
+     GLOBAL EVENT DELEGATION
      ============================================================ */
-  function openVideoModal(item, kind) {
-    if (!item) return;
-    const g = primaryGenreColor(item);
-    const label = kind === 'teaser' ? 'Teaser Preview' : 'Official Trailer';
-    const trailerUrl = item.youtubeTrailer || 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1';
-
-    const html = `
-    <div class="modal-scrim video-modal open" id="modalScrim">
-      <div class="modal-box">
-        <div class="vm-player">
-          <iframe
-            src="${trailerUrl}"
-            title="${esc(item.title)} ${label}"
-            style="width:100%;height:100%;border:none;"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowfullscreen>
-          </iframe>
-          <button class="icon-btn vm-close" data-action="close-modal" aria-label="Close">${ic.close}</button>
-        </div>
-      </div>
-    </div>`;
-
-    document.getElementById('modal-root').innerHTML = html;
-    document.getElementById('modalScrim').addEventListener('click', (e) => {
-      if (e.target.id === 'modalScrim') closeModal();
-    });
-  }
-
-  function openAuthModal(mode) {
-    let inner = '';
-    if (mode === 'login') {
-      inner = `
-        <h2>Welcome to HPSTREAM</h2>
-        <div class="modal-sub">Sign in to stream in 4K, manage your watchlist, and save watch history.</div>
-        <div class="form-field"><label>Email</label><input type="email" placeholder="cinema@hpstream.com"></div>
-        <div class="form-field"><label>Password</label><input type="password" placeholder="••••••••"></div>
-        <button class="btn btn-primary modal-full-btn" data-action="demo-login">Sign In</button>
-        <button class="btn btn-ghost modal-full-btn" data-action="demo-login">Continue as Guest (Instant Access)</button>
-        <div class="modal-switch">New to HPSTREAM? <a href="#" data-action="auth-switch" data-mode="register">Create 4K account</a></div>`;
-    } else {
-      inner = `
-        <h2>Create VIP Account</h2>
-        <div class="modal-sub">Join HPSTREAM for unlimited streaming across all devices.</div>
-        <div class="form-field"><label>Full Name</label><input type="text" placeholder="Aria Sharma"></div>
-        <div class="form-field"><label>Email</label><input type="email" placeholder="cinema@hpstream.com"></div>
-        <div class="form-field"><label>Password</label><input type="password" placeholder="••••••••"></div>
-        <button class="btn btn-primary modal-full-btn" data-action="demo-login">Create 4K Account</button>
-        <div class="modal-switch">Already have an account? <a href="#" data-action="auth-switch" data-mode="login">Sign In</a></div>`;
-    }
-
-    const html = `
-    <div class="modal-scrim open" id="modalScrim">
-      <div class="modal-box">
-        <button class="icon-btn modal-close" data-action="close-modal" aria-label="Close">${ic.close}</button>
-        ${inner}
-      </div>
-    </div>`;
-
-    document.getElementById('modal-root').innerHTML = html;
-    document.getElementById('modalScrim').addEventListener('click', (e) => {
-      if (e.target.id === 'modalScrim') closeModal();
-    });
-  }
-
-  function closeModal() {
-    document.getElementById('modal-root').innerHTML = '';
-  }
-
-  function openVlcEffectsModal() {
-    const f = playerState.filters;
-    const html = `
-    <div class="modal-scrim open" id="modalScrim">
-      <div class="modal-box vlc-modal-box" style="max-width:540px;">
-        <div class="vlc-modal-header">
-          <div class="vlc-brand-title">
-            <svg viewBox="0 0 48 48" width="22" height="22" fill="none"><path d="M7 41h34l-3 4H10l-3-4Z" fill="#ff7700"/><path d="M12 37l1.5-4h21l1.5 4H12Z" fill="#ff8800"/><path d="M13.5 33l2-5h17l2 5h-21Z" fill="#ffffff"/><path d="M15.5 28l2.5-6h12l2.5 6h-17Z" fill="#ff8800"/><path d="M18 22l2.5-6h7l2.5 6H18Z" fill="#ffffff"/><path d="M20.5 16l3.5-11 3.5 11h-7Z" fill="#ff7700"/></svg>
-            <h3>VLC Video Effects & Equalizer</h3>
-          </div>
-          <button class="icon-btn modal-close" data-action="close-modal" aria-label="Close">${ic.close}</button>
-        </div>
-        <div class="vlc-modal-body">
-          <div class="vlc-effects-grid">
-            <div class="vlc-effect-ctrl">
-              <div class="vlc-effect-header">
-                <span>Brightness</span>
-                <span id="vlcValBrightness">${f.brightness}%</span>
-              </div>
-              <input type="range" class="vlc-effect-slider" id="vlcBrightnessSlider" min="50" max="150" value="${f.brightness}">
-            </div>
-
-            <div class="vlc-effect-ctrl">
-              <div class="vlc-effect-header">
-                <span>Contrast</span>
-                <span id="vlcValContrast">${f.contrast}%</span>
-              </div>
-              <input type="range" class="vlc-effect-slider" id="vlcContrastSlider" min="50" max="150" value="${f.contrast}">
-            </div>
-
-            <div class="vlc-effect-ctrl">
-              <div class="vlc-effect-header">
-                <span>Saturation</span>
-                <span id="vlcValSaturation">${f.saturation}%</span>
-              </div>
-              <input type="range" class="vlc-effect-slider" id="vlcSaturationSlider" min="0" max="200" value="${f.saturation}">
-            </div>
-
-            <div class="vlc-effect-ctrl">
-              <div class="vlc-effect-header">
-                <span>Hue Rotation</span>
-                <span id="vlcValHue">${f.hue}°</span>
-              </div>
-              <input type="range" class="vlc-effect-slider" id="vlcHueSlider" min="-180" max="180" value="${f.hue}">
-            </div>
-          </div>
-
-          <div style="font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-faint);margin-bottom:8px;">
-            Quick Presets
-          </div>
-          <div class="vlc-pill-group" style="margin-bottom:20px;">
-            <button class="vlc-pill" data-action="vlc-set-preset" data-preset="normal">Default</button>
-            <button class="vlc-pill" data-action="vlc-set-preset" data-preset="vivid">Vivid Cinema</button>
-            <button class="vlc-pill" data-action="vlc-set-preset" data-preset="warm">Anti-Blue Warm</button>
-            <button class="vlc-pill" data-action="vlc-set-preset" data-preset="contrast">High Contrast</button>
-            <button class="vlc-pill" data-action="vlc-set-preset" data-preset="noir">Noir B&W</button>
-          </div>
-
-          <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--vlc-line);">
-            <button class="btn btn-outline btn-sm" data-action="vlc-reset-effects">Reset to Defaults</button>
-            <button class="btn btn-primary btn-sm" data-action="close-modal">Done</button>
-          </div>
-        </div>
-      </div>
-    </div>`;
-
-    document.getElementById('modal-root').innerHTML = html;
-    document.getElementById('modalScrim').addEventListener('click', (e) => {
-      if (e.target.id === 'modalScrim') closeModal();
-    });
-  }
-
-  function openVlcMediaModal() {
-    const html = `
-    <div class="modal-scrim open" id="modalScrim">
-      <div class="modal-box vlc-modal-box" style="max-width:560px;">
-        <div class="vlc-modal-header">
-          <div class="vlc-brand-title">
-            <svg viewBox="0 0 48 48" width="22" height="22" fill="none"><path d="M7 41h34l-3 4H10l-3-4Z" fill="#ff7700"/><path d="M12 37l1.5-4h21l1.5 4H12Z" fill="#ff8800"/><path d="M13.5 33l2-5h17l2 5h-21Z" fill="#ffffff"/><path d="M15.5 28l2.5-6h12l2.5 6h-17Z" fill="#ff8800"/><path d="M18 22l2.5-6h7l2.5 6H18Z" fill="#ffffff"/><path d="M20.5 16l3.5-11 3.5 11h-7Z" fill="#ff7700"/></svg>
-            <h3>VLC Media Player — Open Local File or URL</h3>
-          </div>
-          <button class="icon-btn modal-close" data-action="close-modal" aria-label="Close">${ic.close}</button>
-        </div>
-        <div class="vlc-modal-body">
-          <div class="vlc-dropzone" id="vlcDropzone">
-            <div class="vlc-drop-icon">📁</div>
-            <h4 style="font-size:15px;margin-bottom:6px;color:#fff;">Drag & Drop Video File Here</h4>
-            <p style="font-size:12px;color:var(--text-faint);margin-bottom:14px;">Supports MP4, WebM, MKV, AVI, MOV with VLC hardware acceleration</p>
-            <label class="btn btn-primary btn-sm" style="cursor:pointer;display:inline-block;">
-              Browse Video File
-              <input type="file" id="vlcFileInput" accept="video/*,.mkv,.mp4,.webm" style="display:none;">
-            </label>
-          </div>
-
-          <div class="vlc-divider"><span>OR PLAY STREAM NETWORK URL</span></div>
-
-          <div class="form-field">
-            <label>Direct Stream URL (.mp4, .m3u8, .webm)</label>
-            <div class="vlc-url-input-wrap">
-              <input type="url" id="vlcUrlInput" placeholder="https://example.com/movie.mp4 or .m3u8">
-              <button class="btn btn-primary btn-sm" id="vlcPlayUrlBtn">Play</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>`;
-
-    document.getElementById('modal-root').innerHTML = html;
-    document.getElementById('modalScrim').addEventListener('click', (e) => {
-      if (e.target.id === 'modalScrim') closeModal();
-    });
-
-    const dropzone = document.getElementById('vlcDropzone');
-    const fileInput = document.getElementById('vlcFileInput');
-    const playUrlBtn = document.getElementById('vlcPlayUrlBtn');
-    const urlInput = document.getElementById('vlcUrlInput');
-
-    if (dropzone && fileInput) {
-      dropzone.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        dropzone.classList.add('dragover');
-      });
-      dropzone.addEventListener('dragleave', () => {
-        dropzone.classList.remove('dragover');
-      });
-      dropzone.addEventListener('drop', (e) => {
-        e.preventDefault();
-        dropzone.classList.remove('dragover');
-        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
-          const file = e.dataTransfer.files[0];
-          const fileUrl = URL.createObjectURL(file);
-          closeModal();
-          loadVlcNativePlayer(fileUrl, file.name);
-        }
-      });
-      fileInput.addEventListener('change', () => {
-        if (fileInput.files && fileInput.files[0]) {
-          const file = fileInput.files[0];
-          const fileUrl = URL.createObjectURL(file);
-          closeModal();
-          loadVlcNativePlayer(fileUrl, file.name);
-        }
-      });
-    }
-
-    if (playUrlBtn && urlInput) {
-      playUrlBtn.addEventListener('click', () => {
-        const u = urlInput.value.trim();
-        if (u) {
-          closeModal();
-          loadVlcNativePlayer(u, 'Network Stream');
-        } else {
-          showToast('Please enter a valid video stream URL');
-        }
-      });
-    }
-  }
-
-  function openVlcShortcutsModal() {
-    const html = `
-    <div class="modal-scrim open" id="modalScrim">
-      <div class="modal-box vlc-modal-box" style="max-width:540px;">
-        <div class="vlc-modal-header">
-          <div class="vlc-brand-title">
-            <svg viewBox="0 0 48 48" width="22" height="22" fill="none"><path d="M7 41h34l-3 4H10l-3-4Z" fill="#ff7700"/><path d="M12 37l1.5-4h21l1.5 4H12Z" fill="#ff8800"/><path d="M13.5 33l2-5h17l2 5h-21Z" fill="#ffffff"/><path d="M15.5 28l2.5-6h12l2.5 6h-17Z" fill="#ff8800"/><path d="M18 22l2.5-6h7l2.5 6H18Z" fill="#ffffff"/><path d="M20.5 16l3.5-11 3.5 11h-7Z" fill="#ff7700"/></svg>
-            <h3>VLC Keyboard Shortcuts</h3>
-          </div>
-          <button class="icon-btn modal-close" data-action="close-modal" aria-label="Close">${ic.close}</button>
-        </div>
-        <div class="vlc-modal-body">
-          <table class="vlc-shortcuts-table">
-            <tbody>
-              <tr><td><span class="vlc-kbd">Space</span> / <span class="vlc-kbd">K</span></td><td>Play / Pause</td></tr>
-              <tr><td><span class="vlc-kbd">F</span> / Double Click</td><td>Toggle True Fullscreen</td></tr>
-              <tr><td><span class="vlc-kbd">T</span></td><td>Toggle Theater Wide Mode</td></tr>
-              <tr><td><span class="vlc-kbd">M</span></td><td>Mute / Unmute Audio</td></tr>
-              <tr><td><span class="vlc-kbd">↑</span> / <span class="vlc-kbd">↓</span></td><td>Volume Up / Down (up to 150% Boost)</td></tr>
-              <tr><td><span class="vlc-kbd">←</span> / <span class="vlc-kbd">→</span></td><td>Seek 10s Backward / Forward</td></tr>
-              <tr><td><span class="vlc-kbd">[</span> / <span class="vlc-kbd">]</span></td><td>Speed Down / Up</td></tr>
-              <tr><td><span class="vlc-kbd">A</span></td><td>Cycle Aspect Ratio (16:9, 21:9, 4:3, Fill)</td></tr>
-              <tr><td><span class="vlc-kbd">L</span></td><td>Toggle Cinema Lights Off Mode</td></tr>
-              <tr><td><span class="vlc-kbd">N</span></td><td>Next Episode (TV Series & Anime)</td></tr>
-              <tr><td><span class="vlc-kbd">E</span></td><td>Step Frame Forward (Native VLC)</td></tr>
-              <tr><td><span class="vlc-kbd">S</span></td><td>Capture Frame Snapshot to PNG</td></tr>
-              <tr><td><span class="vlc-kbd">?</span></td><td>Open Shortcuts Help</td></tr>
-              <tr><td><span class="vlc-kbd">Esc</span></td><td>Exit Fullscreen / Lights / Dialogs</td></tr>
-            </tbody>
-          </table>
-          <div style="text-align:right;margin-top:16px;">
-            <button class="btn btn-primary btn-sm" data-action="close-modal">Got It</button>
-          </div>
-        </div>
-      </div>
-    </div>`;
-
-    document.getElementById('modal-root').innerHTML = html;
-    document.getElementById('modalScrim').addEventListener('click', (e) => {
-      if (e.target.id === 'modalScrim') closeModal();
-    });
-  }
-
-  function showToast(msg) {
-    const root = document.getElementById('toast-root');
-    if (!root) return;
-    const t = document.createElement('div');
-    t.className = 'toast';
-    t.innerHTML = `${ic.check} ${esc(msg)}`;
-    root.appendChild(t);
-    setTimeout(() => {
-      t.style.opacity = '0';
-      t.style.transform = 'translateY(12px) scale(0.95)';
-      t.style.transition = 'all 0.3s ease';
-      setTimeout(() => t.remove(), 300);
-    }, 2400);
-  }
-
-  /* ============================================================
-     TMDB API ENGINE (WITH SAFE PROMISES & NULL GUARDS)
-     ============================================================ */
-  const SUPABASE_TMDB_URL = "https://hwuguxuqytxdslbuawdp.supabase.co/functions/v1/tmdb";
-  const TMDB_IMAGE_BASE = "https://image.tmdb.org/t/p/";
-
-  async function getStreamUrl(item, season = null, episode = null) {
-  const params = {
-    action: "stream",
-    type: item.type === "series" ? "tv" : "movie",
-    id: item.tmdbId
-  };
-  if (item.type === "series") {
-    params.season = season;
-    params.episode = episode;
-  }
-  const query = new URLSearchParams(params);
-  const response = await fetch(
-    `${SUPABASE_TMDB_URL}?${query.toString()}`
-  );
-  if (!response.ok) {
-    throw new Error(`Stream error ${response.status}`);
-  }
-  const data = await response.json();
-  if (!data.embed_url) {
-    throw new Error("Stream URL not found");
-  }
-  return data.embed_url;
-}
-  function tmdbImage(path, size = "w780") {
-    return path ? `${TMDB_IMAGE_BASE}${size}${path}` : "";
-  }
-  async function tmdbRequest(action, params = {}) {
-    const query = new URLSearchParams({ action, ...params });
-    const response = await fetch(`${SUPABASE_TMDB_URL}?${query.toString()}`);
-    if (!response.ok) throw new Error(`TMDB error ${response.status}`);
-    return await response.json();
-  }
-
-  const TMDB_GENRES = {
-    28: "Action", 12: "Adventure", 16: "Animation", 35: "Comedy",
-    80: "Crime", 99: "Documentary", 18: "Drama", 14: "Fantasy",
-    27: "Horror", 9648: "Mystery", 10749: "Romance", 878: "Sci-Fi", 53: "Thriller"
-  };
-
-  function convertTMDBTitle(item, forcedType = null) {
-    const isSeries = forcedType === "series" || item.media_type === "tv" || !!item.name;
-    const title = isSeries ? item.name : item.title;
-    const date = isSeries ? item.first_air_date : item.release_date;
-    const language = String(item.original_language || "").toLowerCase();
-
-    let category = "hollywood";
-    if (isSeries) {
-      if (language === "ko") category = "kdrama";
-      else if (language === "ja") category = "anime";
-      else category = "webseries";
-    } else {
-      if (["hi", "ta", "te", "ml", "kn"].includes(language)) category = "bollywood";
-    }
-
-    const genres = Array.isArray(item.genre_ids)
-      ? item.genre_ids.map(id => TMDB_GENRES[id]).filter(Boolean)
-      : (Array.isArray(item.genres) ? item.genres.map(g => g.name || g).filter(Boolean) : ["Drama"]);
-
-    return {
-      id: `${isSeries ? "tv" : "movie"}-${item.id}`,
-      tmdbId: item.id,
-      title: title || "Untitled",
-      type: isSeries ? "series" : "movie",
-      category,
-      tagline: item.overview ? item.overview.split(".")[0] : "A spectacular streaming journey.",
-      rating: Number(item.vote_average || 8.0).toFixed(1),
-      year: date ? Number(date.slice(0, 4)) : 2026,
-      duration: item.runtime ? `${Math.floor(item.runtime / 60)}h ${item.runtime % 60}m` : (isSeries ? 'Series' : '2h 10m'),
-      age: item.adult ? "A 18+" : "U/A 13+",
-      languages: language ? [language.toUpperCase(), 'English'] : ["English"],
-      genres: genres.length ? genres : ["Action", "Drama"],
-      quality: ["4K", "HD"],
-      cast: item.credits && item.credits.cast ? item.credits.cast.slice(0, 4).map(c => c.name) : ["Adrian Cole", "Nina Marsh"],
-      director: item.credits && item.credits.crew ? (item.credits.crew.find(c => c.job === 'Director')?.name || 'Cinema Studio') : 'Marcus Feld',
-      description: item.overview || "Stream this blockbuster exclusively on HPSTREAM in stunning 4K and Dolby Audio.",
-      isTrending: item.vote_average > 7.4,
-      isNew: true,
-      trailerLen: "2:15",
-      teaserLen: "0:45",
-      poster: tmdbImage(item.poster_path, "w780") || primaryGenreColor({ genres }).img,
-      backdrop: tmdbImage(item.backdrop_path, "w1280") || tmdbImage(item.poster_path, "w780"),
-      youtubeTrailer: 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1',
-      seasons: []
-    };
-  }
-
-  async function getTMDBMovie(id) {
-    try {
-      const data = await tmdbRequest("movie", { id: String(id) });
-      return convertTMDBTitle(data, "movie");
-    } catch {
-      return byId[id] || INITIAL_TITLES[0];
-    }
-  }
-
-  async function getTMDBTV(id) {
-    try {
-      const data = await tmdbRequest("tv", { id: String(id) });
-      const converted = convertTMDBTitle(data, "series");
-      if (Array.isArray(data.seasons)) {
-        converted.seasons = data.seasons.filter(s => s.season_number > 0).map(s => ({
-          season: s.season_number,
-          name: s.name,
-          episodes: [
-            ep(1, `${s.name || 'Season ' + s.season_number} Premiere`, '48m', 'The story begins with unexpected twists across the city.')
-          ]
-        }));
-      }
-      return converted;
-    } catch {
-      return byId[id] || INITIAL_TITLES[2];
-    }
-  }
-
-  async function searchTMDB(query) {
-    if (!query || !query.trim()) return [];
-    try {
-      const data = await tmdbRequest("search", { query: query.trim(), page: '1' });
-      return (data.results || [])
-        .filter(item => !item.adult)
-        .map(item => convertTMDBTitle(item, item.media_type === "tv" ? "series" : "movie"));
-    } catch (e) {
-      console.warn('TMDB search error:', e);
-      return [];
-    }
-  }
-
-  async function loadHPStreamTMDB() {
-    try {
-      const [trendingData, popularData] = await Promise.allSettled([
-        tmdbRequest("trending", { page: '1' }),
-        tmdbRequest("popular", { page: '1' })
-      ]);
-
-      const freshItems = [];
-      if (trendingData.status === 'fulfilled' && trendingData.value && Array.isArray(trendingData.value.results)) {
-        freshItems.push(...trendingData.value.results.map(i => convertTMDBTitle(i)));
-      }
-      if (popularData.status === 'fulfilled' && popularData.value && Array.isArray(popularData.value.results)) {
-        freshItems.push(...popularData.value.results.map(i => convertTMDBTitle(i, 'movie')));
-      }
-
-      if (freshItems.length) {
-        // Merge without duplicates
-        const map = new Map();
-        [...freshItems, ...INITIAL_TITLES].forEach(item => {
-          if (item && !map.has(item.id)) {
-            map.set(item.id, item);
-          }
-        });
-        TITLES = Array.from(map.values());
-        rebuildIndex();
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-action]');
+    if (!el) {
+      if (state.openDropdown && !e.target.closest('.nav-item')) {
+        state.openDropdown = null;
         render();
       }
-    } catch (error) {
-      console.info('Using local high-speed master catalog.');
+      return;
     }
-  }
-
-  /* ============================================================
-     UNIFIED EVENT LISTENERS (NO DUPLICATES)
-     ============================================================ */
-  document.addEventListener('click', async (e) => {
-    const el = e.target.closest('[data-action]');
-    if (!el) return;
 
     const action = el.dataset.action;
     const id = el.dataset.id;
+    const val = el.dataset.val;
+
+    if (action === 'toggle-watchlist') {
+      e.stopPropagation();
+      if (!id) return;
+      if (state.watchlist.has(id)) {
+        state.watchlist.delete(id);
+        showToast('Removed from My List');
+      } else {
+        state.watchlist.add(id);
+        showToast('Added to My List');
+      }
+      saveWatchlist();
+      render();
+      return;
+    }
 
     switch (action) {
       case 'go-home':
+        e.preventDefault();
         navigate('home');
         break;
-
-      case 'go-home-browse':
-        navigate('browse', {});
+      case 'open-detail':
+        navigate('detail', { id });
         break;
-
-      case 'open-detail': {
-        const item = byId[id];
-        if (!item) return;
-
-        if (item.type === 'series') {
-          if (!item.seasons || !item.seasons.length) {
-            try {
-              const cleanId = String(id).replace(/^tv-/, '');
-              const tvDetails = await getTMDBTV(cleanId);
-              if (tvDetails && tvDetails.seasons && tvDetails.seasons.length) {
-                item.seasons = tvDetails.seasons;
-              }
-            } catch (err) {
-              console.warn('Series detail fallback active:', err);
-            }
-          }
-          navigate('series', { id: item.id });
-        } else {
-          navigate('movie', { id: item.id });
-        }
+      case 'go-watch':
+        navigate('watch', { id, season: 1, ep: 1 });
         break;
-      }
-
-      case 'player-toggle-play': {
-        const plays = document.querySelectorAll('.player-bottom-left .play-icon');
-        const pauses = document.querySelectorAll('.player-bottom-left .pause-icon');
-        if (plays.length && pauses.length) {
-          const isPaused = pauses[0].style.display === 'none';
-          plays.forEach(p => p.style.display = isPaused ? 'none' : 'block');
-          pauses.forEach(p => p.style.display = isPaused ? 'block' : 'none');
-          showToast(isPaused ? '▶ Playback Resumed' : '⏸ Playback Paused');
-        }
+      case 'go-watch-ep':
+        navigate('watch', { id, season: Number(el.dataset.season) || 1, ep: Number(el.dataset.ep) || 1 });
         break;
-      }
-
-      case 'player-seek-back': {
-        state.playerPct = Math.max(0, (state.playerPct || 15) - 5);
-        document.getElementById('playerTimelineProgress').style.width = state.playerPct + '%';
-        document.getElementById('playerTimelineHandle').style.left = state.playerPct + '%';
-        const curTimeStr = Math.floor((state.playerPct / 100) * 115) + ':20';
-        document.getElementById('playerCurrentTime').textContent = curTimeStr;
-        showToast('⏪ Rewound 10s');
+      case 'switch-season':
+        navigate('detail', { id, season: Number(el.dataset.season) || 1 });
         break;
-      }
-
-      case 'player-seek-fw': {
-        state.playerPct = Math.min(100, (state.playerPct || 15) + 5);
-        document.getElementById('playerTimelineProgress').style.width = state.playerPct + '%';
-        document.getElementById('playerTimelineHandle').style.left = state.playerPct + '%';
-        const curTimeStr = Math.floor((state.playerPct / 100) * 115) + ':20';
-        document.getElementById('playerCurrentTime').textContent = curTimeStr;
-        showToast('⏩ Fast Forwarded 10s');
-        break;
-      }
-
-      case 'player-timeline-click': {
-        const container = document.getElementById('playerTimeline');
-        if (container && e.clientX) {
-          const rect = container.getBoundingClientRect();
-          const pct = Math.min(100, Math.max(0, Math.round(((e.clientX - rect.left) / rect.width) * 100)));
-          state.playerPct = pct;
-          const progBar = document.getElementById('playerTimelineProgress');
-          const handle = document.getElementById('playerTimelineHandle');
-          if (progBar) progBar.style.width = pct + '%';
-          if (handle) handle.style.left = pct + '%';
-          const curTimeStr = Math.floor((pct / 100) * 115) + ':20';
-          const timeElem = document.getElementById('playerCurrentTime');
-          if (timeElem) timeElem.textContent = curTimeStr;
-        }
-        break;
-      }
-
-      case 'player-skip-intro': {
-        state.playerPct = Math.min(100, (state.playerPct || 15) + 12);
-        document.getElementById('playerTimelineProgress').style.width = state.playerPct + '%';
-        document.getElementById('playerTimelineHandle').style.left = state.playerPct + '%';
-        const curTimeStr = Math.floor((state.playerPct / 100) * 115) + ':20';
-        document.getElementById('playerCurrentTime').textContent = curTimeStr;
-        showToast('⏭ Intro Skipped');
-        document.getElementById('skipIntroBtn').style.display = 'none';
-        break;
-      }
-
-      case 'player-toggle-mute': {
-        const volSlider = document.getElementById('playerVolSlider');
-        const volOn = document.querySelector('#playerMuteBtn .vol-on');
-        const volOff = document.querySelector('#playerMuteBtn .vol-off');
-        if (volSlider) {
-          const isMute = volSlider.value > '0';
-          volSlider.value = isMute ? '0' : '100';
-          if (volOn) volOn.style.display = isMute ? 'none' : 'block';
-          if (volOff) volOff.style.display = isMute ? 'block' : 'none';
-          showToast(isMute ? '🔇 Volume Muted' : '🔊 Volume Restored');
-        }
-        break;
-      }
-
-      case 'player-toggle-speed-menu': {
-        document.getElementById('playerSpeedDropdown')?.classList.toggle('open');
-        break;
-      }
-
-      case 'player-set-speed': {
-        const spd = el.dataset.speed;
-        const lbl = document.getElementById('playerSpeedLabel');
-        if (lbl) lbl.textContent = parseFloat(spd).toFixed(1) + 'x';
-        document.querySelectorAll('.speed-opt').forEach(opt => {
-          opt.classList.toggle('active', opt.dataset.speed === spd);
-        });
-        document.getElementById('playerSpeedDropdown')?.classList.remove('open');
-        showToast(`Playback Speed set to ${spd}x`);
-        break;
-      }
-
-      case 'player-toggle-theater': {
-        const shell = document.getElementById('hpVideoPlayer');
-        if (shell) {
-          const tMode = shell.classList.toggle('theater-mode');
-          showToast(tMode ? '🎭 Theater Mode Enabled' : '🎭 Theater Mode Disabled');
-        }
-        break;
-      }
-
-      case 'player-toggle-pip': {
-        showToast('📺 Picture-In-Picture activated');
-        break;
-      }
-
-      case 'player-toggle-fullscreen': {
-        toggleFullscreen();
-        break;
-      }
-
-      case 'go-watch': {
-        navigate('watch', { id });
-        state.playerPct = 12;
-        break;
-      }
-
-      case 'go-watch-episode': {
-        navigate('watch', {
-          id,
-          season: parseInt(el.dataset.season, 10) || 1,
-          ep: parseInt(el.dataset.ep, 10) || 1
-        });
-        state.playerPct = 5;
-        break;
-      }
-
-      case 'series-season':
-        state.params = { id: el.dataset.id, season: parseInt(el.dataset.season, 10) };
+      case 'switch-server':
+        state.activeServer = el.dataset.server;
         render();
+        showToast(`Switched to ${EMBED_SERVERS[state.activeServer]?.name || state.activeServer}`);
         break;
-
-      case 'nav-cat': {
-        const cat = el.dataset.cat;
-        document.getElementById('mobile-nav')?.classList.remove('open');
-        if (cat === 'genres') {
-          navigate('browse', { title: 'Explore Genres' });
-          setTimeout(() => document.getElementById('filtersPanel')?.classList.add('open'), 60);
-        } else if (cat === 'all') {
-          navigate('browse', { category: 'all', title: 'All Titles in 4K' });
-        } else {
-          const match = CATS.find(c => c.key === cat);
-          navigate('browse', { category: cat, title: match ? match.label : 'Explore' });
-        }
-        break;
-      }
-
-      case 'genre-click':
-        navigate('browse', { genre: el.dataset.genre });
-        break;
-
-      case 'see-trending':
-        navigate('browse', { title: 'Trending Worldwide' });
-        state.activeFilters = { sort: 'trending' };
-        render();
-        break;
-
-      case 'see-recent':
-        navigate('browse', { title: 'Newly Added Cinema' });
-        state.activeFilters = { sort: 'latest' };
-        render();
-        break;
-
-      case 'see-recommended':
-        navigate('browse', { title: 'Recommended Cinema' });
-        break;
-
-      case 'popular-tab':
-        state.popularCat = el.dataset.cat;
-        render();
-        break;
-
-      case 'toggle-watchlist': {
-        if (state.watchlist.has(id)) {
-          state.watchlist.delete(id);
-          showToast('Removed from Watchlist');
-        } else {
-          state.watchlist.add(id);
-          showToast('Added to Watchlist');
-        }
-        saveWatchlist();
-        render();
-        break;
-      }
-
-      case 'remove-watchlist':
-        state.watchlist.delete(id);
-        saveWatchlist();
-        showToast('Removed from Watchlist');
-        render();
-        break;
-
       case 'go-watchlist':
-        document.getElementById('mobile-nav')?.classList.remove('open');
         navigate('watchlist');
         break;
-
-      case 'profile-click':
-        document.getElementById('mobile-nav')?.classList.remove('open');
-        state.isLoggedIn ? navigate('profile') : openAuthModal('login');
+      case 'go-profile':
+        navigate('profile');
         break;
-
-      case 'logout':
-        state.isLoggedIn = false;
-        localStorage.removeItem(STORAGE_KEYS.USER);
-        navigate('home');
-        showToast('Signed out successfully');
+      case 'browse-type':
+        navigate('browse', { type: val });
         break;
-
-      case 'scroll-continue':
-        document.getElementById('pv-continue')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      case 'browse-cat':
+        navigate('browse', { category: val });
         break;
-
-      case 'open-search':
-        navigate('browse', { title: 'Search 4K Cinema' });
-        setTimeout(() => document.getElementById('searchInput')?.focus(), 100);
+      case 'browse-genre':
+        navigate('browse', { genre: val });
         break;
-
-      case 'clear-search':
-        state.params = {};
-        state.activeFilters = {};
-        navigate('browse', {});
+      case 'browse-network':
+        navigate('browse', { network: val });
         break;
-
-      case 'rail-scroll': {
-        const rail = document.getElementById(el.dataset.target);
-        if (rail) rail.scrollBy({ left: 340 * parseInt(el.dataset.dir, 10), behavior: 'smooth' });
+      case 'browse-year':
+        navigate('browse', { year: val });
+        break;
+      case 'browse-filter':
+        navigate('browse', { filter: val });
+        break;
+      case 'toggle-nav-dropdown': {
+        const key = el.dataset.key;
+        state.openDropdown = state.openDropdown === key ? null : key;
+        render();
         break;
       }
-
-      case 'hero-prev':
-        state.heroIndex = (state.heroIndex - 1 + getHeroPool().length) % getHeroPool().length;
-        render();
-        resetHeroTimer();
+      case 'rail-scroll': {
+        const rail = document.getElementById(el.dataset.target);
+        if (rail) {
+          const dir = Number(el.dataset.dir) || 1;
+          rail.scrollBy({ left: dir * rail.clientWidth * 0.85, behavior: 'smooth' });
+        }
         break;
-
-      case 'hero-next':
-        state.heroIndex = (state.heroIndex + 1) % getHeroPool().length;
-        render();
-        resetHeroTimer();
-        break;
-
+      }
       case 'hero-goto':
-        state.heroIndex = parseInt(el.dataset.idx, 10);
-        render();
+        state.heroIndex = Number(el.dataset.idx) || 0;
         resetHeroTimer();
+        render();
         break;
-
+      case 'hero-prev': {
+        const pool = getHeroPool();
+        state.heroIndex = (state.heroIndex - 1 + pool.length) % pool.length;
+        resetHeroTimer();
+        render();
+        break;
+      }
+      case 'hero-next': {
+        const pool = getHeroPool();
+        state.heroIndex = (state.heroIndex + 1) % pool.length;
+        resetHeroTimer();
+        render();
+        break;
+      }
+      case 'open-search':
+        openSearchModal();
+        break;
       case 'open-trailer':
-        openVideoModal(byId[id], el.dataset.kind);
+        openTrailerModal(id);
         break;
-
+      case 'open-policy':
+        openPolicyModal(val);
+        break;
+      case 'close-modal':
+        closeModals();
+        break;
       case 'open-mobile-nav':
         document.getElementById('mobile-nav')?.classList.add('open');
         break;
-
       case 'close-mobile-nav':
         document.getElementById('mobile-nav')?.classList.remove('open');
         break;
-
-      case 'toggle-filters':
-        document.getElementById('filtersPanel')?.classList.toggle('open');
-        break;
-
-      case 'share': {
-        const item = byId[id] || INITIAL_TITLES[0];
-        const shareUrl = window.location.href;
-        if (navigator.share) {
-          navigator.share({ title: item.title, text: `Watch ${item.title} on HPSTREAM in 4K:`, url: shareUrl }).catch(() => {});
-        } else if (navigator.clipboard) {
-          navigator.clipboard.writeText(shareUrl).then(() => showToast('Stream link copied to clipboard!'));
-        }
-        break;
-      }
-
-      case 'auth-switch':
-        openAuthModal(el.dataset.mode);
-        break;
-
-      case 'demo-login':
-        state.isLoggedIn = true;
-        localStorage.setItem(STORAGE_KEYS.USER, 'demo_user');
-        closeModal();
-        navigate('profile');
-        showToast('Signed in successfully!');
-        break;
-
-      case 'close-modal':
-        closeModal();
-        break;
-
-      case 'switch-server': {
-        const serverKey = el.dataset.server;
-        if (!STREAM_SERVERS[serverKey]) break;
-        loadPlayerServer(serverKey);
-        showToast(`${STREAM_SERVERS[serverKey].name} server selected`);
-        break;
-      }
-
-      case 'switch-next-server': {
-        switchNextServer();
-        break;
-      }
-
-      case 'reload-stream': {
-        loadPlayerServer(playerState.currentServer || 'superstream');
-        showToast('🔄 Stream Reloaded');
-        break;
-      }
-
-      case 'vlc-toggle-aspect': {
-        cycleAspectRatio();
-        break;
-      }
-
-      case 'vlc-set-aspect': {
-        const ratio = el.dataset.ratio;
-        playerState.aspectRatio = ratio;
-        const shell = document.getElementById('hpVideoPlayer');
-        if (shell) shell.setAttribute('data-ratio', ratio);
-        document.querySelectorAll('.vlc-aspect-pill').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.ratio === ratio);
-        });
-        showVlcOsd(`Aspect Ratio: ${ratio.replace('-', ':')}`, '📐');
-        break;
-      }
-
-      case 'vlc-open-effects': {
-        openVlcEffectsModal();
-        break;
-      }
-
-      case 'vlc-set-preset': {
-        const preset = el.dataset.preset;
-        if (preset === 'normal') {
-          playerState.filters = { brightness: 100, contrast: 100, saturation: 100, hue: 0, invert: 0, sepia: 0 };
-        } else if (preset === 'vivid') {
-          playerState.filters = { brightness: 105, contrast: 118, saturation: 135, hue: 0, invert: 0, sepia: 0 };
-        } else if (preset === 'warm') {
-          playerState.filters = { brightness: 92, contrast: 98, saturation: 90, hue: -8, invert: 0, sepia: 35 };
-        } else if (preset === 'contrast') {
-          playerState.filters = { brightness: 110, contrast: 135, saturation: 110, hue: 0, invert: 0, sepia: 0 };
-        } else if (preset === 'noir') {
-          playerState.filters = { brightness: 105, contrast: 125, saturation: 0, hue: 0, invert: 0, sepia: 0 };
-        }
-        applyVLCFilters();
-        showVlcOsd(`Preset: ${preset.toUpperCase()}`, '🎛️');
-        const bs = document.getElementById('vlcBrightnessSlider');
-        if (bs) bs.value = playerState.filters.brightness;
-        const cs = document.getElementById('vlcContrastSlider');
-        if (cs) cs.value = playerState.filters.contrast;
-        const ss = document.getElementById('vlcSaturationSlider');
-        if (ss) ss.value = playerState.filters.saturation;
-        const hs = document.getElementById('vlcHueSlider');
-        if (hs) hs.value = playerState.filters.hue;
-        break;
-      }
-
-      case 'vlc-reset-effects': {
-        playerState.filters = { brightness: 100, contrast: 100, saturation: 100, hue: 0, invert: 0, sepia: 0 };
-        applyVLCFilters();
-        showVlcOsd('Video Effects: Default', '🎛️');
-        closeModal();
-        break;
-      }
-
-      case 'vlc-toggle-lights': {
-        toggleLightsOff();
-        break;
-      }
-
-      case 'vlc-open-media': {
-        openVlcMediaModal();
-        break;
-      }
-
-      case 'vlc-open-shortcuts': {
-        openVlcShortcutsModal();
-        break;
-      }
-
-      case 'vlc-take-snapshot': {
-        takeVlcSnapshot();
-        break;
-      }
-
-      case 'vlc-step-frame': {
-        const video = document.getElementById('vlcHtml5Video');
-        if (video) {
-          video.currentTime += 1 / 30;
-          showVlcOsd('Frame +1', '⏭');
-        } else {
-          showToast('⏭ Frame Step is active in VLC Direct Video Mode');
-        }
-        break;
-      }
-
-      case 'vlc-toggle-time-mode': {
-        playerState.showRemainingTime = !playerState.showRemainingTime;
-        updateNativeTime();
-        break;
-      }
-
-      case 'vlc-boost-volume': {
-        const cur = playerState.volume || 100;
-        let nextVol = 100;
-        if (cur <= 100) nextVol = 125;
-        else if (cur <= 125) nextVol = 150;
-        else nextVol = 100;
-        playerState.volume = nextVol;
-        const slider = document.getElementById('vlcVolSlider');
-        if (slider) slider.value = nextVol;
-        const badge = document.getElementById('vlcVolBoostBadge');
-        if (badge) badge.textContent = nextVol + '%';
-        const video = document.getElementById('vlcHtml5Video');
-        if (video) video.volume = Math.min(1, nextVol / 100);
-        showVlcOsd(`Volume: ${nextVol}%`, nextVol > 100 ? '🔊⚡' : '🔊');
-        break;
-      }
-
-      case 'switch-lang': {
-        const langName = el.dataset.langName;
-        // Update active tab UI
-        document.querySelectorAll('.lang-tab').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.langName === langName);
-        });
-        playerState.currentLang = langName;
-        showToast(`${langName} audio / subtitle selected`);
-        break;
-      }
-
-      default:
-        break;
-    }
-  });
-
-  /* ============================================================
-     LIVE SEARCH & FILTER INPUT LISTENER
-     ============================================================ */
-  let searchDebounceTimer = null;
-  document.addEventListener('input', (e) => {
-    if (e.target.id === 'searchInput') {
-      const q = e.target.value.trim();
-      state.params = { ...state.params, q };
-      const box = document.getElementById('suggestBox');
-
-      clearTimeout(searchDebounceTimer);
-      searchDebounceTimer = setTimeout(async () => {
-        if (!q) {
-          if (box) box.innerHTML = '';
-          render();
-          document.getElementById('searchInput')?.focus();
-          return;
-        }
-
-        // Live suggestions
-        const localMatches = TITLES.filter(t => t.title.toLowerCase().includes(q.toLowerCase())).slice(0, 5);
-        if (box) {
-          box.innerHTML = localMatches.length ? `
-            <div class="suggest-drop">
-              ${localMatches.map(item => `
-                <div class="suggest-item" data-action="open-detail" data-id="${item.id}">
-                  <div class="sp" style="background-image:url('${item.poster || primaryGenreColor(item).img}');"></div>
-                  <div>
-                    <div class="st">${esc(item.title)}</div>
-                    <div class="ss">${item.year || '2026'} · ${item.type === 'series' ? 'Series' : 'Movie'}</div>
-                  </div>
-                </div>`).join('')}
-            </div>` : '';
-        }
-
-        // Search TMDB in background if local results are few
-        if (localMatches.length < 3) {
-          try {
-            const tmdbResults = await searchTMDB(q);
-            if (tmdbResults.length) {
-              const map = new Map();
-              [...tmdbResults, ...TITLES].forEach(item => map.set(item.id, item));
-              TITLES = Array.from(map.values());
-              rebuildIndex();
-            }
-          } catch {}
-        }
+      case 'clear-history':
+        localStorage.removeItem('hpstream_history');
+        showToast('Watch history cleared');
         render();
-        const input = document.getElementById('searchInput');
-        if (input) {
-          input.focus();
-          input.setSelectionRange(input.value.length, input.value.length);
-        }
-      }, 300);
-    }
-
-    if (e.target.dataset && e.target.dataset.fkey) {
-      state.activeFilters = state.activeFilters || {};
-      state.activeFilters[e.target.dataset.fkey] = e.target.value;
-      const curScroll = window.scrollY;
-      render();
-      document.getElementById('filtersPanel')?.classList.add('open');
-      window.scrollTo(0, curScroll);
-    }
-
-    // VLC Volume & Effects Slider Listeners
-    if (e.target.id === 'vlcVolSlider') {
-      const vol = parseInt(e.target.value, 10);
-      playerState.volume = vol;
-      const badge = document.getElementById('vlcVolBoostBadge');
-      if (badge) badge.textContent = vol + '%';
-      const video = document.getElementById('vlcHtml5Video');
-      if (video) video.volume = Math.min(1, vol / 100);
-      showVlcOsd(`Volume: ${vol}%`, vol > 100 ? '🔊⚡' : '🔊');
-    }
-    if (e.target.id === 'vlcBrightnessSlider') {
-      playerState.filters.brightness = e.target.value;
-      const lbl = document.getElementById('vlcValBrightness');
-      if (lbl) lbl.textContent = e.target.value + '%';
-      applyVLCFilters();
-    }
-    if (e.target.id === 'vlcContrastSlider') {
-      playerState.filters.contrast = e.target.value;
-      const lbl = document.getElementById('vlcValContrast');
-      if (lbl) lbl.textContent = e.target.value + '%';
-      applyVLCFilters();
-    }
-    if (e.target.id === 'vlcSaturationSlider') {
-      playerState.filters.saturation = e.target.value;
-      const lbl = document.getElementById('vlcValSaturation');
-      if (lbl) lbl.textContent = e.target.value + '%';
-      applyVLCFilters();
-    }
-    if (e.target.id === 'vlcHueSlider') {
-      playerState.filters.hue = e.target.value;
-      const lbl = document.getElementById('vlcValHue');
-      if (lbl) lbl.textContent = e.target.value + '°';
-      applyVLCFilters();
+        break;
     }
   });
 
-  // VLC Native Timeline Click & Scrub
-  document.addEventListener('click', (e) => {
-    const wrap = e.target.closest('#vlcTimelineWrap');
-    if (wrap) {
-      const rect = wrap.getBoundingClientRect();
-      const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-      const video = document.getElementById('vlcHtml5Video');
-      if (video && video.duration) {
-        video.currentTime = pct * video.duration;
-        updateNativeTime();
-      }
-    }
-  });
-
-  /* ============================================================
-     FULLSCREEN CONTROLS ENGINE
-     ============================================================ */
-  function toggleFullscreen() {
-    const shell = document.getElementById('hpVideoPlayer');
-    if (!shell) return;
-
-    const isFs = !!(
-      document.fullscreenElement ||
-      document.webkitFullscreenElement ||
-      document.mozFullScreenElement ||
-      document.msFullscreenElement
-    );
-
-    if (!isFs) {
-      const req = shell.requestFullscreen || shell.webkitRequestFullscreen || shell.mozRequestFullScreen || shell.msRequestFullscreen;
-      if (req) {
-        req.call(shell).catch(err => {
-          console.warn('Fullscreen request failed:', err);
-          showToast('⚠️ Fullscreen not supported or blocked');
-        });
-      }
-    } else {
-      const exit = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
-      if (exit) {
-        exit.call(document).catch(err => {
-          console.warn('Exit fullscreen failed:', err);
-        });
-      }
-    }
-  }
-
-  // Synchronize fullscreen state across entire document
-  ['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'MSFullscreenChange'].forEach(evt => {
-    document.addEventListener(evt, () => {
-      const isFs = !!(
-        document.fullscreenElement ||
-        document.webkitFullscreenElement ||
-        document.mozFullScreenElement ||
-        document.msFullscreenElement
-      );
-      const shell = document.getElementById('hpVideoPlayer');
-      if (shell) {
-        shell.classList.toggle('is-fullscreen', isFs);
-      }
-      document.querySelectorAll('.fs-open').forEach(i => i.style.display = isFs ? 'none' : '');
-      document.querySelectorAll('.fs-close').forEach(i => i.style.display = isFs ? '' : 'none');
-      showToast(isFs ? '⛶ Fullscreen Entered' : '⛶ Fullscreen Exited');
-    });
-  });
-
-  /* Keyboard Accessibility & Video Player Shortcuts */
-  document.addEventListener('keydown', (e) => {
-    const isInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName);
-    
-    if (e.key === 'Escape') {
-      closeModal();
-      document.getElementById('mobile-nav')?.classList.remove('open');
-      if (playerState.lightsOff) toggleLightsOff();
-      if (document.fullscreenElement) document.exitFullscreen();
-    }
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      navigate('browse', { title: 'Search 4K Cinema' });
-      setTimeout(() => document.getElementById('searchInput')?.focus(), 80);
-    }
-
-    // VLC Player specific shortcuts (if not typing in input)
-    if (!isInput && (state.view === 'watch' || state.page === 'watch')) {
-      const key = e.key.toLowerCase();
-      if (e.key === ' ' || key === 'k') {
-        e.preventDefault();
-        const video = document.getElementById('vlcHtml5Video');
-        if (video) {
-          if (video.paused) { video.play(); showVlcOsd('Play', '▶'); }
-          else { video.pause(); showVlcOsd('Pause', '⏸'); }
-        } else {
-          showVlcOsd('Stream Playback Active', '⚡');
-        }
-      } else if (key === 'f') {
-        e.preventDefault();
-        toggleFullscreen();
-      } else if (key === 'm') {
-        e.preventDefault();
-        playerState.isMuted = !playerState.isMuted;
-        const video = document.getElementById('vlcHtml5Video');
-        if (video) video.muted = playerState.isMuted;
-        showVlcOsd(playerState.isMuted ? 'Muted' : 'Unmuted', playerState.isMuted ? '🔇' : '🔊');
-      } else if (key === 't') {
-        e.preventDefault();
-        const shell = document.getElementById('hpVideoPlayer');
-        if (shell) {
-          const tMode = shell.classList.toggle('theater-mode');
-          showVlcOsd(tMode ? 'Theater Mode: ON' : 'Theater Mode: OFF', '🎭');
-        }
-      } else if (key === 'a') {
-        e.preventDefault();
-        cycleAspectRatio();
-      } else if (key === 'l') {
-        e.preventDefault();
-        toggleLightsOff();
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        const cur = playerState.volume || 100;
-        const next = Math.min(150, cur + 5);
-        playerState.volume = next;
-        const slider = document.getElementById('vlcVolSlider');
-        if (slider) slider.value = next;
-        const badge = document.getElementById('vlcVolBoostBadge');
-        if (badge) badge.textContent = next + '%';
-        const video = document.getElementById('vlcHtml5Video');
-        if (video) video.volume = Math.min(1, next / 100);
-        showVlcOsd(`Volume: ${next}%`, next > 100 ? '🔊⚡' : '🔊');
-      } else if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        const cur = playerState.volume || 100;
-        const next = Math.max(0, cur - 5);
-        playerState.volume = next;
-        const slider = document.getElementById('vlcVolSlider');
-        if (slider) slider.value = next;
-        const badge = document.getElementById('vlcVolBoostBadge');
-        if (badge) badge.textContent = next + '%';
-        const video = document.getElementById('vlcHtml5Video');
-        if (video) video.volume = Math.min(1, next / 100);
-        showVlcOsd(`Volume: ${next}%`, '🔉');
-      } else if (key === 'j' || e.key === 'ArrowLeft') {
-        e.preventDefault();
-        const video = document.getElementById('vlcHtml5Video');
-        if (video) {
-          video.currentTime = Math.max(0, video.currentTime - 10);
-          showVlcOsd('-10s', '⏪');
-        } else {
-          showVlcOsd('Rewind 10s', '⏪');
-        }
-      } else if (key === 'l' || e.key === 'ArrowRight') {
-        e.preventDefault();
-        const video = document.getElementById('vlcHtml5Video');
-        if (video) {
-          video.currentTime = Math.min(video.duration || 99999, video.currentTime + 10);
-          showVlcOsd('+10s', '⏩');
-        } else {
-          showVlcOsd('Forward 10s', '⏩');
-        }
-      } else if (e.key === '[') {
-        e.preventDefault();
-        const video = document.getElementById('vlcHtml5Video');
-        playerState.speed = Math.max(0.25, parseFloat((playerState.speed - 0.1).toFixed(1)));
-        if (video) video.playbackRate = playerState.speed;
-        showVlcOsd(`Speed: ${playerState.speed}x`, '⚡');
-      } else if (e.key === ']') {
-        e.preventDefault();
-        const video = document.getElementById('vlcHtml5Video');
-        playerState.speed = Math.min(2.0, parseFloat((playerState.speed + 0.1).toFixed(1)));
-        if (video) video.playbackRate = playerState.speed;
-        showVlcOsd(`Speed: ${playerState.speed}x`, '⚡');
-      } else if (key === 's') {
-        e.preventDefault();
-        takeVlcSnapshot();
-      } else if (key === 'e') {
-        e.preventDefault();
-        const video = document.getElementById('vlcHtml5Video');
-        if (video) {
-          video.currentTime += 1 / 30;
-          showVlcOsd('Frame +1', '⏭');
-        }
-      } else if (key === 'n') {
-        e.preventDefault();
-        const nextBtn = document.querySelector('[data-action="go-watch-episode"]');
-        if (nextBtn) nextBtn.click();
-      } else if (e.key === '?') {
-        e.preventDefault();
-        openVlcShortcutsModal();
-      }
-    }
-  });
-
-  /* Scroll Header State */
   window.addEventListener('scroll', () => {
     const header = document.getElementById('site-header');
-    if (header) {
-      header.classList.toggle('scrolled', window.scrollY > 15);
-    }
+    if (header) header.classList.toggle('scrolled', window.scrollY > 18);
   }, { passive: true });
 
-  /* ============================================================
-     INITIALIZATION
-     ============================================================ */
-  function initHPStream() {
-    const canvas = document.getElementById('ambient-canvas');
-    if (canvas && canvas.getContext) {
-      const ctx = canvas.getContext('2d');
-      // Set the canvas dimensions
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-
-      // Set the animation frame for the lighting effect
-      function draw() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = 'rgba(229, 9, 20, 0.08)';
-        ctx.beginPath();
-        ctx.arc(canvas.width / 2, canvas.height / 2, 400, 0, Math.PI * 2);
-        ctx.fill();
-        requestAnimationFrame(draw);
-      }
-      draw();
-
-      window.addEventListener('resize', () => {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }, { passive: true });
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearchModal();
+    } else if (e.key === 'Escape') {
+      closeModals();
+      document.getElementById('mobile-nav')?.classList.remove('open');
     }
+  });
 
-
-    render();
-    resetHeroTimer();
-    loadHPStreamTMDB();
-    console.log('%c✓ HPSTREAM 3D Engine Initialized (60fps Ultra)', 'color:#e50914;font-weight:bold;font-size:14px;');
-  }
-
-  // Launch when DOM is ready
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initHPStream);
-  } else {
-    initHPStream();
-  }
-
+  /* ============================================================
+     BOOT
+     ============================================================ */
+  render();
+  resetHeroTimer();
 })();
