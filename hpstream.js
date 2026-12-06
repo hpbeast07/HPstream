@@ -575,9 +575,160 @@
     }
   ];
 
-  const TITLES = [...INITIAL_TITLES];
+  let TITLES = [...INITIAL_TITLES];
   const byId = {};
-  TITLES.forEach(t => { byId[t.id] = t; });
+  function rebuildIndex() {
+    Object.keys(byId).forEach(k => delete byId[k]);
+    TITLES.forEach(t => { byId[t.id] = t; });
+  }
+  rebuildIndex();
+
+  /* ============================================================
+     SUPABASE TMDB & STREAM BACKEND ENGINE
+     ============================================================ */
+  const SUPABASE_TMDB_URL = 'https://hwuguxuqytxdslbuawdp.supabase.co/functions/v1/tmdb';
+  const TMDB_IMAGE_BASE = 'https://image.tmdb.org/t/p/';
+
+  const TMDB_GENRES = {
+    28: 'Action', 12: 'Adventure', 16: 'Animation', 35: 'Comedy',
+    80: 'Crime', 99: 'Documentary', 18: 'Drama', 14: 'Fantasy',
+    27: 'Horror', 9648: 'Mystery', 10749: 'Romance', 878: 'Sci-Fi', 53: 'Thriller'
+  };
+
+  function tmdbImage(path, size = 'w780') {
+    return path ? `${TMDB_IMAGE_BASE}${size}${path}` : '';
+  }
+
+  async function tmdbRequest(action, params = {}) {
+    const query = new URLSearchParams({ action, ...params });
+    const response = await fetch(`${SUPABASE_TMDB_URL}?${query.toString()}`);
+    if (!response.ok) throw new Error(`TMDB error ${response.status}`);
+    return await response.json();
+  }
+
+  async function getStreamUrl(item, season = 1, episode = 1) {
+    const params = {
+      action: 'stream',
+      type: item.type === 'series' ? 'tv' : 'movie',
+      id: item.tmdbId
+    };
+    if (item.type === 'series') {
+      params.season = season;
+      params.episode = episode;
+    }
+    const query = new URLSearchParams(params);
+    const response = await fetch(`${SUPABASE_TMDB_URL}?${query.toString()}`);
+    if (!response.ok) throw new Error(`Stream error ${response.status}`);
+    const data = await response.json();
+    if (!data.embed_url) throw new Error('Stream URL not found');
+    return data.embed_url;
+  }
+
+  function convertTMDBTitle(item, forcedType = null) {
+    const isSeries = forcedType === 'series' || item.media_type === 'tv' || !!item.name;
+    const title = isSeries ? item.name : item.title;
+    const date = isSeries ? item.first_air_date : item.release_date;
+    const language = String(item.original_language || '').toLowerCase();
+
+    let category = 'hollywood';
+    if (isSeries) {
+      if (language === 'ko') category = 'kdrama';
+      else if (language === 'ja') category = 'anime';
+      else category = 'webseries';
+    } else if (['hi', 'ta', 'te', 'ml', 'kn'].includes(language)) {
+      category = 'bollywood';
+    }
+
+    const genres = Array.isArray(item.genre_ids)
+      ? item.genre_ids.map(id => TMDB_GENRES[id]).filter(Boolean)
+      : (Array.isArray(item.genres) ? item.genres.map(g => g.name || g).filter(Boolean) : ['Drama']);
+
+    return {
+      id: `${isSeries ? 'tv' : 'movie'}-${item.id}`,
+      tmdbId: String(item.id),
+      title: title || 'Untitled',
+      type: isSeries ? 'series' : 'movie',
+      category,
+      tagline: item.overview ? item.overview.split('.')[0] : 'Stream on HPstream.',
+      rating: Number(Number(item.vote_average || 8.0).toFixed(1)),
+      year: date ? Number(date.slice(0, 4)) : 2026,
+      duration: item.runtime ? `${Math.floor(item.runtime / 60)}h ${item.runtime % 60}m` : (isSeries ? 'Series' : '2h 10m'),
+      age: item.adult ? 'A 18+' : 'U/A 13+',
+      languages: language ? [language.toUpperCase(), 'English'] : ['English'],
+      genres: genres.length ? genres : ['Action', 'Drama'],
+      quality: ['4K', '1080p'],
+      cast: item.credits && item.credits.cast ? item.credits.cast.slice(0, 4).map(c => c.name) : ['HPstream Cast'],
+      director: item.credits && item.credits.crew ? (item.credits.crew.find(c => c.job === 'Director')?.name || 'Cinema Studio') : 'Cinema Studio',
+      description: item.overview || 'Stream this title exclusively on HPstream in HD & 4K.',
+      isTrending: (item.vote_average || 0) > 7.2,
+      isNew: true,
+      poster: tmdbImage(item.poster_path, 'w780') || 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600&auto=format&fit=crop&q=85',
+      backdrop: tmdbImage(item.backdrop_path, 'w1280') || tmdbImage(item.poster_path, 'w780') || 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=1600&auto=format&fit=crop&q=85',
+      youtubeTrailer: 'https://www.youtube.com/embed/vKQi3bBA1y8?autoplay=1',
+      seasons: []
+    };
+  }
+
+  async function searchTMDB(query) {
+    if (!query || !query.trim()) return [];
+    try {
+      const data = await tmdbRequest('search', { query: query.trim(), page: '1' });
+      return (data.results || [])
+        .filter(item => !item.adult)
+        .map(item => convertTMDBTitle(item, item.media_type === 'tv' ? 'series' : 'movie'));
+    } catch (err) {
+      console.warn('TMDB search error:', err);
+      return [];
+    }
+  }
+
+  async function hydrateSeriesSeasons(item) {
+    if (!item || item.type !== 'series' || (item.seasons && item.seasons.length > 0) || !item.tmdbId) return;
+    try {
+      const data = await tmdbRequest('tv', { id: String(item.tmdbId) });
+      if (Array.isArray(data.seasons)) {
+        item.seasons = data.seasons
+          .filter(s => s.season_number > 0)
+          .map(s => ({
+            season: s.season_number,
+            name: s.name,
+            episodes: Array.from({ length: Math.min(s.episode_count || 6, 12) }, (_, idx) =>
+              ep(idx + 1, `Episode ${idx + 1}`, '45m', s.overview || 'Stream this episode on HPstream.')
+            )
+          }));
+        if (state.view === 'detail' && state.params.id === item.id) render();
+      }
+    } catch {}
+  }
+
+  async function loadHPStreamTMDB() {
+    try {
+      const [trendingData, popularData] = await Promise.allSettled([
+        tmdbRequest('trending', { page: '1' }),
+        tmdbRequest('popular', { page: '1' })
+      ]);
+
+      const freshItems = [];
+      if (trendingData.status === 'fulfilled' && trendingData.value && Array.isArray(trendingData.value.results)) {
+        freshItems.push(...trendingData.value.results.map(i => convertTMDBTitle(i)));
+      }
+      if (popularData.status === 'fulfilled' && popularData.value && Array.isArray(popularData.value.results)) {
+        freshItems.push(...popularData.value.results.map(i => convertTMDBTitle(i, 'movie')));
+      }
+
+      if (freshItems.length) {
+        const map = new Map();
+        [...freshItems, ...INITIAL_TITLES].forEach(item => {
+          if (item && !map.has(item.id)) map.set(item.id, item);
+        });
+        TITLES = Array.from(map.values());
+        rebuildIndex();
+        if (state.view === 'home' || state.view === 'browse') render();
+      }
+    } catch (err) {
+      console.warn('Supabase TMDB sync failed, using local catalog:', err);
+    }
+  }
 
   /* ============================================================
      EMBED SERVERS
@@ -1019,21 +1170,6 @@
           </a>
         </section>
 
-        <!-- Browse by Network -->
-        <section class="networks-section reveal">
-          <div class="section-header-row">
-            <h2 class="section-title">Browse by network</h2>
-          </div>
-          <div class="network-rail">
-            ${NETWORKS.map(net => `
-              <button type="button" class="network-card" data-action="browse-network" data-val="${esc(net.name)}">
-                <div class="network-logo-box">${net.badge}</div>
-                <span class="network-label">${esc(net.name)} ${ic.chevR}</span>
-              </button>
-            `).join('')}
-          </div>
-        </section>
-
         <!-- Featured Selections -->
         ${railModuleHTML({
           id: 'rail-featured',
@@ -1176,6 +1312,9 @@
   function renderDetail(id, seasonNum = 1) {
     const item = byId[id];
     if (!item) return renderHome();
+    if (item.type === 'series' && (!item.seasons || item.seasons.length === 0)) {
+      hydrateSeriesSeasons(item);
+    }
     const isSaved = state.watchlist.has(item.id);
     const isSeries = item.type === 'series';
     const activeSeason = isSeries && item.seasons
@@ -1283,8 +1422,24 @@
     const season = Number(params.season) || 1;
     const epNum = Number(params.ep) || 1;
     const server = EMBED_SERVERS[state.activeServer] || EMBED_SERVERS.vidsrc;
-    const embedUrl = server.url(item, season, epNum);
+    const fallbackUrl = server.url(item, season, epNum);
     saveHistoryItem(item.id, item.type === 'series' ? `S${season} E${epNum}` : 'Movie');
+
+    // Try Supabase stream URL first, fallback to direct embed server
+    setTimeout(async () => {
+      const iframe = document.getElementById('hp-player-iframe');
+      if (!iframe) return;
+      try {
+        const supaUrl = await getStreamUrl(item, season, epNum);
+        if (supaUrl && document.getElementById('hp-player-iframe')) {
+          document.getElementById('hp-player-iframe').src = supaUrl;
+          return;
+        }
+      } catch {}
+      if (fallbackUrl && document.getElementById('hp-player-iframe')) {
+        document.getElementById('hp-player-iframe').src = fallbackUrl;
+      }
+    }, 0);
 
     return `
       <main class="watch-shell">
@@ -1303,19 +1458,14 @@
         </div>
 
         <div class="player-frame-box">
-          ${embedUrl ? `
-            <iframe
-              src="${esc(embedUrl)}"
-              allowfullscreen
-              allow="autoplay; encrypted-media; picture-in-picture"
-              referrerpolicy="origin"
-              title="${esc(item.title)} Player"
-            ></iframe>
-          ` : `
-            <div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);">
-              Stream source unavailable for this title. Try another server below.
-            </div>
-          `}
+          <iframe
+            id="hp-player-iframe"
+            src="${esc(fallbackUrl || '')}"
+            allowfullscreen
+            allow="autoplay; encrypted-media; picture-in-picture"
+            referrerpolicy="origin"
+            title="${esc(item.title)} Player"
+          ></iframe>
         </div>
 
         <div class="server-bar">
@@ -1454,9 +1604,26 @@
     const input = document.getElementById('hp-search-input');
     const results = document.getElementById('hp-search-results');
 
-    function renderHits(q) {
-      const term = (q || '').trim().toLowerCase();
-      const hits = term
+    function renderHits(list, emptyMsg) {
+      results.innerHTML = list.length
+        ? list.map(h => `
+            <button type="button" class="search-hit" data-action="open-detail" data-id="${h.id}">
+              <img src="${esc(h.poster)}" alt="">
+              <div style="min-width:0;">
+                <div style="font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(h.title)}</div>
+                <div style="font-size:11px;color:var(--muted);">${h.year} · ★ ${Number(h.rating || 8).toFixed(1)} · ${h.type === 'series' ? 'Series' : 'Movie'}</div>
+              </div>
+            </button>
+          `).join('')
+        : `<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--muted);">${emptyMsg}</div>`;
+    }
+
+    renderHits(TITLES.slice(0, 8), 'No titles available');
+    let searchDebounce = null;
+    input?.addEventListener('input', e => {
+      const q = (e.target.value || '').trim();
+      const term = q.toLowerCase();
+      const localHits = term
         ? TITLES.filter(t =>
             t.title.toLowerCase().includes(term) ||
             t.genres.some(g => g.toLowerCase().includes(term)) ||
@@ -1464,21 +1631,28 @@
             (t.cast || []).some(c => c.toLowerCase().includes(term))
           )
         : TITLES.slice(0, 8);
-      results.innerHTML = hits.length
-        ? hits.map(h => `
-            <button type="button" class="search-hit" data-action="open-detail" data-id="${h.id}">
-              <img src="${esc(h.poster)}" alt="">
-              <div style="min-width:0;">
-                <div style="font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(h.title)}</div>
-                <div style="font-size:11px;color:var(--muted);">${h.year} · ★ ${h.rating.toFixed(1)} · ${h.type === 'series' ? 'Series' : 'Movie'}</div>
-              </div>
-            </button>
-          `).join('')
-        : `<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--muted);">No results for "${esc(q)}"</div>`;
-    }
+      renderHits(localHits, `Searching TMDB for "${esc(q)}"...`);
 
-    renderHits('');
-    input?.addEventListener('input', e => renderHits(e.target.value));
+      clearTimeout(searchDebounce);
+      if (q.length >= 2) {
+        searchDebounce = setTimeout(async () => {
+          const remoteHits = await searchTMDB(q);
+          if (remoteHits.length) {
+            remoteHits.forEach(r => {
+              if (!byId[r.id]) {
+                TITLES.push(r);
+                byId[r.id] = r;
+              }
+            });
+            const merged = new Map();
+            [...localHits, ...remoteHits].forEach(x => merged.set(x.id, x));
+            renderHits(Array.from(merged.values()), `No results for "${esc(q)}"`);
+          } else if (!localHits.length) {
+            renderHits([], `No results for "${esc(q)}"`);
+          }
+        }, 320);
+      }
+    });
     input?.focus();
   }
 
@@ -1788,4 +1962,5 @@
      ============================================================ */
   render();
   resetHeroTimer();
+  loadHPStreamTMDB();
 })();
