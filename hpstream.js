@@ -1417,8 +1417,6 @@
         const supaUrl = await getStreamUrl(item, season, epNum);
         if (supaUrl && document.getElementById('hp-player-iframe')) {
           document.getElementById('hp-player-iframe').src = supaUrl;
-          const rawBtn = document.getElementById('hp-open-raw-stream');
-          if (rawBtn) rawBtn.href = supaUrl;
           return;
         }
       } catch {}
@@ -1437,22 +1435,23 @@
             <h1 class="section-title">${esc(item.title)} ${item.type === 'series' ? `<span style="color:var(--muted);font-weight:400;font-size:16px;">· S${String(season).padStart(2, '0')} E${String(epNum).padStart(2, '0')}</span>` : ''}</h1>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a href="${esc(fallbackUrl || '#')}" target="_blank" rel="noopener noreferrer" class="button-light" id="hp-open-raw-stream">
-              ${ic.playOutline}
-              <span>Open Stream in New Tab</span>
-            </a>
+            <button type="button" class="button-light" data-action="toggle-fullscreen">
+              <span>Fullscreen</span>
+            </button>
             <button type="button" class="button-glass" data-action="toggle-watchlist" data-id="${item.id}">
               <span>${state.watchlist.has(item.id) ? 'Saved in My List' : '+ Add to My List'}</span>
             </button>
           </div>
         </div>
 
-        <div class="player-frame-box">
+        <div class="player-frame-box" id="hp-player-box">
           <iframe
             id="hp-player-iframe"
             src="${esc(fallbackUrl || '')}"
-            allowfullscreen
-            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen="true"
+            webkitallowfullscreen="true"
+            mozallowfullscreen="true"
+            allow="fullscreen; autoplay; encrypted-media; picture-in-picture"
             referrerpolicy="origin"
             title="${esc(item.title)} Player"
           ></iframe>
@@ -1835,18 +1834,20 @@
       case 'open-detail':
         navigate('detail', { id });
         break;
-      case 'go-watch': {
-        const url = `${window.location.origin}${window.location.pathname}#watch/${encodeURIComponent(id)}/1/1`;
-        const win = window.open(url, '_blank', 'noopener,noreferrer');
-        if (!win) navigate('watch', { id, season: 1, ep: 1 });
+      case 'go-watch':
+        navigate('watch', { id, season: 1, ep: 1 });
         break;
-      }
-      case 'go-watch-ep': {
-        const sNum = Number(el.dataset.season) || 1;
-        const eNum = Number(el.dataset.ep) || 1;
-        const url = `${window.location.origin}${window.location.pathname}#watch/${encodeURIComponent(id)}/${sNum}/${eNum}`;
-        const win = window.open(url, '_blank', 'noopener,noreferrer');
-        if (!win) navigate('watch', { id, season: sNum, ep: eNum });
+      case 'go-watch-ep':
+        navigate('watch', { id, season: Number(el.dataset.season) || 1, ep: Number(el.dataset.ep) || 1 });
+        break;
+      case 'toggle-fullscreen': {
+        const box = document.getElementById('hp-player-box');
+        if (!box) break;
+        if (document.fullscreenElement || document.webkitFullscreenElement) {
+          (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+        } else {
+          (box.requestFullscreen || box.webkitRequestFullscreen)?.call(box);
+        }
         break;
       }
       case 'switch-season':

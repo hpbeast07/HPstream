@@ -1504,6 +1504,15 @@ a {
   border: 0;
 }
 
+.player-frame-box:fullscreen,
+.player-frame-box:-webkit-full-screen {
+  max-height: 100vh;
+  width: 100vw;
+  height: 100vh;
+  border-radius: 0;
+  border: 0;
+}
+
 .server-bar {
   display: flex;
   flex-wrap: wrap;
