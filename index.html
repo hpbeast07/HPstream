@@ -1,24 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-  <meta name="description" content="HPstream — Stream Unlimited Movies, Web Series, Anime & K-Dramas in HD & 4K">
-  <meta name="theme-color" content="#080a0d">
+  <meta name="description" content="HPstream — Curated Cinema Gallery &amp; Streaming Index">
+  <meta name="theme-color" content="#000000">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>HPstream — Stream Unlimited Movies &amp; Series</title>
+  <title>HPstream — Curated Cinema Gallery</title>
   <link rel="icon" href="./images/logo.png" type="image/x-icon">
 
-  <!-- Preconnect Fonts -->
+  <!-- Preconnect Fonts: Display (Bebas Neue), Editorial Serif (Newsreader), Chrome Mono (IBM Plex Mono) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="hpstream.css">
 </head>
-<body class="cinema-ui">
+<body>
+  <!-- Subtle SVG Film Grain Overlay (Shutabug signature) -->
+  <svg class="sh-grain" aria-hidden="true" width="0" height="0">
+    <filter id="sh-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+    </filter>
+  </svg>
+  <div class="sh-grain-layer" aria-hidden="true"></div>
 
   <!-- Main Application Container -->
   <div id="app"></div>
@@ -35,9 +42,9 @@
   <div id="toast-root"></div>
 
   <!-- Core JavaScript -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
   <script src="hpstream.js"></script>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8379250990643626"
      crossorigin="anonymous"></script>
-
 </body>
 </html>

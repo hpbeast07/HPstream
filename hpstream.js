@@ -1,5 +1,5 @@
 /* ============================================================
-   HPstream — Cinema Streaming Web Application
+   HPstream — Shutabug-Style Curated Cinema Gallery & Streamer
    ============================================================ */
 
 (() => {
@@ -9,121 +9,24 @@
      SVG ICONS
      ============================================================ */
   const ic = {
-    search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
-    bookmark: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`,
-    sliders: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="21" y2="21"/><line x1="4" x2="20" y1="14" y2="14"/><line x1="4" x2="20" y1="7" y2="7"/><circle cx="9" cy="14" r="2" fill="#080a0d"/><circle cx="15" cy="7" r="2" fill="#080a0d"/><circle cx="12" cy="21" r="2" fill="#080a0d"/></svg>`,
-    menu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>`,
-    close: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
-    chevD: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`,
-    chevL: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>`,
-    chevR: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>`,
-    play: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5L7 4.5z"/></svg>`,
-    playOutline: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
-    info: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>`,
-    plus: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>`,
-    check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
-    telegram: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>`
+    search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+    bookmark: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>`,
+    user: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>`,
+    sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+    moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+    menu: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" x2="20" y1="7" y2="7"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="17" y2="17"/></svg>`,
+    close: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
+    arrowL: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>`,
+    arrowR: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`,
+    play: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>`
   };
-
-  /* ============================================================
-     NAVIGATION & NETWORKS CONFIGURATION
-     ============================================================ */
-  const NAV_MENUS = [
-    { key: 'home', label: 'Home', action: 'go-home' },
-    {
-      key: 'genre',
-      label: 'Genre',
-      cols: 4,
-      items: [
-        'Action', 'Adventure', 'Animation', 'Comedy',
-        'Crime', 'Documentary', 'Drama', 'Family',
-        'Fantasy', 'Horror', 'Mystery', 'Romance',
-        'Sci-Fi', 'Thriller', 'War'
-      ].map(g => ({ label: g, action: 'browse-genre', val: g }))
-    },
-    {
-      key: 'category',
-      label: 'Category',
-      cols: 1,
-      items: [
-        { label: 'Hollywood', action: 'browse-cat', val: 'hollywood' },
-        { label: 'Bollywood', action: 'browse-cat', val: 'bollywood' },
-        { label: 'Anime', action: 'browse-cat', val: 'anime' },
-        { label: 'K-Drama', action: 'browse-cat', val: 'kdrama' },
-        { label: 'Web Series', action: 'browse-cat', val: 'webseries' }
-      ]
-    },
-    {
-      key: 'ott',
-      label: 'OTT',
-      cols: 2,
-      items: [
-        'Amazon Prime', 'Jio Hotstar', 'Jio OTT', 'K-drama',
-        'MX Player', 'Netflix', 'Sony Liv', 'Zee 5'
-      ].map(n => ({ label: n, action: 'browse-network', val: n }))
-    },
-    {
-      key: 'genz',
-      label: 'Gen Z',
-      cols: 2,
-      items: [
-        { label: 'Trending Now', action: 'browse-filter', val: 'trending' },
-        { label: 'New Releases', action: 'browse-filter', val: 'new' },
-        { label: '4K Ultra HD', action: 'browse-filter', val: '4k' },
-        { label: 'Sci-Fi & Cyber', action: 'browse-genre', val: 'Sci-Fi' },
-        { label: 'Anime Picks', action: 'browse-cat', val: 'anime' },
-        { label: 'K-Drama Hits', action: 'browse-cat', val: 'kdrama' },
-        { label: 'Crime & Mystery', action: 'browse-genre', val: 'Crime' },
-        { label: 'Top Rated', action: 'browse-filter', val: 'top' },
-        { label: 'All Movies', action: 'browse-type', val: 'movie' }
-      ]
-    },
-    {
-      key: 'collection',
-      label: 'Collection',
-      cols: 3,
-      items: [
-        { label: 'Featured Picks', action: 'browse-filter', val: 'featured' },
-        { label: 'Top Rated Movies', action: 'browse-type', val: 'movie' },
-        { label: 'Top Rated Series', action: 'browse-type', val: 'series' },
-        { label: '2026 Releases', action: 'browse-year', val: '2026' },
-        { label: '2025 Releases', action: 'browse-year', val: '2025' },
-        { label: 'Dual Audio', action: 'browse-filter', val: 'all' },
-        { label: 'Action Blockbusters', action: 'browse-genre', val: 'Action' },
-        { label: 'Thriller Nights', action: 'browse-genre', val: 'Thriller' },
-        { label: 'Romance Specials', action: 'browse-genre', val: 'Romance' }
-      ]
-    },
-    {
-      key: 'sos',
-      label: 'SOS',
-      cols: 1,
-      items: [
-        { label: 'Request Title', action: 'open-policy', val: 'contact' },
-        { label: 'Report Issue', action: 'open-policy', val: 'contact' },
-        { label: 'DMCA', action: 'open-policy', val: 'dmca' },
-        { label: 'Disclaimer', action: 'open-policy', val: 'disclaimer' }
-      ]
-    }
-  ];
-
-  const NETWORKS = [
-    { name: 'Amazon Prime', badge: '<span style="color:#00a8e1;font-weight:800;font-size:13px;letter-spacing:-0.3px;">prime video</span>' },
-    { name: 'Jio Hotstar', badge: '<span style="background:#fff;color:#0b1220;padding:3px 9px;border-radius:4px;font-size:11px;font-weight:800;">JioHotstar</span>' },
-    { name: 'Jio OTT', badge: '<span style="width:32px;height:32px;border-radius:50%;background:#0f3cc9;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;">Jio</span>' },
-    { name: 'K-drama', badge: '<span style="color:#f472b6;font-size:13px;font-weight:700;">♡ K-drama</span>' },
-    { name: 'MX Player', badge: '<span style="color:#ffffff;font-size:12px;font-weight:800;letter-spacing:0.3px;">▶ MXPLAYER</span>' },
-    { name: 'Netflix', badge: '<span style="color:#e50914;font-size:16px;font-weight:900;letter-spacing:1px;">NETFLIX</span>' },
-    { name: 'Sony Liv', badge: '<span style="background:linear-gradient(135deg,#f59e0b,#ec4899,#6366f1);color:#fff;padding:3px 8px;border-radius:5px;font-size:11px;font-weight:800;">SONY liv</span>' },
-    { name: 'Zee 5', badge: '<span style="color:#ffffff;font-size:18px;font-weight:800;letter-spacing:-0.5px;">Z<span style="color:#a855f7;">5</span></span>' }
-  ];
 
   function ep(n, title, dur, desc, still) {
     return { ep: n, title, dur, desc, still: still || '' };
   }
 
   /* ============================================================
-     CURATED CATALOG DATASET
+     CURATED CATALOG DATASET (FALLBACK + MERGED WITH SUPABASE TMDB)
      ============================================================ */
   const INITIAL_TITLES = [
     {
@@ -132,7 +35,6 @@
       tmdbId: '603',
       type: 'movie',
       category: 'hollywood',
-      network: 'Netflix',
       tagline: 'When the sun sets, the truth rises.',
       rating: 8.8,
       year: 2026,
@@ -143,12 +45,11 @@
       quality: ['4K', '1080p'],
       cast: ['Adrian Cole', 'Nina Marsh', 'Owen Blake', 'Priya Anand'],
       director: 'Marcus Feld',
-      description: 'A disgraced detective has one night to stop a citywide blackout scheme before it swallows everything he has left to protect. As the power grid goes pitch black block by block, old debts and syndicate enforcers surface across neon-lit skyscrapers.',
+      description: 'A disgraced detective has one night to stop a citywide blackout scheme before it swallows everything he has left to protect.',
       poster: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600&auto=format&fit=crop&q=85',
-      backdrop: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=1600&auto=format&fit=crop&q=85',
+      backdrop: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=1280&auto=format&fit=crop&q=85',
       youtubeTrailer: 'https://www.youtube.com/embed/vKQi3bBA1y8?autoplay=1',
-      isTrending: true,
-      isNew: true
+      isTrending: true
     },
     {
       id: 'rangrezz',
@@ -156,7 +57,6 @@
       tmdbId: '557',
       type: 'movie',
       category: 'bollywood',
-      network: 'Amazon Prime',
       tagline: 'Every colour tells a story of rebellion and love.',
       rating: 8.6,
       year: 2026,
@@ -165,14 +65,13 @@
       languages: ['Hindi', 'English', 'Tamil'],
       genres: ['Drama', 'Romance', 'Action'],
       quality: ['4K', '1080p'],
-      cast: ['Aarav Malhotra', 'Simran Kapoor', 'Devika Rao', 'Pankaj Tripathi'],
+      cast: ['Aarav Malhotra', 'Simran Kapoor', 'Devika Rao'],
       director: 'Kabir Suri',
-      description: 'A master textile artisan in the blue lanes of old Jodhpur discovers an underground heritage smuggling ring backed by powerful royal oligarchs, igniting a fiery revolution to save the city\'s ancestral soul.',
+      description: 'A master textile artisan in old Jodhpur discovers an underground heritage smuggling ring, igniting a fiery revolution.',
       poster: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=600&auto=format&fit=crop&q=85',
-      backdrop: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1600&auto=format&fit=crop&q=85',
+      backdrop: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1280&auto=format&fit=crop&q=85',
       youtubeTrailer: 'https://www.youtube.com/embed/L_LUpnjgPso?autoplay=1',
-      isTrending: true,
-      isNew: true
+      isTrending: true
     },
     {
       id: 'kage-no-kishi',
@@ -180,29 +79,28 @@
       tmdbId: '94605',
       type: 'series',
       category: 'anime',
-      network: 'Netflix',
       tagline: 'The Shadow Knight remembers every lost timeline.',
       rating: 9.1,
       year: 2026,
+      duration: 'Series',
       age: 'U/A 16+',
       languages: ['Japanese', 'English', 'Hindi'],
       genres: ['Animation', 'Action', 'Fantasy', 'Sci-Fi'],
       quality: ['4K', '1080p'],
       cast: ['Ren Katsuragi', 'Miu Fujita', 'Kenjiro Tsuda'],
       director: 'Studio Kurogane',
-      description: 'A cursed swordsman bound to relive every fatal battle finds a temporal blade that retains memory across loops. In the neon-cyber feudal capital of Neo-Edo, he challenges immortal deities to preserve his fallen clan.',
+      description: 'A cursed swordsman bound to relive every fatal battle finds a temporal blade that retains memory across loops.',
       poster: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=600&auto=format&fit=crop&q=85',
-      backdrop: 'https://images.unsplash.com/photo-1563089145-599997674d42?w=1600&auto=format&fit=crop&q=85',
+      backdrop: 'https://images.unsplash.com/photo-1563089145-599997674d42?w=1280&auto=format&fit=crop&q=85',
       youtubeTrailer: 'https://www.youtube.com/embed/1roy4o4tqQM?autoplay=1',
       isTrending: true,
-      isNew: true,
       seasons: [
         {
           season: 1,
           episodes: [
-            ep(1, 'The First Loop: Blood & Petals', '24m', 'Kirei wakes on the rain-soaked battlefield for the forty-seventh time with a shattered blade.', 'https://images.unsplash.com/photo-1563089145-599997674d42?w=800&auto=format&fit=crop&q=80'),
-            ep(2, 'The Ashen Prince', '23m', 'A shadow merchant reveals the secret bloodline behind the Emperor\'s mechanical army.', 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=800&auto=format&fit=crop&q=80'),
-            ep(3, 'Blade of the Forgotten Gods', '25m', 'Kirei infiltrates the Grand Clocktower to recover the catalyst before midnight.', 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=800&auto=format&fit=crop&q=80')
+            ep(1, 'The First Loop: Blood & Petals', '24m', 'Kirei wakes on the rain-soaked battlefield for the forty-seventh time.'),
+            ep(2, 'The Ashen Prince', '23m', 'A shadow merchant reveals the secret bloodline behind the Emperor\'s army.'),
+            ep(3, 'Blade of the Forgotten Gods', '25m', 'Kirei infiltrates the Grand Clocktower before midnight.')
           ]
         }
       ]
@@ -213,28 +111,27 @@
       tmdbId: '93405',
       type: 'series',
       category: 'kdrama',
-      network: 'K-drama',
       tagline: 'Some melodies echo through decades of snow.',
       rating: 8.9,
       year: 2026,
+      duration: 'Series',
       age: 'U/A 13+',
       languages: ['Korean', 'English', 'Hindi'],
       genres: ['Drama', 'Romance'],
       quality: ['4K', '1080p'],
-      cast: ['Ji-ho Baek', 'Soo-ah Lim', 'Tae-yang Moon', 'Han So-hee'],
+      cast: ['Ji-ho Baek', 'Soo-ah Lim', 'Tae-yang Moon'],
       director: 'Han Seo-yeon',
-      description: 'A world-renowned concert pianist returns to her snowbound alpine hometown after a decade of absence, discovering that her high school love now operates the mountain\'s oldest sanctuary inn.',
+      description: 'A concert pianist returns to her snowbound alpine hometown after a decade away, uncovering a forgotten concerto.',
       poster: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=600&auto=format&fit=crop&q=85',
-      backdrop: 'https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?w=1600&auto=format&fit=crop&q=85',
+      backdrop: 'https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?w=1280&auto=format&fit=crop&q=85',
       youtubeTrailer: 'https://www.youtube.com/embed/kJQP7kiw5Fk?autoplay=1',
       isTrending: true,
-      isNew: false,
       seasons: [
         {
           season: 1,
           episodes: [
-            ep(1, 'First Snowfall in Pyeongchang', '62m', 'Soo-ah checks into Room 4 without recognizing the innkeeper who once wrote her first concerto.', 'https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?w=800&auto=format&fit=crop&q=80'),
-            ep(2, 'The Silent Piano in the Attic', '58m', 'An unfinished music sheet reveals secrets kept hidden during ten years of separation.', 'https://images.unsplash.com/photo-1514306191717-452ec28c7814?w=800&auto=format&fit=crop&q=80')
+            ep(1, 'First Snowfall in Pyeongchang', '62m', 'Soo-ah checks into Room 4 without recognizing the innkeeper.'),
+            ep(2, 'The Silent Piano in the Attic', '58m', 'An unfinished music sheet reveals secrets kept hidden for ten years.')
           ]
         }
       ]
@@ -245,7 +142,6 @@
       tmdbId: '157336',
       type: 'movie',
       category: 'hollywood',
-      network: 'Amazon Prime',
       tagline: 'Outrun the clock before time runs out for humanity.',
       rating: 8.5,
       year: 2026,
@@ -256,12 +152,11 @@
       quality: ['4K', '1080p'],
       cast: ['Owen Blake', 'Rhea Sato', 'Tomas King'],
       director: 'Wren Achebe',
-      description: 'In a futuristic metropolis where human lifespan is traded as digital currency, an elite underground runner intercepts a drive containing unlimited time credits.',
+      description: 'In a metropolis where human lifespan is traded as digital currency, an underground runner intercepts unlimited time credits.',
       poster: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&auto=format&fit=crop&q=85',
-      backdrop: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1600&auto=format&fit=crop&q=85',
+      backdrop: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1280&auto=format&fit=crop&q=85',
       youtubeTrailer: 'https://www.youtube.com/embed/yoPeAms42t4?autoplay=1',
-      isTrending: true,
-      isNew: true
+      isTrending: true
     },
     {
       id: 'steel-requiem',
@@ -269,7 +164,6 @@
       tmdbId: '245891',
       type: 'movie',
       category: 'hollywood',
-      network: 'Jio Hotstar',
       tagline: 'Loyalty has a price. Vengeance is priceless.',
       rating: 8.2,
       year: 2026,
@@ -280,12 +174,11 @@
       quality: ['4K', '1080p'],
       cast: ['Tomas King', 'Adrian Cole', 'Rhea Sato'],
       director: 'Ines Calder',
-      description: 'A retired special operative is summoned back to the underworld when his former brotherhood orchestrates an international corporate takeover.',
+      description: 'A retired special operative is summoned back to the underworld when his former brotherhood orchestrates a hostile takeover.',
       poster: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=600&auto=format&fit=crop&q=85',
-      backdrop: 'https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=1600&auto=format&fit=crop&q=85',
+      backdrop: 'https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=1280&auto=format&fit=crop&q=85',
       youtubeTrailer: 'https://www.youtube.com/embed/tgbNymZ7vqY?autoplay=1',
-      isTrending: false,
-      isNew: true
+      isTrending: false
     },
     {
       id: 'seoul-undercover',
@@ -293,28 +186,27 @@
       tmdbId: '119051',
       type: 'series',
       category: 'kdrama',
-      network: 'K-drama',
       tagline: 'Trust no badge. The syndicate is everywhere.',
       rating: 8.7,
       year: 2025,
+      duration: 'Series',
       age: 'U/A 16+',
       languages: ['Korean', 'English'],
       genres: ['Crime', 'Thriller', 'Mystery', 'Action'],
       quality: ['4K', '1080p'],
       cast: ['Tae-yang Moon', 'Eun-ji Park', 'Ji-ho Baek'],
       director: 'Choi Min-jae',
-      description: 'An undercover intelligence agent infiltrates an elite maritime syndicate just as internal affairs opens a treason investigation into her covert team.',
+      description: 'An undercover intelligence agent infiltrates an elite maritime syndicate just as internal affairs opens a treason inquiry.',
       poster: 'https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=600&auto=format&fit=crop&q=85',
-      backdrop: 'https://images.unsplash.com/photo-1514565131-fce0801e5785?w=1600&auto=format&fit=crop&q=85',
+      backdrop: 'https://images.unsplash.com/photo-1514565131-fce0801e5785?w=1280&auto=format&fit=crop&q=85',
       youtubeTrailer: 'https://www.youtube.com/embed/L_LUpnjgPso?autoplay=1',
       isTrending: true,
-      isNew: false,
       seasons: [
         {
           season: 1,
           episodes: [
-            ep(1, 'Infiltration Point', '55m', 'Eun-ji establishes her undercover identity inside the Port District hierarchy.', 'https://images.unsplash.com/photo-1514565131-fce0801e5785?w=800&auto=format&fit=crop&q=80'),
-            ep(2, 'The Double Ledger', '57m', 'A cryptographic key proves corruption within the Police Commissioner\'s inner circle.', 'https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=800&auto=format&fit=crop&q=80')
+            ep(1, 'Infiltration Point', '55m', 'Eun-ji establishes her undercover identity inside the Port District.'),
+            ep(2, 'The Double Ledger', '57m', 'A cryptographic key proves corruption within the Commissioner\'s circle.')
           ]
         }
       ]
@@ -325,10 +217,10 @@
       tmdbId: '66732',
       type: 'series',
       category: 'webseries',
-      network: 'Sony Liv',
       tagline: 'Every system has a zero-day exploit.',
       rating: 8.3,
       year: 2026,
+      duration: 'Series',
       age: 'U/A 16+',
       languages: ['English', 'Hindi'],
       genres: ['Thriller', 'Crime', 'Sci-Fi'],
@@ -337,48 +229,15 @@
       director: 'Dana Okafor',
       description: 'A rogue security architect discovers an artificial intelligence backdoor implanted deep into global banking infrastructure.',
       poster: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=600&auto=format&fit=crop&q=85',
-      backdrop: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1600&auto=format&fit=crop&q=85',
+      backdrop: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1280&auto=format&fit=crop&q=85',
       youtubeTrailer: 'https://www.youtube.com/embed/1roy4o4tqQM?autoplay=1',
       isTrending: true,
-      isNew: true,
       seasons: [
         {
           season: 1,
           episodes: [
-            ep(1, 'Zero Day Protocol', '38m', 'Priya uncovers code that executes commands outside the central cloud.', 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&auto=format&fit=crop&q=80'),
-            ep(2, 'The Air Gap Defense', '36m', 'The team isolates a quantum server in an abandoned bunker.', 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&auto=format&fit=crop&q=80')
-          ]
-        }
-      ]
-    },
-    {
-      id: 'dexter-resurrection',
-      title: 'Dexter: Resurrection',
-      tmdbId: '1405',
-      type: 'series',
-      category: 'hollywood',
-      network: 'Jio Hotstar',
-      tagline: 'The Dark Passenger returns to New York.',
-      rating: 8.5,
-      year: 2025,
-      age: 'A 18+',
-      languages: ['English', 'Hindi'],
-      genres: ['Crime', 'Drama', 'Mystery'],
-      quality: ['1080p', '4K'],
-      cast: ['Michael C. Hall', 'David Zayas', 'Jack Alcott'],
-      director: 'Marcos Siega',
-      description: 'Set weeks after New Blood, Dexter Morgan chases a missing Harrison to New York City, where Captain Angel Batista is hot on their trail from way down south.',
-      poster: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=600&auto=format&fit=crop&q=85',
-      backdrop: 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1600&auto=format&fit=crop&q=85',
-      youtubeTrailer: 'https://www.youtube.com/embed/vKQi3bBA1y8?autoplay=1',
-      isTrending: true,
-      isNew: true,
-      seasons: [
-        {
-          season: 1,
-          episodes: [
-            ep(1, 'A Beating Heart', '52m', 'Dexter awakens in an unfamiliar clinic and heads south toward Manhattan.', 'https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=800&auto=format&fit=crop&q=80'),
-            ep(2, 'Shadows of Iron Lake', '49m', 'Batista arrives in New York with a warrant that changes everything.', 'https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800&auto=format&fit=crop&q=80')
+            ep(1, 'Zero Day Protocol', '38m', 'Priya uncovers code executing outside the central cloud.'),
+            ep(2, 'The Air Gap Defense', '36m', 'The team isolates a quantum server in an abandoned bunker.')
           ]
         }
       ]
@@ -389,9 +248,8 @@
       tmdbId: '27205',
       type: 'movie',
       category: 'bollywood',
-      network: 'Jio OTT',
       tagline: 'One vault. Five misfits. Zero regrets.',
-      rating: 9.2,
+      rating: 9.0,
       year: 2026,
       duration: '2h 14m',
       age: 'U/A 13+',
@@ -400,154 +258,11 @@
       quality: ['4K', '1080p'],
       cast: ['Diljit Dosanjh', 'Ammy Virk', 'Sonam Bajwa'],
       director: 'Anurag Singh',
-      description: 'Five small-town dreamers plot the boldest bullion heist in Chandigarh history, only to discover the vault belongs to a rival syndicate.',
+      description: 'Five small-town dreamers plot the boldest bullion heist in Chandigarh history, only to find the vault belongs to a rival syndicate.',
       poster: 'https://images.unsplash.com/photo-1514306191717-452ec28c7814?w=600&auto=format&fit=crop&q=85',
-      backdrop: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1600&auto=format&fit=crop&q=85',
+      backdrop: 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1280&auto=format&fit=crop&q=85',
       youtubeTrailer: 'https://www.youtube.com/embed/yoPeAms42t4?autoplay=1',
-      isTrending: true,
-      isNew: true
-    },
-    {
-      id: 'mayasabha',
-      title: 'Mayasabha: Hall of Illusion',
-      tmdbId: '155',
-      type: 'movie',
-      category: 'bollywood',
-      network: 'Zee 5',
-      tagline: 'Nothing inside the palace is what it seems.',
-      rating: 9.0,
-      year: 2026,
-      duration: '2h 25m',
-      age: 'U/A 16+',
-      languages: ['Hindi', 'Telugu', 'Tamil'],
-      genres: ['Mystery', 'Thriller', 'Drama'],
-      quality: ['4K', '1080p'],
-      cast: ['Manoj Bajpayee', 'Rakul Preet', 'Vijay Sethupathi'],
-      director: 'Rahi Anil Barve',
-      description: 'An investigative journalist enters a labyrinthine desert palace where every mirror hides a century-old political conspiracy.',
-      poster: 'https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=600&auto=format&fit=crop&q=85',
-      backdrop: 'https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=1600&auto=format&fit=crop&q=85',
-      youtubeTrailer: 'https://www.youtube.com/embed/tgbNymZ7vqY?autoplay=1',
-      isTrending: false,
-      isNew: true
-    },
-    {
-      id: 'operation-safed-sagar',
-      title: 'Operation Safed Sagar',
-      tmdbId: '87108',
-      type: 'series',
-      category: 'webseries',
-      network: 'MX Player',
-      tagline: 'High altitude. Higher stakes.',
-      rating: 8.8,
-      year: 2026,
-      age: 'U/A 16+',
-      languages: ['Hindi', 'English'],
-      genres: ['Action', 'War', 'Drama'],
-      quality: ['4K', '1080p'],
-      cast: ['Siddharth Malhotra', 'Jimmy Sheirgill', 'Nimrat Kaur'],
-      director: 'Neeraj Pandey',
-      description: 'Inspired by real-life high-altitude air operations, squadron pilots navigate impossible weather and radar locks to defend the northern ridge.',
-      poster: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=600&auto=format&fit=crop&q=85',
-      backdrop: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&auto=format&fit=crop&q=85',
-      youtubeTrailer: 'https://www.youtube.com/embed/L_LUpnjgPso?autoplay=1',
-      isTrending: true,
-      isNew: true,
-      seasons: [
-        {
-          season: 1,
-          episodes: [
-            ep(1, 'Thin Air', '46m', 'Squadron 17 receives emergency scramble orders at 18,000 feet.', 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&auto=format&fit=crop&q=80'),
-            ep(2, 'Night Sortie', '48m', 'Laser-guided strikes illuminate the glacial valley.', 'https://images.unsplash.com/photo-1534447677768-be436bb09401?w=800&auto=format&fit=crop&q=80')
-          ]
-        }
-      ]
-    },
-    {
-      id: 'dutton-ranch',
-      title: 'Dutton Ranch',
-      tmdbId: '73586',
-      type: 'series',
-      category: 'hollywood',
-      network: 'Amazon Prime',
-      tagline: 'Land is the only legacy worth fighting for.',
-      rating: 9.0,
-      year: 2026,
-      age: 'U/A 16+',
-      languages: ['English'],
-      genres: ['Drama', 'Action'],
-      quality: ['4K', '1080p'],
-      cast: ['Kelly Reilly', 'Cole Hauser', 'Luke Grimes'],
-      director: 'Taylor Sheridan',
-      description: 'As corporate developers close in on the Montana border, the next generation of ranchers fights to hold onto sixty thousand acres of untamed valley.',
-      poster: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600&auto=format&fit=crop&q=85',
-      backdrop: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=1600&auto=format&fit=crop&q=85',
-      youtubeTrailer: 'https://www.youtube.com/embed/vKQi3bBA1y8?autoplay=1',
-      isTrending: false,
-      isNew: true,
-      seasons: [
-        {
-          season: 1,
-          episodes: [
-            ep(1, 'Borderline', '54m', 'A land dispute erupts at the north creek.', 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&auto=format&fit=crop&q=80')
-          ]
-        }
-      ]
-    },
-    {
-      id: 'perfect-crown',
-      title: 'Perfect Crown',
-      tmdbId: '100088',
-      type: 'series',
-      category: 'kdrama',
-      network: 'Netflix',
-      tagline: 'Power wears a heavy jewel.',
-      rating: 8.9,
-      year: 2026,
-      age: 'U/A 13+',
-      languages: ['Korean', 'English', 'Hindi'],
-      genres: ['Drama', 'Romance'],
-      quality: ['4K', '1080p'],
-      cast: ['IU', 'Byeon Woo-seok', 'Noh Sang-hyun'],
-      director: 'Park Joon-hwa',
-      description: 'In a modern constitutional monarchy, a chaebol heiress and a reluctant prince enter a strategic marriage that turns into a battle for the throne.',
-      poster: 'https://images.unsplash.com/photo-1514565131-fce0801e5785?w=600&auto=format&fit=crop&q=85',
-      backdrop: 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=1600&auto=format&fit=crop&q=85',
-      youtubeTrailer: 'https://www.youtube.com/embed/kJQP7kiw5Fk?autoplay=1',
-      isTrending: true,
-      isNew: true,
-      seasons: [
-        {
-          season: 1,
-          episodes: [
-            ep(1, 'The Royal Contract', '64m', 'A midnight press conference shocks the capital.', 'https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=800&auto=format&fit=crop&q=80')
-          ]
-        }
-      ]
-    },
-    {
-      id: 'aurora-protocol',
-      title: 'Aurora Protocol',
-      tmdbId: '299534',
-      type: 'movie',
-      category: 'hollywood',
-      network: 'Netflix',
-      tagline: 'Beyond the arctic circle lies the final signal.',
-      rating: 8.4,
-      year: 2025,
-      duration: '2h 04m',
-      age: 'U/A 13+',
-      languages: ['English', 'Hindi'],
-      genres: ['Sci-Fi', 'Mystery', 'Adventure'],
-      quality: ['4K', '1080p'],
-      cast: ['Rebecca Ferguson', 'Oscar Isaac', 'Dev Patel'],
-      director: 'Denis Villeneuve',
-      description: 'A deep-space listening outpost in Svalbard intercepts a repeating mathematical sequence coming from beneath the polar ice shelf.',
-      poster: 'https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?w=600&auto=format&fit=crop&q=85',
-      backdrop: 'https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?w=1600&auto=format&fit=crop&q=85',
-      youtubeTrailer: 'https://www.youtube.com/embed/yoPeAms42t4?autoplay=1',
-      isTrending: false,
-      isNew: false
+      isTrending: true
     },
     {
       id: 'neon-samurai',
@@ -555,7 +270,6 @@
       tmdbId: '37854',
       type: 'movie',
       category: 'anime',
-      network: 'Jio Hotstar',
       tagline: 'Cut through the static.',
       rating: 8.7,
       year: 2025,
@@ -568,10 +282,53 @@
       director: 'Shinichiro Watanabe',
       description: 'In a flooded megacity powered by rogue AI, a lone cyber-ronin escorts a memory-wiped android across five syndicate districts.',
       poster: 'https://images.unsplash.com/photo-1563089145-599997674d42?w=600&auto=format&fit=crop&q=85',
-      backdrop: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=1600&auto=format&fit=crop&q=85',
+      backdrop: 'https://images.unsplash.com/photo-1578632767115-351597cf2477?w=1280&auto=format&fit=crop&q=85',
       youtubeTrailer: 'https://www.youtube.com/embed/1roy4o4tqQM?autoplay=1',
-      isTrending: false,
-      isNew: true
+      isTrending: false
+    },
+    {
+      id: 'aurora-protocol',
+      title: 'Aurora Protocol',
+      tmdbId: '299534',
+      type: 'movie',
+      category: 'hollywood',
+      tagline: 'Beyond the arctic circle lies the final signal.',
+      rating: 8.4,
+      year: 2025,
+      duration: '2h 04m',
+      age: 'U/A 13+',
+      languages: ['English', 'Hindi'],
+      genres: ['Sci-Fi', 'Mystery', 'Adventure'],
+      quality: ['4K', '1080p'],
+      cast: ['Rebecca Ferguson', 'Oscar Isaac', 'Dev Patel'],
+      director: 'Denis Villeneuve',
+      description: 'A deep-space listening outpost in Svalbard intercepts a repeating mathematical sequence coming from beneath the polar ice shelf.',
+      poster: 'https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?w=600&auto=format&fit=crop&q=85',
+      backdrop: 'https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?w=1280&auto=format&fit=crop&q=85',
+      youtubeTrailer: 'https://www.youtube.com/embed/yoPeAms42t4?autoplay=1',
+      isTrending: false
+    },
+    {
+      id: 'mayasabha',
+      title: 'Mayasabha: Hall of Illusion',
+      tmdbId: '155',
+      type: 'movie',
+      category: 'bollywood',
+      tagline: 'Nothing inside the palace is what it seems.',
+      rating: 9.0,
+      year: 2026,
+      duration: '2h 25m',
+      age: 'U/A 16+',
+      languages: ['Hindi', 'Telugu', 'Tamil'],
+      genres: ['Mystery', 'Thriller', 'Drama'],
+      quality: ['4K', '1080p'],
+      cast: ['Manoj Bajpayee', 'Rakul Preet', 'Vijay Sethupathi'],
+      director: 'Rahi Anil Barve',
+      description: 'An investigative journalist enters a labyrinthine desert palace where every mirror hides a century-old political conspiracy.',
+      poster: 'https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=600&auto=format&fit=crop&q=85',
+      backdrop: 'https://images.unsplash.com/photo-1509248961158-e54f6934749c?w=1280&auto=format&fit=crop&q=85',
+      youtubeTrailer: 'https://www.youtube.com/embed/tgbNymZ7vqY?autoplay=1',
+      isTrending: false
     }
   ];
 
@@ -661,9 +418,8 @@
       director: item.credits && item.credits.crew ? (item.credits.crew.find(c => c.job === 'Director')?.name || 'Cinema Studio') : 'Cinema Studio',
       description: item.overview || 'Stream this title exclusively on HPstream in HD & 4K.',
       isTrending: (item.vote_average || 0) > 7.2,
-      isNew: true,
       poster: tmdbImage(item.poster_path, 'w780') || 'https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=600&auto=format&fit=crop&q=85',
-      backdrop: tmdbImage(item.backdrop_path, 'w1280') || tmdbImage(item.poster_path, 'w780') || 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=1600&auto=format&fit=crop&q=85',
+      backdrop: tmdbImage(item.backdrop_path, 'w1280') || tmdbImage(item.poster_path, 'w780') || 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=1280&auto=format&fit=crop&q=85',
       youtubeTrailer: 'https://www.youtube.com/embed/vKQi3bBA1y8?autoplay=1',
       seasons: []
     };
@@ -686,16 +442,24 @@
     if (!item || item.type !== 'series' || (item.seasons && item.seasons.length > 0) || !item.tmdbId) return;
     try {
       const data = await tmdbRequest('tv', { id: String(item.tmdbId) });
+      const avgDur = (Array.isArray(data.episode_run_time) && data.episode_run_time[0])
+        ? `${data.episode_run_time[0]}m`
+        : (data.last_episode_to_air && data.last_episode_to_air.runtime ? `${data.last_episode_to_air.runtime}m` : '45m');
+
       if (Array.isArray(data.seasons)) {
         item.seasons = data.seasons
           .filter(s => s.season_number > 0)
-          .map(s => ({
-            season: s.season_number,
-            name: s.name,
-            episodes: Array.from({ length: Math.min(s.episode_count || 6, 12) }, (_, idx) =>
-              ep(idx + 1, `Episode ${idx + 1}`, '45m', s.overview || 'Stream this episode on HPstream.')
-            )
-          }));
+          .map(s => {
+            const count = Number(s.episode_count) || 0;
+            return {
+              season: s.season_number,
+              name: s.name || `Season ${s.season_number}`,
+              episodeCount: count,
+              episodes: Array.from({ length: count > 0 ? count : 1 }, (_, idx) =>
+                ep(idx + 1, `Episode ${idx + 1}`, avgDur, s.overview || 'Stream this episode on HPstream.')
+              )
+            };
+          });
         if (state.view === 'detail' && state.params.id === item.id) render();
       }
     } catch {}
@@ -703,18 +467,24 @@
 
   async function loadHPStreamTMDB() {
     try {
-      const [trendingData, popularData] = await Promise.allSettled([
+      const [t1, t2, p1, p2] = await Promise.allSettled([
         tmdbRequest('trending', { page: '1' }),
-        tmdbRequest('popular', { page: '1' })
+        tmdbRequest('trending', { page: '2' }),
+        tmdbRequest('popular', { page: '1' }),
+        tmdbRequest('popular', { page: '2' })
       ]);
 
       const freshItems = [];
-      if (trendingData.status === 'fulfilled' && trendingData.value && Array.isArray(trendingData.value.results)) {
-        freshItems.push(...trendingData.value.results.map(i => convertTMDBTitle(i)));
-      }
-      if (popularData.status === 'fulfilled' && popularData.value && Array.isArray(popularData.value.results)) {
-        freshItems.push(...popularData.value.results.map(i => convertTMDBTitle(i, 'movie')));
-      }
+      [t1, t2].forEach(res => {
+        if (res.status === 'fulfilled' && res.value && Array.isArray(res.value.results)) {
+          freshItems.push(...res.value.results.map(i => convertTMDBTitle(i)));
+        }
+      });
+      [p1, p2].forEach(res => {
+        if (res.status === 'fulfilled' && res.value && Array.isArray(res.value.results)) {
+          freshItems.push(...res.value.results.map(i => convertTMDBTitle(i, 'movie')));
+        }
+      });
 
       if (freshItems.length) {
         const map = new Map();
@@ -776,43 +546,99 @@
      PERSISTENCE & STATE
      ============================================================ */
   function loadWatchlist() {
-    try {
-      const raw = localStorage.getItem('hpstream_watchlist');
-      return new Set(raw ? JSON.parse(raw) : []);
-    } catch { return new Set(); }
+    try { return new Set(JSON.parse(localStorage.getItem('hpstream_watchlist') || '[]')); }
+    catch { return new Set(); }
   }
 
   function saveWatchlist() {
-    try {
-      localStorage.setItem('hpstream_watchlist', JSON.stringify([...state.watchlist]));
-    } catch {}
+    try { localStorage.setItem('hpstream_watchlist', JSON.stringify([...state.watchlist])); } catch {}
   }
 
   function loadHistory() {
-    try {
-      const raw = localStorage.getItem('hpstream_history');
-      return raw ? JSON.parse(raw) : [];
-    } catch { return []; }
+    try { return JSON.parse(localStorage.getItem('hpstream_history') || '[]'); }
+    catch { return []; }
   }
 
   function saveHistoryItem(id, label) {
     try {
-      let list = loadHistory().filter(x => x.id !== id);
+      const list = loadHistory().filter(x => x.id !== id);
       list.unshift({ id, label, ts: Date.now() });
-      list = list.slice(0, 20);
-      localStorage.setItem('hpstream_history', JSON.stringify(list));
+      localStorage.setItem('hpstream_history', JSON.stringify(list.slice(0, 20)));
     } catch {}
   }
 
+  function loadTheme() {
+    try { return localStorage.getItem('hpstream_theme') || 'dark'; }
+    catch { return 'dark'; }
+  }
+
   const state = {
-    view: 'home',
+    view: 'home',         // 'home' | 'collection' | 'browse' | 'detail' | 'watch' | 'watchlist' | 'profile'
+    homeMode: 'gallery',  // 'gallery' | 'list'
+    collectionSlug: 'trending',
+    galleryIdx: 0,
+    collectionIdx: 0,
     params: {},
-    heroIndex: 0,
-    heroTimer: null,
     watchlist: loadWatchlist(),
     activeServer: 'vidsrc',
-    openDropdown: null
+    theme: loadTheme(),
+    searchOpen: false,
+    searchQuery: '',
+    searchResults: [],
+    helpOpen: false,
+    newsletterDismissed: false
   };
+
+  const COLLECTIONS_META = {
+    trending: {
+      title: 'TRENDING MOVIES',
+      kicker: 'COLLECTION · 01',
+      desc: 'A curated selection of the most watched, highest-rated trending movies streaming right now on HPstream — updated live from global charts in 4K & HD.',
+      items: () => {
+        const list = TITLES.filter(t => t.isTrending && t.type === 'movie');
+        return list.length ? list : TITLES.filter(t => t.type === 'movie');
+      }
+    },
+    hollywood: {
+      title: 'HOLLYWOOD',
+      kicker: 'COLLECTION · 02',
+      desc: 'Blockbuster cinema, sci-fi epics, and neo-noir thrillers from Hollywood.',
+      items: () => TITLES.filter(t => t.category === 'hollywood')
+    },
+    bollywood: {
+      title: 'BOLLYWOOD',
+      kicker: 'COLLECTION · 03',
+      desc: 'Contemporary Indian cinema, musical dramas, and high-stakes heists.',
+      items: () => TITLES.filter(t => t.category === 'bollywood')
+    },
+    anime: {
+      title: 'ANIME',
+      kicker: 'COLLECTION · 04',
+      desc: 'Animated features and series from acclaimed Japanese studios.',
+      items: () => TITLES.filter(t => t.category === 'anime')
+    },
+    kdrama: {
+      title: 'K-DRAMA',
+      kicker: 'COLLECTION · 05',
+      desc: 'Critically acclaimed Korean dramas, thrillers, and romances.',
+      items: () => TITLES.filter(t => t.category === 'kdrama')
+    },
+    webseries: {
+      title: 'WEB SERIES',
+      kicker: 'COLLECTION · 06',
+      desc: 'Binge-worthy original series and limited-run mysteries.',
+      items: () => TITLES.filter(t => t.category === 'webseries')
+    }
+  };
+
+  function applyTheme(theme) {
+    state.theme = theme;
+    document.documentElement.setAttribute('data-theme', theme);
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#f2f2f0');
+    try { localStorage.setItem('hpstream_theme', theme); } catch {}
+  }
+  applyTheme(state.theme);
 
   function esc(s) {
     return String(s || '')
@@ -835,72 +661,119 @@
     el.className = 'toast-pill';
     el.textContent = msg;
     stack.appendChild(el);
-    setTimeout(() => { el.remove(); }, 2800);
+    setTimeout(() => el.remove(), 2600);
   }
 
   /* ============================================================
-     BRAND LOGO & HEADER
+     HEADER & NAVIGATION
      ============================================================ */
-  function brandLogoHTML() {
-    return `<span class="logo" aria-label="HPSTREAM">HPSTREAM<span class="dot">.</span></span>`;
-  }
-
   function headerHTML() {
-    const navItems = NAV_MENUS.map(menu => {
-      const isHomeActive = menu.key === 'home' && state.view === 'home';
-      const isOpen = state.openDropdown === menu.key;
-      if (!menu.items) {
-        return `
-          <li class="nav-item">
-            <button type="button" class="nav-pill-btn ${isHomeActive ? 'active' : ''}" data-action="${menu.action}">
-              ${esc(menu.label)}
-            </button>
-          </li>
-        `;
-      }
-      return `
-        <li class="nav-item ${isOpen ? 'open' : ''}">
-          <button type="button" class="nav-pill-btn ${isOpen ? 'open' : ''}" data-action="toggle-nav-dropdown" data-key="${menu.key}">
-            ${esc(menu.label)} ${ic.chevD}
-          </button>
-          <div class="nav-panel cols-${menu.cols || 2}">
-            <div class="nav-panel-grid">
-              ${menu.items.map(it => `
-                <button type="button" class="nav-panel-link" data-action="${it.action}" data-val="${esc(it.val)}">
-                  <span>${esc(it.label)}</span>
-                </button>
-              `).join('')}
-            </div>
-          </div>
-        </li>
-      `;
-    }).join('');
-
     const wlCount = state.watchlist.size;
+    const isHome = state.view === 'home';
+    const isMovies = state.view === 'browse' && state.params.type === 'movie';
+    const isSeries = state.view === 'browse' && state.params.type === 'series';
+    const isCollections = state.view === 'browse' && !state.params.type;
+
     return `
-      <div class="header-inner">
-        <div class="header-left">
-          <button type="button" class="icon-button menu-trigger" data-action="open-mobile-nav" aria-label="Open menu">
+      <header class="sh-top">
+        <div class="sh-top-left">
+          <button type="button" class="sh-icon-btn mobile-menu-trigger" data-action="open-mobile-nav" aria-label="Menu">
             ${ic.menu}
           </button>
-          <a href="#home" data-action="go-home">${brandLogoHTML()}</a>
+          <a href="#home" class="logo" data-action="go-home" aria-label="HPSTREAM">HPSTREAM<span class="dot">.</span></a>
+          <nav class="sh-nav" aria-label="Primary">
+            <button type="button" class="sh-nav-link ${isHome ? 'active' : ''}" data-action="go-home">Home</button>
+            <button type="button" class="sh-nav-link ${isMovies ? 'active' : ''}" data-action="browse-type" data-val="movie">Movies</button>
+            <button type="button" class="sh-nav-link ${isSeries ? 'active' : ''}" data-action="browse-type" data-val="series">Series</button>
+            <button type="button" class="sh-nav-link ${isCollections ? 'active' : ''}" data-action="browse-filter" data-val="all">Collections</button>
+            <div style="position:relative;">
+              <button type="button" class="sh-nav-link" data-action="toggle-help">Help</button>
+              ${state.helpOpen ? `
+                <div class="sh-dropdown-panel sh-help-panel">
+                  <div class="sh-chrome-label" style="margin-bottom:10px;">HPSTREAM SUPPORT</div>
+                  <div style="display:flex;flex-direction:column;gap:6px;">
+                    <button type="button" class="sh-search-hit" data-action="open-policy" data-val="contact"><span>Request a Movie / Series</span><span class="sh-chrome-label">→</span></button>
+                    <button type="button" class="sh-search-hit" data-action="open-policy" data-val="privacy"><span>Privacy Policy</span><span class="sh-chrome-label">→</span></button>
+                    <button type="button" class="sh-search-hit" data-action="open-policy" data-val="dmca"><span>DMCA Notice</span><span class="sh-chrome-label">→</span></button>
+                    <button type="button" class="sh-search-hit" data-action="open-policy" data-val="disclaimer"><span>Disclaimer</span><span class="sh-chrome-label">→</span></button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </nav>
         </div>
 
-        <nav class="desktop-navigation" aria-label="Primary">
-          <ul>${navItems}</ul>
-        </nav>
+        <div class="sh-top-right">
+          <div class="sh-search-wrap">
+            <div class="sh-search-pill ${state.searchOpen ? 'expanded' : ''}">
+              ${ic.search}
+              <input
+                type="search"
+                id="sh-search-input"
+                placeholder="Search"
+                value="${esc(state.searchQuery)}"
+                autocomplete="off"
+                aria-label="Search movies and series"
+              >
+              <span class="sh-kbd">Ctrl K</span>
+            </div>
+            ${state.searchOpen ? searchDropdownHTML() : ''}
+          </div>
 
-        <div class="header-actions">
-          <button type="button" class="icon-button" data-action="open-search" aria-label="Search" title="Search (Ctrl+K)">
-            ${ic.search}
+          <button type="button" class="sh-icon-btn" data-action="toggle-theme" aria-label="Toggle theme" title="Switch Light / Dark mode">
+            ${state.theme === 'dark' ? ic.sun : ic.moon}
           </button>
-          <button type="button" class="icon-button ${state.view === 'watchlist' ? 'active' : ''}" data-action="go-watchlist" aria-label="My List" title="My List">
+          <button type="button" class="sh-icon-btn" data-action="go-watchlist" aria-label="Saved list" title="Saved List">
             ${ic.bookmark}
-            ${wlCount > 0 ? `<span class="icon-badge">${wlCount}</span>` : ''}
+            ${wlCount > 0 ? `<span class="sh-badge-count">${wlCount}</span>` : ''}
           </button>
-          <button type="button" class="icon-button ${state.view === 'profile' ? 'active' : ''}" data-action="go-profile" aria-label="Settings" title="Settings">
-            ${ic.sliders}
+          <button type="button" class="sh-icon-btn" data-action="go-profile" aria-label="Settings" title="Settings &amp; History">
+            ${ic.user}
           </button>
+        </div>
+      </header>
+    `;
+  }
+
+  function searchDropdownHTML() {
+    const q = state.searchQuery.trim().toLowerCase();
+    const localHits = q
+      ? TITLES.filter(t =>
+          t.title.toLowerCase().includes(q) ||
+          t.genres.some(g => g.toLowerCase().includes(q)) ||
+          t.category.toLowerCase().includes(q)
+        )
+      : TITLES.slice(0, 6);
+
+    const combined = new Map();
+    [...localHits, ...state.searchResults].forEach(item => {
+      if (item && !combined.has(item.id)) combined.set(item.id, item);
+    });
+    const list = Array.from(combined.values()).slice(0, 8);
+
+    return `
+      <div class="sh-dropdown-panel" id="sh-search-dropdown">
+        <div class="sh-chrome-label">BROWSE COLLECTIONS</div>
+        <div class="sh-chip-row" style="margin-bottom:14px;">
+          <button type="button" class="sh-chip" data-action="browse-cat" data-val="hollywood">Hollywood</button>
+          <button type="button" class="sh-chip" data-action="browse-cat" data-val="bollywood">Bollywood</button>
+          <button type="button" class="sh-chip" data-action="browse-cat" data-val="anime">Anime</button>
+          <button type="button" class="sh-chip" data-action="browse-cat" data-val="kdrama">K-Drama</button>
+          <button type="button" class="sh-chip" data-action="browse-cat" data-val="webseries">Web Series</button>
+        </div>
+
+        <div class="sh-chrome-label" style="margin-bottom:6px;">${q ? 'MATCHING TITLES' : 'FEATURED TITLES'}</div>
+        <div id="sh-search-hits-box">
+          ${list.length ? list.map(h => `
+            <button type="button" class="sh-search-hit" data-action="open-detail" data-id="${h.id}">
+              <img src="${esc(h.poster)}" alt="">
+              <div style="min-width:0;flex:1;">
+                <div style="font-size:0.92rem;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(h.title)}</div>
+                <div class="sh-chrome-label" style="font-size:9px;">${h.year} · ★ ${Number(h.rating || 8).toFixed(1)} · ${h.type === 'series' ? 'Series' : 'Movie'}</div>
+              </div>
+              <span class="sh-chrome-label">→</span>
+            </button>
+          `).join('') : `<div style="padding:14px 4px;color:var(--dim);font-size:0.88rem;">No matching titles found.</div>`}
         </div>
       </div>
     `;
@@ -908,95 +781,74 @@
 
   function mobileNavHTML() {
     return `
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;">
-        <a href="#home" data-action="go-home">${brandLogoHTML()}</a>
-        <button type="button" class="icon-button" data-action="close-mobile-nav" aria-label="Close menu">${ic.close}</button>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+        <span class="logo">HPSTREAM<span class="dot">.</span></span>
+        <button type="button" class="sh-icon-btn" data-action="close-mobile-nav" aria-label="Close">${ic.close}</button>
       </div>
-      <div style="display:flex;flex-direction:column;gap:6px;">
-        <button type="button" class="nav-panel-link" data-action="go-home">Home</button>
-        <button type="button" class="nav-panel-link" data-action="browse-type" data-val="movie">Movies</button>
-        <button type="button" class="nav-panel-link" data-action="browse-type" data-val="series">TV Series</button>
-        <button type="button" class="nav-panel-link" data-action="browse-cat" data-val="hollywood">Hollywood</button>
-        <button type="button" class="nav-panel-link" data-action="browse-cat" data-val="bollywood">Bollywood</button>
-        <button type="button" class="nav-panel-link" data-action="browse-cat" data-val="anime">Anime</button>
-        <button type="button" class="nav-panel-link" data-action="browse-cat" data-val="kdrama">K-Drama</button>
-        <button type="button" class="nav-panel-link" data-action="go-watchlist">My List (${state.watchlist.size})</button>
-        <button type="button" class="nav-panel-link" data-action="go-profile">Settings</button>
+      <div style="margin-bottom:18px;">
+        <div class="sh-mobile-search-box">
+          ${ic.search}
+          <input type="search" id="sh-mobile-search-input" placeholder="Search movies, series..." value="${esc(state.searchQuery)}" aria-label="Search movies and series">
+        </div>
+        <div id="sh-mobile-search-results"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <button type="button" class="sh-nav-link" style="text-align:left;" data-action="go-home">Home (Gallery / List)</button>
+        <button type="button" class="sh-nav-link" style="text-align:left;" data-action="browse-type" data-val="movie">Movies</button>
+        <button type="button" class="sh-nav-link" style="text-align:left;" data-action="browse-type" data-val="series">Series</button>
+        <button type="button" class="sh-nav-link" style="text-align:left;" data-action="browse-cat" data-val="hollywood">Hollywood</button>
+        <button type="button" class="sh-nav-link" style="text-align:left;" data-action="browse-cat" data-val="bollywood">Bollywood</button>
+        <button type="button" class="sh-nav-link" style="text-align:left;" data-action="browse-cat" data-val="anime">Anime</button>
+        <button type="button" class="sh-nav-link" style="text-align:left;" data-action="browse-cat" data-val="kdrama">K-Drama</button>
+        <button type="button" class="sh-nav-link" style="text-align:left;" data-action="go-watchlist">Saved (${state.watchlist.size})</button>
+        <button type="button" class="sh-nav-link" style="text-align:left;" data-action="go-profile">Settings</button>
       </div>
     `;
   }
 
   /* ============================================================
-     HERO FEATURED SLIDER (10 SLIDES)
+     HOMEPAGE: GALLERY MODE (3D CURVED ROTUNDA) & LIST MODE
      ============================================================ */
-  function getHeroPool() {
-    return TITLES.slice(0, 10);
-  }
-
-  function heroSectionHTML() {
-    const pool = getHeroPool();
-    const activeIdx = state.heroIndex % pool.length;
-    const totalStr = String(pool.length).padStart(2, '0');
-    const curStr = String(activeIdx + 1).padStart(2, '0');
-
-    const slidesHTML = pool.map((item, idx) => {
-      const isSaved = state.watchlist.has(item.id);
-      const isSeries = item.type === 'series';
-      const ctaLabel = isSeries ? 'Explore episodes' : 'Watch now';
-      const qLabel = (item.quality && item.quality[0]) || '1080p';
-      return `
-        <article class="hero-slide ${idx === activeIdx ? 'active' : ''}" data-slide="${idx}">
-          <img
-            class="hero-backdrop"
-            src="${esc(item.backdrop || item.poster)}"
-            alt="${esc(item.title)}"
-            ${idx === activeIdx ? 'fetchpriority="high"' : 'loading="lazy"'}
-          >
-          <div class="cinema-shade"></div>
-          <div class="hero-copy">
-            <div class="hero-label">LATEST UPDATES</div>
-            <h1 class="hero-title">${esc(item.title)}</h1>
-            <div class="hero-meta">
-              <span class="star">★ ${item.rating.toFixed(1)}</span>
-              <span class="dot">·</span>
-              <span>${item.year}</span>
-              <span class="dot">·</span>
-              <span>${isSeries ? 'Series' : 'Movie'}</span>
-              <span class="dot">·</span>
-              <span>${esc(qLabel)}</span>
-            </div>
-            <p class="hero-synopsis">${esc(item.description)}</p>
-            <div class="hero-cta-group">
-              <button type="button" class="button-light" data-action="${isSeries ? 'open-detail' : 'go-watch'}" data-id="${item.id}">
-                ${ic.playOutline}
-                <span>${ctaLabel}</span>
-              </button>
-              <button type="button" class="button-glass" data-action="open-detail" data-id="${item.id}">
-                ${ic.info}
-                <span>More info</span>
-              </button>
-              <button type="button" class="icon-button ${isSaved ? 'active' : ''}" data-action="toggle-watchlist" data-id="${item.id}" aria-label="Save to My List" title="Save to My List">
-                ${isSaved ? ic.check : ic.plus}
-              </button>
-            </div>
-          </div>
-        </article>
-      `;
-    }).join('');
-
+  function galleryModeHTML() {
     return `
-      <section class="cinema-hero" aria-label="Featured">
-        <div class="hero-slides">${slidesHTML}</div>
-        <div class="hero-pagination">
-          <div class="hero-counter">${curStr}<span>/ ${totalStr}</span></div>
-          <div class="hero-dashes">
-            ${pool.map((_, i) => `
-              <button type="button" class="hero-dash ${i === activeIdx ? 'active' : ''}" data-action="hero-goto" data-idx="${i}" aria-label="Slide ${i + 1}"></button>
-            `).join('')}
+      <div class="sh-switches" role="group" aria-label="View mode">
+        <button type="button" class="sh-switch-btn active" data-action="set-home-mode" data-mode="gallery">Gallery</button>
+        <button type="button" class="sh-switch-btn" data-action="set-home-mode" data-mode="list">List</button>
+      </div>
+
+      <section class="sh-gallery-scene is-webgl" id="sh-gallery-scene" aria-label="3D Cinema Gallery">
+        <canvas id="sh-rotunda-canvas" aria-label="Interactive 3D Cinema Gallery Corridor"></canvas>
+
+        ${!state.newsletterDismissed ? `
+          <aside class="sh-origami-card" id="sh-origami-card" aria-label="Weekly Releases Newsletter">
+            <button type="button" class="sh-origami-close" data-action="close-newsletter" aria-label="Dismiss newsletter">${ic.close}</button>
+            <div class="sh-origami-kicker">NEWSLETTER</div>
+            <h2 class="sh-origami-title">WEEKLY RELEASES</h2>
+            <p class="sh-origami-desc">New movies, trending drops and 4K picks, a few times a week. Nothing else.</p>
+            <form class="sh-origami-form" id="sh-newsletter-form">
+              <input type="email" id="sh-newsletter-email" placeholder="you@example.com" required aria-label="Email address">
+              <button type="submit" class="sh-origami-submit" aria-label="Subscribe">${ic.arrowR}</button>
+            </form>
+            <div class="sh-origami-note">Unsubscribe whenever you like.</div>
+          </aside>
+        ` : ''}
+
+        <div class="sh-gallery-hud-center scene-rise">
+          <div class="sh-chrome-label">YOU ARE WALKING PAST</div>
+          <h1>TRENDING MOVIES</h1>
+          <button type="button" class="sh-enter-link" data-action="enter-collection" data-slug="trending">
+            ENTER THE COLLECTION →
+          </button>
+        </div>
+
+        <div class="sh-gallery-hud-right">
+          <div class="sh-round-arrows">
+            <button type="button" class="sh-round-btn" data-action="gallery-prev" aria-label="Previous">${ic.arrowL}</button>
+            <button type="button" class="sh-round-btn" data-action="gallery-next" aria-label="Next">${ic.arrowR}</button>
           </div>
-          <div class="hero-arrows">
-            <button type="button" class="icon-button" data-action="hero-prev" aria-label="Previous slide">${ic.chevL}</button>
-            <button type="button" class="icon-button" data-action="hero-next" aria-label="Next slide">${ic.chevR}</button>
+          <div class="sh-hud-hint">
+            SCROLL OR DRAG TO WALK ROUND<br>
+            CLICK A TILE TO LOOK CLOSER
           </div>
         </div>
       </section>
@@ -1004,255 +856,839 @@
   }
 
   /* ============================================================
-     CARDS & RAILS
+     THREE.JS 3D CIRCULAR CORRIDOR (LANDING PAGE ONLY)
      ============================================================ */
-  function posterCardHTML(item) {
-    const isSaved = state.watchlist.has(item.id);
-    const typeLabel = item.type === 'series' ? 'Series' : 'Movie';
-    return `
-      <div class="card-3d-wrap">
-        <article class="poster-card card-3d">
-          <div class="poster-art" data-action="open-detail" data-id="${item.id}">
-            <img src="${esc(item.poster)}" alt="${esc(item.title)}" loading="lazy">
-            <span class="poster-rating">★ ${item.rating.toFixed(1)}</span>
-            ${item.quality && item.quality[0] ? `<span class="poster-quality">${esc(item.quality[0])}</span>` : ''}
-            <div class="poster-play">
-              <span class="poster-play-circle">${ic.play}</span>
-            </div>
-            <div class="card-glare"></div>
-          </div>
-          <div class="poster-caption">
-            <h3 class="poster-title" data-action="open-detail" data-id="${item.id}" title="${esc(item.title)}">${esc(item.title)}</h3>
-            <button type="button" class="save-mini-btn ${isSaved ? 'saved' : ''}" data-action="toggle-watchlist" data-id="${item.id}" aria-label="Save ${esc(item.title)}">
-              ${isSaved ? '✓' : '+'}
-            </button>
-          </div>
-          <div class="poster-meta">${item.year} · ${typeLabel}</div>
-        </article>
-      </div>
-    `;
+  const corridor3D = {
+    rafId: null,
+    renderer: null,
+    scene: null,
+    camera: null,
+    targetTheta: 0,
+    theta: 0,
+    tiltVel: 0,
+    tiltAngle: 0,
+    hitMeshes: [],
+    onResize: null,
+    onWheel: null,
+    onPointerDown: null,
+    onPointerMove: null,
+    onPointerUp: null,
+    onClick: null
+  };
+
+  function disposeCorridor3D() {
+    if (corridor3D.rafId) {
+      cancelAnimationFrame(corridor3D.rafId);
+      corridor3D.rafId = null;
+    }
+    if (corridor3D.onResize) window.removeEventListener('resize', corridor3D.onResize);
+    if (corridor3D.onPointerMove) window.removeEventListener('pointermove', corridor3D.onPointerMove);
+    if (corridor3D.onPointerUp) window.removeEventListener('pointerup', corridor3D.onPointerUp);
+    if (corridor3D.renderer) {
+      try { corridor3D.renderer.dispose(); } catch {}
+      corridor3D.renderer = null;
+    }
+    corridor3D.scene = null;
+    corridor3D.camera = null;
+    corridor3D.hitMeshes = [];
   }
 
-  function railModuleHTML({ id, kicker, title, items, seeAllAction, seeAllVal }) {
-    return `
-      <section class="home-module-shell reveal">
-        <div class="section-header-row">
-          <div>
-            ${kicker ? `<div class="section-kicker">${esc(kicker)}</div>` : ''}
-            <h2 class="section-title">${esc(title)}</h2>
-          </div>
-          <div class="section-controls">
-            ${seeAllAction ? `<button type="button" class="view-all-link" data-action="${seeAllAction}" data-val="${esc(seeAllVal || '')}">View all ${ic.chevR}</button>` : ''}
-            <div class="rail-arrows">
-              <button type="button" class="icon-button" data-action="rail-scroll" data-target="${id}" data-dir="-1" aria-label="Scroll left">${ic.chevL}</button>
-              <button type="button" class="icon-button" data-action="rail-scroll" data-target="${id}" data-dir="1" aria-label="Scroll right">${ic.chevR}</button>
-            </div>
-          </div>
-        </div>
-        <div class="poster-rail" id="${id}">
-          ${items.map(posterCardHTML).join('')}
-        </div>
-      </section>
-    `;
+  function makeSpotlightTexture() {
+    const c = document.createElement('canvas');
+    c.width = 256;
+    c.height = 384;
+    const ctx = c.getContext('2d');
+    const g = ctx.createRadialGradient(128, 155, 16, 128, 175, 185);
+    g.addColorStop(0, 'rgba(255, 254, 248, 0.98)');
+    g.addColorStop(0.55, 'rgba(252, 250, 244, 0.45)');
+    g.addColorStop(1, 'rgba(240, 238, 232, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 256, 384);
+    const tex = new THREE.CanvasTexture(c);
+    tex.needsUpdate = true;
+    return tex;
   }
 
-  function latestEpisodesHTML() {
-    const epItems = [];
-    TITLES.filter(t => t.type === 'series' && t.seasons && t.seasons.length).forEach(series => {
-      const s = series.seasons[0];
-      s.episodes.slice(0, 2).forEach(epObj => {
-        epItems.push({ series, season: s.season, epObj });
-      });
+  function makePlaqueTexture(title, sub) {
+    const c = document.createElement('canvas');
+    c.width = 360;
+    c.height = 84;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.strokeStyle = 'rgba(17, 17, 16, 0.14)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(1, 1, c.width - 2, c.height - 2);
+    ctx.fillStyle = '#111110';
+    ctx.font = '600 22px Georgia, serif';
+    ctx.textBaseline = 'middle';
+    const label = title.length > 24 ? title.slice(0, 23) + '…' : title;
+    ctx.fillText(label, 16, 32);
+    ctx.fillStyle = '#686865';
+    ctx.font = '500 15px monospace';
+    ctx.fillText(sub.toUpperCase(), 16, 60);
+    const tex = new THREE.CanvasTexture(c);
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  function makeDividerTexture(kicker, title) {
+    const c = document.createElement('canvas');
+    c.width = 384;
+    c.height = 512;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#f2f1ec';
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.strokeStyle = 'rgba(17,17,16,0.08)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(2, 2, c.width - 4, c.height - 4);
+    ctx.fillStyle = '#686865';
+    ctx.font = '500 18px monospace';
+    ctx.fillText(kicker, 36, 200);
+    ctx.fillStyle = '#111110';
+    ctx.font = '700 44px "Bebas Neue", Arial, sans-serif';
+    const words = title.split(' ');
+    words.forEach((w, i) => ctx.fillText(w, 36, 256 + i * 48));
+    const tex = new THREE.CanvasTexture(c);
+    tex.needsUpdate = true;
+    return tex;
+  }
+
+  function stepCorridor(dir) {
+    corridor3D.targetTheta -= dir * 0.24;
+  }
+
+  function initShutabug3DCorridor() {
+    disposeCorridor3D();
+    const canvas = document.getElementById('sh-rotunda-canvas');
+    if (!canvas || typeof THREE === 'undefined') return;
+
+    const isDark = state.theme === 'dark';
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height);
+    if ('outputColorSpace' in renderer && THREE.SRGBColorSpace) {
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+    }
+
+    const scene = new THREE.Scene();
+    const fogColor = isDark ? 0x0b0e16 : 0xebeae5;
+    scene.background = new THREE.Color(fogColor);
+    scene.fog = new THREE.Fog(fogColor, 22, 54);
+
+    // Wide architectural perspective camera standing inside the curved corridor
+    const getCorridorFov = (w) => (w < 600 ? 78 : (w < 960 ? 68 : 58));
+    const camera = new THREE.PerspectiveCamera(getCorridorFov(width), width / height, 0.1, 120);
+
+    // Dimensions of circular corridor (both left & right walls)
+    const R_IN = 13.5;     // inner wall (left side, curving left)
+    const R_OUT = 24.5;    // outer wall (right sweeping showcase wall)
+    const R_CAM = 18.2;    // camera walking path radius
+    const WALL_H = 10.6;
+    const FLOOR_Y = -3.6;
+    const CEIL_Y = FLOOR_Y + WALL_H;
+
+    const wallColor = isDark ? 0xeae9e4 : 0xf4f3ef;
+    const wallMat = new THREE.MeshBasicMaterial({ color: wallColor, side: THREE.DoubleSide });
+
+    // Outer curved wall
+    const outerGeo = new THREE.CylinderGeometry(R_OUT, R_OUT, WALL_H, 160, 1, true);
+    const outerWall = new THREE.Mesh(outerGeo, wallMat);
+    outerWall.position.y = FLOOR_Y + WALL_H / 2;
+    scene.add(outerWall);
+
+    // Inner curved wall (left side of corridor)
+    const innerGeo = new THREE.CylinderGeometry(R_IN, R_IN, WALL_H, 120, 1, true);
+    const innerWall = new THREE.Mesh(innerGeo, wallMat);
+    innerWall.position.y = FLOOR_Y + WALL_H / 2;
+    scene.add(innerWall);
+
+    // Floor ring
+    const floorGeo = new THREE.RingGeometry(R_IN - 0.5, R_OUT + 0.5, 160);
+    floorGeo.rotateX(-Math.PI / 2);
+    const floorMat = new THREE.MeshBasicMaterial({
+      color: isDark ? 0x2a2c33 : 0xd6d5d0,
+      side: THREE.DoubleSide
+    });
+    const floor = new THREE.Mesh(floorGeo, floorMat);
+    floor.position.y = FLOOR_Y;
+    scene.add(floor);
+
+    // Ceiling ring
+    const ceilGeo = new THREE.RingGeometry(R_IN - 0.5, R_OUT + 0.5, 160);
+    ceilGeo.rotateX(Math.PI / 2);
+    const ceilMat = new THREE.MeshBasicMaterial({
+      color: isDark ? 0x090c14 : 0xf2f1ec,
+      side: THREE.DoubleSide
+    });
+    const ceiling = new THREE.Mesh(ceilGeo, ceilMat);
+    ceiling.position.y = CEIL_Y;
+    scene.add(ceiling);
+
+    // Shared spotlight halo texture & texture loader
+    const spotTex = makeSpotlightTexture();
+    const spotMat = new THREE.MeshBasicMaterial({
+      map: spotTex,
+      transparent: true,
+      depthWrite: false
+    });
+    const loader = new THREE.TextureLoader();
+    loader.setCrossOrigin('anonymous');
+
+    const hitMeshes = [];
+    const items = TITLES.length ? TITLES : INITIAL_TITLES;
+    const outerSlots = 24;
+    const innerSlots = 14;
+
+    function mountArtwork(item, radius, angle, faceInward, isDivider = false) {
+      const group = new THREE.Group();
+      const x = Math.cos(angle) * radius;
+      const z = Math.sin(angle) * radius;
+      group.position.set(x, 0.75, z);
+      group.lookAt(faceInward ? 0 : x * 2, 0.75, faceInward ? 0 : z * 2);
+
+      // Soft spotlight glow on the wall behind the artwork
+      const halo = new THREE.Mesh(new THREE.PlaneGeometry(6.0, 8.6), spotMat);
+      halo.position.set(0, 0.25, 0.01);
+      group.add(halo);
+
+      // Artwork dimensions
+      const w = 3.0;
+      const h = 4.25;
+      const matPad = 0.22;
+      const frameThickness = 0.16;
+      const frameDepth = 0.14;
+
+      if (!isDivider) {
+        // Subtle wall drop shadow behind the 3D frame
+        const shadow = new THREE.Mesh(
+          new THREE.PlaneGeometry(w + matPad * 2 + frameThickness * 2 + 0.2, h + matPad * 2 + frameThickness * 2 + 0.2),
+          new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.18, depthWrite: false })
+        );
+        shadow.position.set(0.08, 0.06, 0.025);
+        group.add(shadow);
+
+        // Outer museum frame (deep matte charcoal / obsidian wood with 3D depth)
+        const outerFrameGeo = new THREE.BoxGeometry(
+          w + matPad * 2 + frameThickness * 2,
+          h + matPad * 2 + frameThickness * 2,
+          frameDepth
+        );
+        const outerFrameMat = new THREE.MeshBasicMaterial({ color: 0x161618 });
+        const outerFrame = new THREE.Mesh(outerFrameGeo, outerFrameMat);
+        outerFrame.position.set(0, 0.15, frameDepth / 2 + 0.02);
+        group.add(outerFrame);
+
+        // Crisp subtle inner bevel trim
+        const bevelGeo = new THREE.PlaneGeometry(w + matPad * 2 + 0.06, h + matPad * 2 + 0.06);
+        const bevelMat = new THREE.MeshBasicMaterial({ color: 0xd6d3cb });
+        const bevel = new THREE.Mesh(bevelGeo, bevelMat);
+        bevel.position.set(0, 0.15, frameDepth + 0.022);
+        group.add(bevel);
+
+        // Ivory gallery mat board
+        const matGeo = new THREE.PlaneGeometry(w + matPad * 2, h + matPad * 2);
+        const matBoardMat = new THREE.MeshBasicMaterial({ color: 0xf7f6f2 });
+        const matBoard = new THREE.Mesh(matGeo, matBoardMat);
+        matBoard.position.set(0, 0.15, frameDepth + 0.028);
+        group.add(matBoard);
+      }
+
+      const artGeo = new THREE.PlaneGeometry(w, h);
+      let artMat;
+
+      if (isDivider) {
+        artMat = new THREE.MeshBasicMaterial({
+          map: makeDividerTexture('HPSTREAM', 'TRENDING MOVIES')
+        });
+      } else {
+        artMat = new THREE.MeshBasicMaterial({ color: 0x22252c });
+        if (item.poster) {
+          const isTMDB = item.poster.includes('image.tmdb.org');
+          const texUrl = isTMDB
+            ? `https://wsrv.nl/?url=${encodeURIComponent(item.poster)}&w=600&output=jpg`
+            : item.poster;
+          loader.load(texUrl, (tex) => {
+            if ('colorSpace' in tex && THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+            artMat.color.setHex(0xffffff);
+            artMat.map = tex;
+            artMat.needsUpdate = true;
+          }, undefined, () => {
+            // Fallback to direct URL if proxy unavailable
+            loader.load(item.poster, (tex2) => {
+              if ('colorSpace' in tex2 && THREE.SRGBColorSpace) tex2.colorSpace = THREE.SRGBColorSpace;
+              artMat.color.setHex(0xffffff);
+              artMat.map = tex2;
+              artMat.needsUpdate = true;
+            }, undefined, () => {});
+          });
+        }
+      }
+
+      const artMesh = new THREE.Mesh(artGeo, artMat);
+      artMesh.position.set(0, 0.15, isDivider ? 0.08 : frameDepth + 0.036);
+      artMesh.userData = isDivider
+        ? { kind: 'collection', slug: 'trending', label: 'TRENDING MOVIES' }
+        : { kind: 'detail', id: item.id, label: item.title };
+      group.add(artMesh);
+      hitMeshes.push(artMesh);
+
+      if (!isDivider) {
+        const plaqueTex = makePlaqueTexture(item.title, `${item.year} · ★ ${Number(item.rating || 8).toFixed(1)}`);
+        const plaque = new THREE.Mesh(
+          new THREE.PlaneGeometry(2.15, 0.5),
+          new THREE.MeshBasicMaterial({ map: plaqueTex, transparent: true })
+        );
+        plaque.position.set(-0.62, -2.76, 0.06);
+        group.add(plaque);
+      }
+
+      scene.add(group);
+    }
+
+    // Mount movie posters all around the sweeping outer wall
+    for (let i = 0; i < outerSlots; i++) {
+      const angle = (i / outerSlots) * Math.PI * 2;
+      if (i === 4) {
+        mountArtwork(null, R_OUT - 0.16, angle, true, true);
+      } else {
+        mountArtwork(items[i % items.length], R_OUT - 0.16, angle, true, false);
+      }
+    }
+
+    // Mount movie posters along the inner left wall too (gallery on both sides!)
+    for (let i = 0; i < innerSlots; i++) {
+      const angle = ((i + 0.5) / innerSlots) * Math.PI * 2;
+      mountArtwork(items[(i + 9) % items.length], R_IN + 0.16, angle, false, false);
+    }
+
+    // Camera & controls
+    corridor3D.renderer = renderer;
+    corridor3D.scene = scene;
+    corridor3D.camera = camera;
+    corridor3D.hitMeshes = hitMeshes;
+
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2(-10, -10);
+    let dragging = false;
+    let moved = false;
+    let lastX = 0;
+
+    corridor3D.onWheel = (e) => {
+      e.preventDefault();
+      const d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      corridor3D.targetTheta += d * 0.00095;
+    };
+
+    corridor3D.onPointerDown = (e) => {
+      dragging = true;
+      moved = false;
+      lastX = e.clientX;
+    };
+
+    corridor3D.onPointerMove = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+      if (dragging) {
+        const dx = e.clientX - lastX;
+        if (Math.abs(dx) > 3) moved = true;
+        corridor3D.targetTheta -= dx * 0.0028;
+        lastX = e.clientX;
+      }
+
+      // Hover tooltip pill
+      const tip = document.getElementById('sh-cursor-tip');
+      if (tip && !dragging) {
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(hitMeshes, false);
+        if (hits.length) {
+          tip.textContent = hits[0].object.userData.label || 'Inspect movie';
+          tip.classList.add('visible');
+          tip.style.transform = `translate3d(${e.clientX + 16}px, ${e.clientY + 16}px, 0) scale(1)`;
+          canvas.style.cursor = 'pointer';
+        } else {
+          tip.classList.remove('visible');
+          canvas.style.cursor = 'grab';
+        }
+      }
+    };
+
+    corridor3D.onPointerUp = () => {
+      dragging = false;
+    };
+
+    corridor3D.onClick = () => {
+      if (moved) return;
+      raycaster.setFromCamera(pointer, camera);
+      const hits = raycaster.intersectObjects(hitMeshes, false);
+      if (hits.length) {
+        const u = hits[0].object.userData;
+        if (u.kind === 'collection') {
+          state.collectionSlug = u.slug || 'trending';
+          state.collectionIdx = 0;
+          navigate('collection', { slug: state.collectionSlug });
+        } else if (u.kind === 'detail' && u.id) {
+          navigate('detail', { id: u.id });
+        }
+      }
+    };
+
+    corridor3D.onResize = () => {
+      if (!corridor3D.renderer || !corridor3D.camera) return;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      corridor3D.camera.fov = getCorridorFov(w);
+      corridor3D.camera.aspect = w / h;
+      corridor3D.camera.updateProjectionMatrix();
+      corridor3D.renderer.setSize(w, h);
+    };
+
+    canvas.addEventListener('wheel', corridor3D.onWheel, { passive: false });
+    canvas.addEventListener('pointerdown', corridor3D.onPointerDown);
+    canvas.addEventListener('click', corridor3D.onClick);
+    window.addEventListener('pointermove', corridor3D.onPointerMove, { passive: true });
+    window.addEventListener('pointerup', corridor3D.onPointerUp, { passive: true });
+    window.addEventListener('resize', corridor3D.onResize, { passive: true });
+
+    let prev = corridor3D.theta;
+    function animate() {
+      if (!corridor3D.renderer) return;
+      const diff = corridor3D.targetTheta - corridor3D.theta;
+      corridor3D.theta += diff * 0.085;
+      const vel = corridor3D.theta - prev;
+      prev = corridor3D.theta;
+
+      // Subtle camera banking/tilt left-right as you walk round the curve
+      const targetTilt = Math.max(-0.045, Math.min(0.045, -vel * 1.4));
+      corridor3D.tiltAngle += (targetTilt - corridor3D.tiltAngle) * 0.1;
+
+      const t = corridor3D.theta;
+      const camX = Math.cos(t) * R_CAM;
+      const camZ = Math.sin(t) * R_CAM;
+
+      // Look ahead turning LEFT along the circular curve (outer sweeping wall on right, curving LEFT)
+      const lookT = t - 0.56;
+      const lookR = R_CAM + 2.6;
+      camera.position.set(camX, 0.55, camZ);
+      camera.lookAt(Math.cos(lookT) * lookR, 0.35, Math.sin(lookT) * lookR);
+      camera.rotation.z += corridor3D.tiltAngle;
+
+      renderer.render(scene, camera);
+      corridor3D.rafId = requestAnimationFrame(animate);
+    }
+
+    animate();
+  }
+
+  /* ============================================================
+     OG SHUTABUG INERTIA ROTUNDA, SWAY PHYSICS & CURSOR TOOLTIP
+     ============================================================ */
+  const rotundaAnim = {
+    rafId: null,
+    pos: 0,
+    target: 0,
+    sway: 0,
+    swayVel: 0,
+    lastView: null,
+    lastTime: 0,
+    initialized: false
+  };
+
+  function getReducedMotion() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function stepRotundaFrame(now) {
+    const track = document.getElementById('sh-rotunda-track');
+    if (!track) {
+      rotundaAnim.rafId = null;
+      return;
+    }
+
+    const alcoves = Array.from(track.querySelectorAll('.sh-alcove'));
+    const count = alcoves.length;
+    if (!count) {
+      rotundaAnim.rafId = null;
+      return;
+    }
+
+    const isCol = state.view === 'collection';
+    const dt = rotundaAnim.lastTime ? Math.min(0.05, (now - rotundaAnim.lastTime) / 1000) : 0.016;
+    rotundaAnim.lastTime = now;
+
+    // Sync target index when view switches
+    if (rotundaAnim.lastView !== state.view) {
+      rotundaAnim.lastView = state.view;
+      rotundaAnim.target = isCol ? state.collectionIdx : state.galleryIdx;
+      rotundaAnim.pos = rotundaAnim.target;
+      rotundaAnim.sway = 0;
+      rotundaAnim.swayVel = 0;
+    } else {
+      rotundaAnim.target = isCol ? state.collectionIdx : state.galleryIdx;
+    }
+
+    const reduced = getReducedMotion();
+    if (reduced) {
+      rotundaAnim.pos = rotundaAnim.target;
+      rotundaAnim.sway = 0;
+    } else {
+      const prevPos = rotundaAnim.pos;
+      const ease = 1 - Math.pow(0.0018, dt);
+      rotundaAnim.pos += (rotundaAnim.target - rotundaAnim.pos) * ease;
+      if (Math.abs(rotundaAnim.target - rotundaAnim.pos) < 0.0008) {
+        rotundaAnim.pos = rotundaAnim.target;
+      }
+
+      const moveVel = (rotundaAnim.pos - prevPos) / Math.max(dt, 0.008);
+      // Expressive spring-damper left-right tilt physics (matches OG shutabug sway)
+      const force = -moveVel * 5.2 - rotundaAnim.sway * 12 - rotundaAnim.swayVel * 2.8;
+      rotundaAnim.swayVel += force * dt;
+      rotundaAnim.sway += rotundaAnim.swayVel * dt;
+      rotundaAnim.sway = Math.max(-22, Math.min(22, rotundaAnim.sway));
+      rotundaAnim.lean = Math.max(-14, Math.min(14, -moveVel * 1.35));
+    }
+
+    // Wrap smoothly in range [0, count)
+    const current = ((rotundaAnim.pos % count) + count) % count;
+    const snapped = ((Math.round(rotundaAnim.pos) % count) + count) % count;
+    const radius = Math.min(window.innerWidth * 0.62, 760);
+    const tSec = now * 0.001;
+
+    alcoves.forEach((el, idx) => {
+      let diff = idx - current;
+      if (diff > count / 2) diff -= count;
+      if (diff < -count / 2) diff += count;
+
+      const absDiff = Math.abs(diff);
+      if (absDiff > 4.2) {
+        el.style.visibility = 'hidden';
+        el.style.pointerEvents = 'none';
+        return;
+      }
+
+      const angle = diff * 26;
+      const rad = (angle * Math.PI) / 180;
+      const x = Math.sin(rad) * radius;
+      const z = (Math.cos(rad) - 1) * radius * 0.85;
+      const rotY = -angle * 0.9;
+      const scale = Math.max(0.72, 1.06 - absDiff * 0.08);
+      const opacity = absDiff > 3.5 ? 0 : Math.max(0.25, 1 - absDiff * 0.22);
+
+      // Subtle breeze + strong left-right tilt on slide for both Homepage & Collection
+      const breeze = !reduced ? Math.sin(tSec * 1.35 + idx * 0.85) * (isCol ? 1.2 : 0.45) : 0;
+      const tiltMult = isCol ? 1.0 : 0.72;
+      const falloff = Math.max(0.45, 1 - absDiff * 0.1);
+      const dynamicTilt = reduced ? 0 : ((rotundaAnim.sway + (rotundaAnim.lean || 0) * 0.45) * tiltMult * falloff + breeze);
+
+      el.style.visibility = 'visible';
+      el.style.opacity = opacity.toFixed(3);
+      el.style.zIndex = String(100 - Math.round(absDiff * 10));
+      el.style.pointerEvents = absDiff > 3 ? 'none' : 'auto';
+      el.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, 0px, ${z.toFixed(1)}px) rotateY(${rotY.toFixed(1)}deg) rotateZ(${dynamicTilt.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
     });
 
-    return `
-      <section class="content-shelf reveal">
-        <div class="section-header-row">
-          <div>
-            <h2 class="section-title">Latest episodes</h2>
+    if (isCol) {
+      const swayBar = document.getElementById('sh-sway-bar');
+      if (swayBar) {
+        const pct = Math.max(-150, Math.min(150, rotundaAnim.sway * 9.5));
+        swayBar.style.transform = `translateX(calc(-50% + ${pct.toFixed(1)}%))`;
+      }
+
+      const meta = COLLECTIONS_META[state.collectionSlug] || COLLECTIONS_META.trending;
+      const items = meta.items();
+      const active = items[snapped];
+      const counter = document.getElementById('sh-collection-counter');
+      const colTitle = document.getElementById('sh-col-hud-title');
+      const colLink = document.getElementById('sh-col-hud-link');
+      if (counter) counter.textContent = `${String(snapped + 1).padStart(2, '0')} — ${String(count).padStart(2, '0')}`;
+      if (active && colTitle && colLink && colLink.dataset.id !== active.id) {
+        colTitle.textContent = active.title;
+        colLink.dataset.id = active.id;
+      }
+    }
+
+    rotundaAnim.rafId = requestAnimationFrame(stepRotundaFrame);
+  }
+
+  function positionRotunda() {
+    if (!rotundaAnim.rafId) {
+      rotundaAnim.lastTime = 0;
+      rotundaAnim.rafId = requestAnimationFrame(stepRotundaFrame);
+    }
+  }
+
+  function setupCursorTooltip() {
+    let tip = document.getElementById('sh-cursor-tip');
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.id = 'sh-cursor-tip';
+      tip.className = 'sh-cursor-tip';
+      document.body.appendChild(tip);
+    }
+    if (tip.dataset.bound === '1') return;
+    tip.dataset.bound = '1';
+
+    let tx = -9999;
+    let ty = -9999;
+    let cx = -9999;
+    let cy = -9999;
+    let visible = false;
+    let tipRaf = null;
+
+    function animateTip() {
+      cx += (tx - cx) * 0.22;
+      cy += (ty - cy) * 0.22;
+      tip.style.transform = `translate3d(${(cx + 16).toFixed(1)}px, ${(cy + 16).toFixed(1)}px, 0) scale(${visible ? 1 : 0.9})`;
+      if (visible || Math.abs(tx - cx) > 0.5 || Math.abs(ty - cy) > 0.5) {
+        tipRaf = requestAnimationFrame(animateTip);
+      } else {
+        tipRaf = null;
+      }
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch') return;
+      const target = e.target.closest('.sh-alcove, .sh-tile');
+      if (target) {
+        const titleEl = target.querySelector('.plaque-title, .sh-tile-title');
+        const label = titleEl ? titleEl.textContent.trim() : 'Inspect movie';
+        if (tip.textContent !== label) tip.textContent = label;
+        if (!visible) {
+          visible = true;
+          tip.classList.add('visible');
+          cx = e.clientX;
+          cy = e.clientY;
+        }
+        tx = e.clientX;
+        ty = e.clientY;
+        if (!tipRaf) tipRaf = requestAnimationFrame(animateTip);
+      } else if (visible) {
+        visible = false;
+        tip.classList.remove('visible');
+      }
+    }, { passive: true });
+  }
+
+  /* ============================================================
+     COLLECTION PAGE (SHUTABUG /shop/prints/<slug> EQUIVALENT)
+     ============================================================ */
+  function renderCollection(slug = 'trending') {
+    const meta = COLLECTIONS_META[slug] || COLLECTIONS_META.trending;
+    const items = meta.items();
+    const count = items.length;
+
+    if (state.homeMode === 'list') {
+      return `
+        <div class="sh-switches" role="group" aria-label="View mode">
+          <button type="button" class="sh-switch-btn" data-action="set-home-mode" data-mode="gallery">Gallery</button>
+          <button type="button" class="sh-switch-btn active" data-action="set-home-mode" data-mode="list">List</button>
+        </div>
+
+        <main class="sh-list-page">
+          <div style="margin-bottom:2rem;">
+            <button type="button" class="sh-chrome-label" data-action="go-home" style="color:var(--ink);">← HOME</button>
+            <h1 style="margin:10px 0 0;font-family:var(--font-display);font-size:clamp(2.2rem,5vw,3.8rem);font-weight:400;line-height:0.95;letter-spacing:0.02em;">${esc(meta.title)}</h1>
+            <p class="sh-collection-intro">${esc(meta.desc)}</p>
+            <div class="sh-chrome-label">${count} TITLES IN THIS COLLECTION</div>
           </div>
-          <div class="section-controls">
-            <div class="rail-arrows">
-              <button type="button" class="icon-button" data-action="rail-scroll" data-target="rail-episodes" data-dir="-1" aria-label="Scroll left">${ic.chevL}</button>
-              <button type="button" class="icon-button" data-action="rail-scroll" data-target="rail-episodes" data-dir="1" aria-label="Scroll right">${ic.chevR}</button>
-            </div>
+
+          <div>
+            ${items.map(item => `
+              <article class="sh-row" data-reveal data-action="open-detail" data-id="${item.id}">
+                <div class="sh-row-thumb">
+                  <img src="${esc(item.backdrop || item.poster)}" alt="${esc(item.title)}" loading="lazy">
+                </div>
+                <div class="sh-row-body">
+                  <h3 class="sh-row-title">${esc(item.title)}</h3>
+                  <div class="sh-row-sub">${esc((item.genres || []).slice(0, 3).join(' · '))} · ${item.year}</div>
+                  <p class="sh-row-desc">${esc(item.description)}</p>
+                </div>
+                <div class="sh-row-price">★ ${Number(item.rating || 8).toFixed(1)}</div>
+                <div class="sh-row-go">→</div>
+              </article>
+            `).join('')}
+          </div>
+        </main>
+      `;
+    }
+
+    const curIdx = count ? ((state.collectionIdx % count) + count) % count : 0;
+    const active = items[curIdx] || items[0];
+
+    return `
+      <div class="sh-switches" role="group" aria-label="View mode">
+        <button type="button" class="sh-switch-btn active" data-action="set-home-mode" data-mode="gallery">Gallery</button>
+        <button type="button" class="sh-switch-btn" data-action="set-home-mode" data-mode="list">List</button>
+      </div>
+
+      <section class="sh-gallery-scene" id="sh-gallery-scene" aria-label="${esc(meta.title)} Gallery">
+        <div class="sh-gallery-ceiling" aria-hidden="true"></div>
+        <div class="sh-gallery-wall" aria-hidden="true"></div>
+        <div class="sh-collection-wire"></div>
+        <div class="sh-gallery-floor" aria-hidden="true"></div>
+
+        <div class="sh-rotunda-stage">
+          <div class="sh-rotunda-track" id="sh-rotunda-track">
+            ${items.map((item, idx) => `
+              <article class="sh-alcove is-hanging" data-idx="${idx}" data-action="open-detail" data-id="${item.id}">
+                <div class="sh-alcove-frame">
+                  <div class="sh-alcove-shot">
+                    <img src="${esc(item.poster)}" alt="${esc(item.title)}" draggable="false">
+                    <div class="sh-alcove-hover-detail">
+                      <div class="sh-tile-overlay-meta">★ ${Number(item.rating || 8).toFixed(1)} · ${item.year} · ${esc((item.quality || ['4K'])[0])}</div>
+                      <div class="sh-tile-overlay-desc">${esc(item.description)}</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="sh-alcove-plaque">
+                  <div class="plaque-title">${esc(item.title)}</div>
+                  <div class="plaque-sub">${item.year} · ★ ${Number(item.rating || 8).toFixed(1)}</div>
+                </div>
+              </article>
+            `).join('')}
           </div>
         </div>
-        <div class="episode-rail" id="rail-episodes">
-          ${epItems.map(({ series, season, epObj }) => `
-            <div class="card-3d-wrap">
-              <article class="episode-card card-3d" data-action="go-watch-ep" data-id="${series.id}" data-season="${season}" data-ep="${epObj.ep}">
-                <div class="episode-thumb">
-                  <img src="${esc(epObj.still || series.backdrop || series.poster)}" alt="${esc(series.title)}" loading="lazy">
-                  <span class="poster-rating">★ ${series.rating.toFixed(1)}</span>
-                  <span class="episode-badge">S${String(season).padStart(2, '0')} · E${String(epObj.ep).padStart(2, '0')}</span>
-                  <div class="poster-play">
-                    <span class="poster-play-circle">${ic.play}</span>
-                  </div>
-                  <div class="card-glare"></div>
-                </div>
-                <h3 class="episode-title">${esc(series.title)}</h3>
-                <div class="episode-sub">${esc(epObj.title)} · ${esc(epObj.dur)}</div>
-              </article>
-            </div>
-          `).join('')}
+
+        <div class="sh-collection-counter">
+          <div id="sh-collection-counter">${String(curIdx + 1).padStart(2, '0')} — ${String(count).padStart(2, '0')}</div>
+          <div class="sh-sway-wrap" aria-hidden="true">
+            <div class="sh-sway-label">SWAY</div>
+            <div class="sh-sway-track"><div class="sh-sway-bar" id="sh-sway-bar"></div></div>
+          </div>
+        </div>
+
+        <div class="sh-gallery-hud-center scene-rise" style="max-width:36rem;">
+          <div class="sh-chrome-label">${esc(meta.title)}</div>
+          <h1 id="sh-col-hud-title">${active ? esc(active.title) : ''}</h1>
+          <p style="margin:6px auto 10px;font-size:0.86rem;color:var(--dim);line-height:1.45;max-width:32rem;">${esc(meta.desc)}</p>
+          ${active ? `
+            <button type="button" class="sh-enter-link" id="sh-col-hud-link" data-action="open-detail" data-id="${active.id}">
+              WATCH OR INSPECT →
+            </button>
+          ` : ''}
+        </div>
+
+        <div class="sh-gallery-hud-right">
+          <div class="sh-round-arrows">
+            <button type="button" class="sh-round-btn" data-action="gallery-prev" aria-label="Previous">${ic.arrowL}</button>
+            <button type="button" class="sh-round-btn" data-action="gallery-next" aria-label="Next">${ic.arrowR}</button>
+          </div>
+          <div class="sh-hud-hint">
+            TAP A MOVIE TO WATCH<br>
+            SWITCH TO LIST FOR ALL ${count}
+          </div>
         </div>
       </section>
     `;
   }
 
-  function topListCardHTML(title, items, seeAllVal) {
-    // Pad to 10 items using available titles of same type or full catalog
-    const ranked = [...items].sort((a, b) => b.rating - a.rating).slice(0, 10);
+  function listModeHTML() {
+    const groups = [
+      { key: 'all', title: 'All Movies & Series', items: TITLES, action: 'browse-filter', val: 'all' },
+      { key: 'trending', title: 'Trending Now', items: TITLES.filter(t => t.isTrending), action: 'browse-filter', val: 'trending' },
+      { key: 'hollywood', title: 'Hollywood', items: TITLES.filter(t => t.category === 'hollywood'), action: 'browse-cat', val: 'hollywood' },
+      { key: 'bollywood', title: 'Bollywood', items: TITLES.filter(t => t.category === 'bollywood'), action: 'browse-cat', val: 'bollywood' },
+      { key: 'anime', title: 'Anime', items: TITLES.filter(t => t.category === 'anime'), action: 'browse-cat', val: 'anime' },
+      { key: 'kdrama', title: 'K-Drama', items: TITLES.filter(t => t.category === 'kdrama'), action: 'browse-cat', val: 'kdrama' },
+      { key: 'webseries', title: 'Web Series', items: TITLES.filter(t => t.category === 'webseries'), action: 'browse-cat', val: 'webseries' }
+    ].filter(g => g.items.length > 0);
+
     return `
-      <div class="top-list-card">
-        <div class="section-header-row">
-          <div>
-            <div class="section-kicker">TOP RATED · 100+ VOTES</div>
-            <h2 class="section-title">${esc(title)}</h2>
-          </div>
-          <button type="button" class="view-all-link" data-action="browse-type" data-val="${esc(seeAllVal)}">View all ${ic.chevR}</button>
-        </div>
-        <div class="top-list-items">
-          ${ranked.map((item, i) => {
-            const isSaved = state.watchlist.has(item.id);
-            return `
-              <div class="top-list-row" data-action="open-detail" data-id="${item.id}">
-                <span class="top-rank">${String(i + 1).padStart(2, '0')}</span>
-                <div class="top-thumb">
-                  <img src="${esc(item.poster)}" alt="${esc(item.title)}" loading="lazy">
-                </div>
-                <div class="top-info">
-                  <h4>${esc(item.title)}</h4>
-                  <div class="top-info-meta">
-                    <span>${item.year}</span>
-                    <span>·</span>
-                    <span class="star">★ ${item.rating.toFixed(1)}</span>
-                  </div>
-                </div>
-                <button type="button" class="save-mini-btn ${isSaved ? 'saved' : ''}" data-action="toggle-watchlist" data-id="${item.id}" aria-label="Save ${esc(item.title)}">
-                  ${isSaved ? '✓' : '+'}
-                </button>
-              </div>
-            `;
-          }).join('')}
-        </div>
+      <div class="sh-switches" role="group" aria-label="View mode">
+        <button type="button" class="sh-switch-btn" data-action="set-home-mode" data-mode="gallery">Gallery</button>
+        <button type="button" class="sh-switch-btn active" data-action="set-home-mode" data-mode="list">List</button>
       </div>
-    `;
-  }
 
-  /* ============================================================
-     HOME VIEW
-     ============================================================ */
-  function renderHome() {
-    const featured = TITLES.filter(t => t.isTrending);
-    const movies = TITLES.filter(t => t.type === 'movie');
-    const series = TITLES.filter(t => t.type === 'series');
-    const discoveryPosters = TITLES.slice(0, 3);
-
-    return `
-      ${heroSectionHTML()}
-
-      <main class="home-content">
-        <!-- Featured Selections -->
-        ${railModuleHTML({
-          id: 'rail-featured',
-          kicker: 'YOUR NEXT DISCOVERY',
-          title: 'Featured selections',
-          items: featured.length >= 6 ? featured : TITLES.slice(0, 12),
-          seeAllAction: 'browse-filter',
-          seeAllVal: 'featured'
-        })}
-
-        <!-- Recently Updated Movies -->
-        ${railModuleHTML({
-          id: 'rail-movies',
-          title: 'Recently updated movies',
-          items: [...movies, ...TITLES].slice(0, 12),
-          seeAllAction: 'browse-type',
-          seeAllVal: 'movie'
-        })}
-
-        <!-- Recently Updated Series -->
-        ${railModuleHTML({
-          id: 'rail-series',
-          title: 'Recently updated Series',
-          items: [...series, ...TITLES].slice(0, 12),
-          seeAllAction: 'browse-type',
-          seeAllVal: 'series'
-        })}
-
-        <!-- Latest Episodes -->
-        ${latestEpisodesHTML()}
-
-        <!-- Discovery Banner -->
-        <section class="discovery-banner reveal">
-          <div class="discovery-copy">
-            <div class="section-kicker">MORE THAN A MOVIE NIGHT</div>
-            <h2>A different world. Every time you watch.</h2>
-            <button type="button" class="button-light" data-action="browse-filter" data-val="all">
-              <span>Discover collections</span>
-              ${ic.chevR}
-            </button>
-          </div>
-          <div class="discovery-posters" aria-hidden="true">
-            ${discoveryPosters.map(p => `
-              <div class="discovery-poster">
-                <img src="${esc(p.poster)}" alt="" loading="lazy">
+      <main class="sh-list-page">
+        ${groups.map(g => `
+          <section class="sh-list-section">
+            <div class="sh-list-head" data-reveal>
+              <div class="sh-list-head-left">
+                <h2>${esc(g.title)}</h2>
+                <span class="sh-chrome-label">${g.items.length} TITLES</span>
               </div>
-            `).join('')}
-          </div>
-        </section>
-
-        <!-- Top Movies & Top Shows -->
-        <section class="top-lists reveal">
-          ${topListCardHTML('Top Movies', movies, 'movie')}
-          ${topListCardHTML('Top Shows', series, 'series')}
-        </section>
+              <button type="button" class="sh-chrome-label" data-action="${g.action}" data-val="${esc(g.val)}" style="color:var(--ink);">
+                ALL ${g.items.length} →
+              </button>
+            </div>
+            <div>
+              ${g.items.map(item => `
+                <article class="sh-row" data-reveal data-action="open-detail" data-id="${item.id}">
+                  <div class="sh-row-thumb">
+                    <img src="${esc(item.backdrop || item.poster)}" alt="${esc(item.title)}" loading="lazy">
+                  </div>
+                  <div class="sh-row-body">
+                    <h3 class="sh-row-title">${esc(item.title)}</h3>
+                    <div class="sh-row-sub">${esc((item.genres || []).slice(0, 3).join(' · '))} · ${item.year}</div>
+                    <p class="sh-row-desc">${esc(item.description)}</p>
+                  </div>
+                  <div class="sh-row-price">★ ${Number(item.rating || 8).toFixed(1)}</div>
+                  <div class="sh-row-go">→</div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        `).join('')}
       </main>
     `;
   }
 
   /* ============================================================
-     BROWSE / CATALOG VIEW
+     4-COLUMN MOVIE TILE GRID (SHUTABUG .sh-tile)
      ============================================================ */
+  function movieTileHTML(item) {
+    const isSaved = state.watchlist.has(item.id);
+    return `
+      <article class="sh-tile" data-action="open-detail" data-id="${item.id}">
+        <div class="sh-tile-shot">
+          <img src="${esc(item.poster)}" alt="${esc(item.title)}" loading="lazy">
+          <div class="sh-tile-overlay">
+            <div class="sh-tile-overlay-meta">★ ${Number(item.rating || 8).toFixed(1)} · ${item.year} · ${esc((item.quality || ['HD'])[0])}</div>
+            <div class="sh-tile-overlay-desc">${esc(item.description)}</div>
+          </div>
+        </div>
+        <div class="sh-tile-foot">
+          <div style="min-width:0;">
+            <h3 class="sh-tile-title">${esc(item.title)}</h3>
+            <div class="sh-tile-sub">${item.type === 'series' ? 'Series' : 'Movie'} · ${esc((item.genres || [])[0] || item.category)}</div>
+          </div>
+          <button type="button" class="sh-save-btn ${isSaved ? 'saved' : ''}" data-action="toggle-watchlist" data-id="${item.id}" aria-label="Save">
+            ${isSaved ? '✓' : '+'}
+          </button>
+        </div>
+      </article>
+    `;
+  }
+
   function renderBrowse(params = {}) {
     let items = [...TITLES];
-    let heading = 'All Titles';
+    let heading = 'All Collections';
 
     if (params.type === 'movie') {
       items = items.filter(t => t.type === 'movie');
       heading = 'Movies';
     } else if (params.type === 'series') {
       items = items.filter(t => t.type === 'series');
-      heading = 'Web Series & Shows';
+      heading = 'Series & Shows';
     } else if (params.category) {
       items = items.filter(t => t.category === params.category);
       heading = params.category.toUpperCase();
     } else if (params.genre) {
       items = items.filter(t => t.genres.includes(params.genre));
-      heading = `${params.genre} Titles`;
-    } else if (params.network) {
-      const net = params.network.toLowerCase();
-      const matched = items.filter(t => (t.network || '').toLowerCase() === net);
-      items = matched.length ? matched : items;
-      heading = `${params.network} Originals & Hits`;
-    } else if (params.year) {
-      items = items.filter(t => String(t.year) === String(params.year));
-      heading = `${params.year} Releases`;
-    } else if (params.filter === 'featured' || params.filter === 'trending') {
+      heading = `${params.genre}`;
+    } else if (params.filter === 'trending') {
       items = items.filter(t => t.isTrending);
-      heading = 'Featured Selections';
-    } else if (params.filter === 'new') {
-      items = items.filter(t => t.isNew);
-      heading = 'New Releases';
-    } else if (params.filter === 'top') {
-      items = [...items].sort((a, b) => b.rating - a.rating);
-      heading = 'Top Rated';
+      heading = 'Trending Now';
     }
 
-    const cats = [
-      { label: 'All', action: 'browse-filter', val: 'all', active: !params.type && !params.category && !params.genre && !params.network },
+    const filters = [
+      { label: 'All', action: 'browse-filter', val: 'all', active: !params.type && !params.category && params.filter !== 'trending' },
+      { label: 'Trending', action: 'browse-filter', val: 'trending', active: params.filter === 'trending' },
       { label: 'Movies', action: 'browse-type', val: 'movie', active: params.type === 'movie' },
       { label: 'Series', action: 'browse-type', val: 'series', active: params.type === 'series' },
       { label: 'Hollywood', action: 'browse-cat', val: 'hollywood', active: params.category === 'hollywood' },
@@ -1262,136 +1698,135 @@
     ];
 
     return `
-      <main class="page-shell">
-        <div class="catalog-head">
+      <main class="sh-page">
+        <div class="sh-page-head">
           <div>
-            <div class="section-kicker">HPSTREAM CATALOG</div>
-            <h1 class="section-title" style="font-size:30px;">${esc(heading)}</h1>
+            <div class="sh-chrome-label">HPSTREAM ARCHIVE</div>
+            <h1>${esc(heading)}</h1>
           </div>
-          <span style="font-size:13px;color:var(--muted);">${items.length} titles available</span>
+          <span class="sh-chrome-label">${items.length} TITLES</span>
         </div>
 
-        <div class="catalog-filters">
-          ${cats.map(c => `
-            <button type="button" class="filter-pill ${c.active ? 'active' : ''}" data-action="${c.action}" data-val="${esc(c.val)}">${esc(c.label)}</button>
+        <div class="sh-chip-row" style="margin-bottom:28px;">
+          ${filters.map(f => `
+            <button type="button" class="sh-chip ${f.active ? 'active' : ''}" data-action="${f.action}" data-val="${esc(f.val)}">${esc(f.label)}</button>
           `).join('')}
         </div>
 
-        ${items.length ? `
-          <div class="poster-grid">
-            ${items.map(posterCardHTML).join('')}
-          </div>
-        ` : `
-          <div style="padding:60px 20px;text-align:center;color:var(--muted);background:var(--surface-card);border-radius:14px;border:1px solid var(--line);">
-            No titles found for this filter. <button type="button" class="button-light" style="margin-left:12px;" data-action="browse-filter" data-val="all">Show All</button>
-          </div>
-        `}
+        <div class="sh-shelf">
+          ${items.map(movieTileHTML).join('')}
+        </div>
       </main>
     `;
   }
 
   /* ============================================================
-     DETAIL VIEW
+     DETAIL PAGE (.sh-pdp)
      ============================================================ */
   function renderDetail(id, seasonNum = 1) {
     const item = byId[id];
-    if (!item) return renderHome();
+    if (!item) return renderBrowse();
     if (item.type === 'series' && (!item.seasons || item.seasons.length === 0)) {
       hydrateSeriesSeasons(item);
     }
+
     const isSaved = state.watchlist.has(item.id);
     const isSeries = item.type === 'series';
-    const activeSeason = isSeries && item.seasons
+    const activeSeason = isSeries && item.seasons && item.seasons.length
       ? (item.seasons.find(s => s.season === Number(seasonNum)) || item.seasons[0])
       : null;
 
+    const related = TITLES.filter(t => t.id !== item.id).slice(0, 4);
+
     return `
-      <main>
-        <section class="detail-hero">
-          <img class="detail-bg" src="${esc(item.backdrop || item.poster)}" alt="">
-          <div class="cinema-shade"></div>
-          <div class="detail-grid">
-            <div class="detail-poster">
+      <main class="sh-page">
+        <section class="sh-pdp">
+          <div class="sh-pdp-media">
+            <div class="sh-pdp-poster">
               <img src="${esc(item.poster)}" alt="${esc(item.title)}">
             </div>
-            <div>
-              <div class="hero-label">${esc(item.category.toUpperCase())} · ${esc(item.network || 'HPstream')}</div>
-              <h1 class="hero-title" style="font-size:clamp(32px,4vw,54px);margin-bottom:10px;">${esc(item.title)}</h1>
-              <div class="hero-meta">
-                <span class="star">★ ${item.rating.toFixed(1)}</span>
-                <span class="dot">·</span>
-                <span>${item.year}</span>
-                <span class="dot">·</span>
-                <span>${esc(item.duration || (isSeries ? 'Series' : 'Movie'))}</span>
-                <span class="dot">·</span>
-                <span>${esc(item.age || 'U/A 16+')}</span>
-              </div>
-              <div class="detail-badges">
-                ${(item.genres || []).map(g => `<span class="detail-badge">${esc(g)}</span>`).join('')}
-                ${(item.languages || []).map(l => `<span class="detail-badge">${esc(l)}</span>`).join('')}
-              </div>
-              <p class="hero-synopsis" style="-webkit-line-clamp:unset;max-width:680px;">${esc(item.description)}</p>
-              <div class="hero-cta-group">
-                <button type="button" class="button-light" data-action="go-watch" data-id="${item.id}">
-                  ${ic.playOutline}
-                  <span>${isSeries ? 'Watch S01 E01' : 'Watch Now'}</span>
-                </button>
-                ${item.youtubeTrailer ? `
-                  <button type="button" class="button-glass" data-action="open-trailer" data-id="${item.id}">
-                    <span>Watch Trailer</span>
-                  </button>
-                ` : ''}
-                <button type="button" class="icon-button ${isSaved ? 'active' : ''}" data-action="toggle-watchlist" data-id="${item.id}" aria-label="Save to My List">
-                  ${isSaved ? ic.check : ic.plus}
-                </button>
+            <div class="sh-pdp-media-bar">
+              <span class="sh-chrome-label">1 / 1</span>
+              <button type="button" class="sh-chrome-label" data-action="open-trailer" data-id="${item.id}" style="color:var(--ink);">
+                WATCH TRAILER ↗
+              </button>
+              <button type="button" class="sh-icon-btn" data-action="toggle-watchlist" data-id="${item.id}" aria-label="Save">
+                ${ic.bookmark}
+              </button>
+            </div>
+          </div>
+
+          <div class="sh-pdp-info">
+            <button type="button" class="sh-chrome-label" data-action="go-home" style="color:var(--ink);">← HOME</button>
+            <h1>${esc(item.title)}</h1>
+            <div class="sh-pdp-meta">
+              <span>★ ${Number(item.rating || 8).toFixed(1)}</span>
+              <span>·</span>
+              <span>${item.year}</span>
+              <span>·</span>
+              <span>${esc(item.duration || (isSeries ? 'Series' : 'Movie'))}</span>
+              <span>·</span>
+              <span>${esc(item.age || 'U/A 13+')}</span>
+            </div>
+
+            <p class="sh-pdp-desc">${esc(item.description)}</p>
+
+            <div style="margin-bottom:20px;">
+              <div class="sh-chrome-label">GENRES &amp; AUDIO</div>
+              <div class="sh-chip-row">
+                ${(item.genres || []).map(g => `<button type="button" class="sh-chip" data-action="browse-genre" data-val="${esc(g)}">${esc(g)}</button>`).join('')}
+                ${(item.languages || []).map(l => `<span class="sh-chip">${esc(l)}</span>`).join('')}
               </div>
             </div>
+
+            <div style="margin-bottom:26px;">
+              <div class="sh-chrome-label">CREDITS</div>
+              <div style="margin-top:6px;font-size:0.95rem;">
+                <strong>Director:</strong> ${esc(item.director || 'Cinema Studio')} &nbsp;·&nbsp;
+                <strong>Cast:</strong> ${esc((item.cast || []).join(', '))}
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:12px;">
+              <button type="button" class="sh-btn-primary" data-action="go-watch" data-id="${item.id}">
+                ${ic.play} <span>${isSeries ? 'WATCH S01 E01' : 'WATCH NOW'}</span>
+              </button>
+              <button type="button" class="sh-btn-outline" data-action="toggle-watchlist" data-id="${item.id}">
+                <span>${isSaved ? 'SAVED IN LIST ✓' : '+ ADD TO LIST'}</span>
+              </button>
+            </div>
+
+            ${activeSeason ? `
+              <div class="sh-episodes-list">
+                <div class="sh-episodes-head">
+                  <span class="sh-chrome-label">SEASON ${activeSeason.season} · ${activeSeason.episodes.length} EPISODES</span>
+                  ${item.seasons.length > 1 ? `
+                    <div class="sh-season-pills">
+                      ${item.seasons.map(s => `
+                        <button type="button" class="sh-chip ${s.season === activeSeason.season ? 'active' : ''}" data-action="switch-season" data-id="${item.id}" data-season="${s.season}">S${s.season}</button>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+                ${activeSeason.episodes.map(e => `
+                  <button type="button" class="sh-ep-row" data-action="go-watch-ep" data-id="${item.id}" data-season="${activeSeason.season}" data-ep="${e.ep}">
+                    <div>
+                      <div class="sh-chrome-label">EPISODE ${String(e.ep).padStart(2, '0')} · ${esc(e.dur)}</div>
+                      <div style="font-size:1rem;font-weight:500;margin-top:2px;">${esc(e.title)}</div>
+                    </div>
+                    <span class="sh-chrome-label">WATCH →</span>
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
           </div>
         </section>
 
-        <section class="detail-body">
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;padding:18px 20px;background:var(--surface-card);border:1px solid var(--line);border-radius:12px;margin-bottom:28px;">
-            <div>
-              <div class="section-kicker">DIRECTOR / STUDIO</div>
-              <div style="font-size:14px;color:#fff;font-weight:500;">${esc(item.director || 'HPstream Originals')}</div>
-            </div>
-            <div>
-              <div class="section-kicker">CAST</div>
-              <div style="font-size:14px;color:#cfd6e0;">${esc((item.cast || []).join(', '))}</div>
-            </div>
-            <div>
-              <div class="section-kicker">QUALITY</div>
-              <div style="font-size:14px;color:#fff;">${esc((item.quality || ['4K', '1080p']).join(' · '))}</div>
-            </div>
+        <section>
+          <h2 style="font-family:var(--font-display);font-size:2rem;font-weight:400;margin:0 0 22px;letter-spacing:0.02em;">YOU MAY ALSO LIKE</h2>
+          <div class="sh-shelf">
+            ${related.map(movieTileHTML).join('')}
           </div>
-
-          ${activeSeason ? `
-            <div class="section-header-row">
-              <div>
-                <div class="section-kicker">SEASON ${activeSeason.season}</div>
-                <h2 class="section-title">Episodes</h2>
-              </div>
-              ${item.seasons.length > 1 ? `
-                <div style="display:flex;gap:8px;">
-                  ${item.seasons.map(s => `
-                    <button type="button" class="filter-pill ${s.season === activeSeason.season ? 'active' : ''}" data-action="switch-season" data-id="${item.id}" data-season="${s.season}">Season ${s.season}</button>
-                  `).join('')}
-                </div>
-              ` : ''}
-            </div>
-            <div class="episodes-grid">
-              ${activeSeason.episodes.map(e => `
-                <button type="button" class="ep-card" data-action="go-watch-ep" data-id="${item.id}" data-season="${activeSeason.season}" data-ep="${e.ep}">
-                  <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <span style="font-size:11px;font-weight:700;color:var(--accent);">EPISODE ${String(e.ep).padStart(2, '0')}</span>
-                    <span style="font-size:11px;color:var(--muted);">${esc(e.dur)}</span>
-                  </div>
-                  <div style="font-size:14px;font-weight:600;color:#fff;">${esc(e.title)}</div>
-                  <div style="font-size:12px;color:var(--overview);line-height:1.5;">${esc(e.desc)}</div>
-                </button>
-              `).join('')}
-            </div>
-          ` : ''}
         </section>
       </main>
     `;
@@ -1402,14 +1837,13 @@
      ============================================================ */
   function renderWatch(id, params = {}) {
     const item = byId[id];
-    if (!item) return renderHome();
+    if (!item) return renderBrowse();
     const season = Number(params.season) || 1;
     const epNum = Number(params.ep) || 1;
     const server = EMBED_SERVERS[state.activeServer] || EMBED_SERVERS.vidsrc;
     const fallbackUrl = server.url(item, season, epNum);
     saveHistoryItem(item.id, item.type === 'series' ? `S${season} E${epNum}` : 'Movie');
 
-    // Try Supabase stream URL first, fallback to direct embed server
     setTimeout(async () => {
       const iframe = document.getElementById('hp-player-iframe');
       if (!iframe) return;
@@ -1426,20 +1860,16 @@
     }, 0);
 
     return `
-      <main class="watch-shell">
-        <div class="watch-topbar">
+      <main class="sh-page">
+        <div class="sh-page-head" style="margin-bottom:16px;">
           <div>
-            <button type="button" class="view-all-link" data-action="open-detail" data-id="${item.id}" style="margin-bottom:6px;">
-              ${ic.chevL} <span>Back to details</span>
-            </button>
-            <h1 class="section-title">${esc(item.title)} ${item.type === 'series' ? `<span style="color:var(--muted);font-weight:400;font-size:16px;">· S${String(season).padStart(2, '0')} E${String(epNum).padStart(2, '0')}</span>` : ''}</h1>
+            <button type="button" class="sh-chrome-label" data-action="open-detail" data-id="${item.id}" style="color:var(--ink);">← BACK TO DETAILS</button>
+            <h1>${esc(item.title)} ${item.type === 'series' ? `· S${String(season).padStart(2, '0')} E${String(epNum).padStart(2, '0')}` : ''}</h1>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="button-light" data-action="toggle-fullscreen">
-              <span>Fullscreen</span>
-            </button>
-            <button type="button" class="button-glass" data-action="toggle-watchlist" data-id="${item.id}">
-              <span>${state.watchlist.has(item.id) ? 'Saved in My List' : '+ Add to My List'}</span>
+          <div style="display:flex;gap:10px;">
+            <button type="button" class="sh-btn-primary" data-action="toggle-fullscreen">FULLSCREEN</button>
+            <button type="button" class="sh-btn-outline" data-action="toggle-watchlist" data-id="${item.id}">
+              ${state.watchlist.has(item.id) ? 'SAVED ✓' : '+ SAVE'}
             </button>
           </div>
         </div>
@@ -1457,31 +1887,14 @@
           ></iframe>
         </div>
 
-        <div class="server-bar">
-          <span style="font-size:12px;font-weight:700;color:var(--kicker);margin-right:6px;">STREAM SERVERS:</span>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;">
+          <span class="sh-chrome-label">STREAM SERVERS:</span>
           ${Object.entries(EMBED_SERVERS).map(([key, srv]) => `
-            <button type="button" class="filter-pill ${state.activeServer === key ? 'active' : ''}" data-action="switch-server" data-server="${key}">
+            <button type="button" class="sh-chip ${state.activeServer === key ? 'active' : ''}" data-action="switch-server" data-server="${key}">
               ${esc(srv.name)}
             </button>
           `).join('')}
         </div>
-
-        ${item.type === 'series' && item.seasons ? `
-          <div style="margin-top:28px;">
-            <h2 class="section-title" style="margin-bottom:14px;">Episodes</h2>
-            <div class="episodes-grid">
-              ${(item.seasons.find(s => s.season === season) || item.seasons[0]).episodes.map(e => `
-                <button type="button" class="ep-card" style="${e.ep === epNum ? 'border-color:var(--accent);background:#171217;' : ''}" data-action="go-watch-ep" data-id="${item.id}" data-season="${season}" data-ep="${e.ep}">
-                  <div style="display:flex;justify-content:space-between;">
-                    <span style="font-size:11px;font-weight:700;color:var(--accent);">EP ${String(e.ep).padStart(2, '0')}</span>
-                    <span style="font-size:11px;color:var(--muted);">${esc(e.dur)}</span>
-                  </div>
-                  <div style="font-size:13px;font-weight:600;color:#fff;">${esc(e.title)}</div>
-                </button>
-              `).join('')}
-            </div>
-          </div>
-        ` : ''}
       </main>
     `;
   }
@@ -1492,19 +1905,17 @@
   function renderWatchlist() {
     const items = [...state.watchlist].map(id => byId[id]).filter(Boolean);
     return `
-      <main class="page-shell">
-        <div class="catalog-head">
+      <main class="sh-page">
+        <div class="sh-page-head">
           <div>
-            <div class="section-kicker">SAVED COLLECTION</div>
-            <h1 class="section-title" style="font-size:30px;">My List</h1>
+            <div class="sh-chrome-label">SAVED ARCHIVE</div>
+            <h1>My Saved List</h1>
           </div>
-          <span style="font-size:13px;color:var(--muted);">${items.length} saved</span>
+          <span class="sh-chrome-label">${items.length} TITLES</span>
         </div>
-        ${items.length ? `
-          <div class="poster-grid">${items.map(posterCardHTML).join('')}</div>
-        ` : `
-          <div style="padding:60px 20px;text-align:center;color:var(--muted);background:var(--surface-card);border-radius:14px;border:1px solid var(--line);">
-            Your list is empty. Click <strong>+</strong> on any movie or series to save it here.
+        ${items.length ? `<div class="sh-shelf">${items.map(movieTileHTML).join('')}</div>` : `
+          <div style="padding:48px 0;border-top:1px solid var(--line);color:var(--dim);">
+            Your saved list is empty. Click <strong>+</strong> on any movie tile to save it.
           </div>
         `}
       </main>
@@ -1514,31 +1925,27 @@
   function renderProfile() {
     const history = loadHistory().map(h => ({ ...h, item: byId[h.id] })).filter(h => h.item);
     return `
-      <main class="page-shell">
-        <div class="catalog-head">
+      <main class="sh-page">
+        <div class="sh-page-head">
           <div>
-            <div class="section-kicker">PREFERENCES</div>
-            <h1 class="section-title" style="font-size:30px;">Settings &amp; History</h1>
+            <div class="sh-chrome-label">PREFERENCES</div>
+            <h1>Settings &amp; History</h1>
           </div>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-bottom:32px;">
-          <div class="top-list-card">
-            <h3 class="section-title" style="font-size:17px;margin-bottom:10px;">Default Streaming Server</h3>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <div style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;margin-bottom:36px;display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center;">
+          <div>
+            <div class="sh-chrome-label" style="margin-bottom:8px;">DEFAULT STREAM SERVER</div>
+            <div class="sh-chip-row">
               ${Object.entries(EMBED_SERVERS).map(([key, srv]) => `
-                <button type="button" class="filter-pill ${state.activeServer === key ? 'active' : ''}" data-action="switch-server" data-server="${key}">${esc(srv.name)}</button>
+                <button type="button" class="sh-chip ${state.activeServer === key ? 'active' : ''}" data-action="switch-server" data-server="${key}">${esc(srv.name)}</button>
               `).join('')}
             </div>
           </div>
-          <div class="top-list-card">
-            <h3 class="section-title" style="font-size:17px;margin-bottom:10px;">Local Data</h3>
-            <p style="font-size:12px;color:var(--muted);margin:0 0 14px;">Watchlist and watch history are stored locally in your browser.</p>
-            <button type="button" class="button-glass" data-action="clear-history">Clear Watch History</button>
-          </div>
+          <button type="button" class="sh-btn-outline" data-action="clear-history">CLEAR WATCH HISTORY</button>
         </div>
         ${history.length ? `
-          <h2 class="section-title" style="margin-bottom:16px;">Recently Watched</h2>
-          <div class="poster-grid">${history.map(h => posterCardHTML(h.item)).join('')}</div>
+          <h2 style="font-family:var(--font-display);font-size:1.8rem;font-weight:400;margin:0 0 20px;">RECENTLY WATCHED</h2>
+          <div class="sh-shelf">${history.map(h => movieTileHTML(h.item)).join('')}</div>
         ` : ''}
       </main>
     `;
@@ -1548,25 +1955,26 @@
      FOOTER
      ============================================================ */
   function footerHTML() {
+    if ((state.view === 'home' || state.view === 'collection') && state.homeMode === 'gallery') return '';
     return `
-      <footer class="cinema-footer">
-        <a href="#home" data-action="go-home">${brandLogoHTML()}</a>
-        <p class="footer-disclaimer">
-          Note: We Do not host any files on our server. All files shared here are collected from the internet from various Encoders and hosted on third-party sites. We do not accept responsibility for content hosted on third-party websites. We just index those links which are already available on the internet.
-        </p>
-        <nav class="footer-nav" aria-label="Footer">
-          <button type="button" data-action="open-policy" data-val="privacy">Privacy Policy</button>
-          <button type="button" data-action="open-policy" data-val="contact">Contact</button>
-          <button type="button" data-action="open-policy" data-val="dmca">DMCA</button>
+      <footer class="sh-foot">
+        <div>© HPstream · 2026</div>
+        <div class="sh-foot-social">
+          <span class="sh-chrome-label">4K · HD INDEX</span>
+        </div>
+        <div class="sh-foot-policies">
+          Policies:
+          <button type="button" data-action="open-policy" data-val="privacy">Privacy</button>,
+          <button type="button" data-action="open-policy" data-val="contact">Contact</button>,
+          <button type="button" data-action="open-policy" data-val="dmca">DMCA</button> and
           <button type="button" data-action="open-policy" data-val="disclaimer">Disclaimer</button>
-        </nav>
-        <div class="footer-since">Since 2022</div>
+        </div>
       </footer>
     `;
   }
 
   /* ============================================================
-     MODALS (SEARCH, TRAILER, POLICY)
+     MODALS & SCROLL REVEAL
      ============================================================ */
   function closeModals() {
     const mr = document.getElementById('modal-root');
@@ -1575,89 +1983,19 @@
     if (tr) tr.innerHTML = '';
   }
 
-  function openSearchModal() {
-    const mr = document.getElementById('modal-root');
-    if (!mr) return;
-    mr.innerHTML = `
-      <div class="cinema-modal-backdrop" data-action="close-modal">
-        <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search HPstream">
-          <div class="search-input-row">
-            ${ic.search}
-            <input type="search" id="hp-search-input" placeholder="Search movies, series, genres, cast..." autofocus>
-            <button type="button" class="icon-button" data-action="close-modal" aria-label="Close search">${ic.close}</button>
-          </div>
-          <div class="search-results-list" id="hp-search-results"></div>
-        </div>
-      </div>
-    `;
-    const input = document.getElementById('hp-search-input');
-    const results = document.getElementById('hp-search-results');
-
-    function renderHits(list, emptyMsg) {
-      results.innerHTML = list.length
-        ? list.map(h => `
-            <button type="button" class="search-hit" data-action="open-detail" data-id="${h.id}">
-              <img src="${esc(h.poster)}" alt="">
-              <div style="min-width:0;">
-                <div style="font-size:13px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(h.title)}</div>
-                <div style="font-size:11px;color:var(--muted);">${h.year} · ★ ${Number(h.rating || 8).toFixed(1)} · ${h.type === 'series' ? 'Series' : 'Movie'}</div>
-              </div>
-            </button>
-          `).join('')
-        : `<div style="grid-column:1/-1;padding:24px;text-align:center;color:var(--muted);">${emptyMsg}</div>`;
-    }
-
-    renderHits(TITLES.slice(0, 8), 'No titles available');
-    let searchDebounce = null;
-    input?.addEventListener('input', e => {
-      const q = (e.target.value || '').trim();
-      const term = q.toLowerCase();
-      const localHits = term
-        ? TITLES.filter(t =>
-            t.title.toLowerCase().includes(term) ||
-            t.genres.some(g => g.toLowerCase().includes(term)) ||
-            t.category.toLowerCase().includes(term) ||
-            (t.cast || []).some(c => c.toLowerCase().includes(term))
-          )
-        : TITLES.slice(0, 8);
-      renderHits(localHits, `Searching TMDB for "${esc(q)}"...`);
-
-      clearTimeout(searchDebounce);
-      if (q.length >= 2) {
-        searchDebounce = setTimeout(async () => {
-          const remoteHits = await searchTMDB(q);
-          if (remoteHits.length) {
-            remoteHits.forEach(r => {
-              if (!byId[r.id]) {
-                TITLES.push(r);
-                byId[r.id] = r;
-              }
-            });
-            const merged = new Map();
-            [...localHits, ...remoteHits].forEach(x => merged.set(x.id, x));
-            renderHits(Array.from(merged.values()), `No results for "${esc(q)}"`);
-          } else if (!localHits.length) {
-            renderHits([], `No results for "${esc(q)}"`);
-          }
-        }, 320);
-      }
-    });
-    input?.focus();
-  }
-
   function openTrailerModal(id) {
     const item = byId[id];
     const tr = document.getElementById('trailer-modal-root');
     if (!item || !item.youtubeTrailer || !tr) return;
     tr.innerHTML = `
-      <div class="cinema-modal-backdrop" data-action="close-modal">
-        <div class="search-dialog" style="max-width:900px;padding:14px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-            <span style="font-weight:600;color:#fff;">${esc(item.title)} — Official Trailer</span>
-            <button type="button" class="icon-button" data-action="close-modal" aria-label="Close trailer">${ic.close}</button>
+      <div class="sh-modal-backdrop" data-action="close-modal">
+        <div class="sh-modal-box" style="max-width:860px;padding:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <span class="sh-chrome-label">${esc(item.title)} — TRAILER</span>
+            <button type="button" class="sh-icon-btn" data-action="close-modal" aria-label="Close">${ic.close}</button>
           </div>
           <div class="player-frame-box">
-            <iframe src="${esc(item.youtubeTrailer)}" allow="autoplay; encrypted-media" allowfullscreen title="Trailer"></iframe>
+            <iframe src="${esc(item.youtubeTrailer)}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Trailer"></iframe>
           </div>
         </div>
       </div>
@@ -1668,23 +2006,100 @@
     const mr = document.getElementById('modal-root');
     if (!mr) return;
     const copy = {
-      privacy: { title: 'Privacy Policy', body: 'HPstream respects your privacy. Watchlist and history are stored locally in your browser via localStorage and are never sold to third parties.' },
-      contact: { title: 'Contact & Requests', body: 'Need to request a movie, report a broken link, or reach the HPstream team? Join our Telegram channel or email support@hpmcpe.in.' },
-      dmca: { title: 'DMCA Notice', body: 'HPstream does not host any media files on its own servers. All indexed streams are embedded from publicly available third-party providers. For removal requests, contact support@hpmcpe.in.' },
-      disclaimer: { title: 'Disclaimer', body: 'All trademarks, posters, and titles belong to their respective owners. HPstream acts solely as an index of third-party embedded sources.' }
+      privacy: { title: 'Privacy Policy', body: 'HPstream respects your privacy. Saved titles and watch history are stored locally in your browser.' },
+      contact: { title: 'Contact & Requests', body: 'Need to request a movie or report a broken link? Reach out at support@hpmcpe.in.' },
+      dmca: { title: 'DMCA Notice', body: 'HPstream does not host media files on its own servers. All streams are indexed from publicly available third-party providers.' },
+      disclaimer: { title: 'Disclaimer', body: 'All trademarks, posters, and titles belong to their respective owners.' }
     }[kind] || { title: 'Info', body: '' };
 
     mr.innerHTML = `
-      <div class="cinema-modal-backdrop" data-action="close-modal">
-        <div class="search-dialog" style="max-width:520px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-            <h3 style="margin:0;font-size:18px;color:#fff;">${esc(copy.title)}</h3>
-            <button type="button" class="icon-button" data-action="close-modal" aria-label="Close">${ic.close}</button>
+      <div class="sh-modal-backdrop" data-action="close-modal">
+        <div class="sh-modal-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h3 style="margin:0;font-family:var(--font-display);font-size:1.8rem;font-weight:400;">${esc(copy.title)}</h3>
+            <button type="button" class="sh-icon-btn" data-action="close-modal" aria-label="Close">${ic.close}</button>
           </div>
-          <p style="margin:0;font-size:13px;line-height:1.7;color:var(--overview);">${esc(copy.body)}</p>
+          <p style="margin:0;font-size:0.98rem;line-height:1.65;color:var(--dim);">${esc(copy.body)}</p>
         </div>
       </div>
     `;
+  }
+
+  function setupListReveal() {
+    const els = document.querySelectorAll('[data-reveal]:not(.shown)');
+    if (!els.length) return;
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(el => el.classList.add('shown'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('shown');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    els.forEach(el => io.observe(el));
+  }
+
+  function setupGalleryInteractions() {
+    const scene = document.getElementById('sh-gallery-scene');
+    if (!scene) return;
+    positionRotunda();
+
+    let dragging = false;
+    let startX = 0;
+    let moved = false;
+
+    scene.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      dragging = true;
+      moved = false;
+      startX = e.clientX;
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 36) {
+        moved = true;
+        const step = dx < 0 ? 1 : -1;
+        if (state.view === 'collection') state.collectionIdx += step;
+        else state.galleryIdx += step;
+        startX = e.clientX;
+        positionRotunda();
+      }
+    }, { passive: true });
+
+    window.addEventListener('pointerup', () => {
+      dragging = false;
+      setTimeout(() => { moved = false; }, 50);
+    }, { passive: true });
+
+    scene.addEventListener('click', (e) => {
+      if (moved) {
+        e.stopPropagation();
+        e.preventDefault();
+      }
+    }, true);
+
+    let wheelLock = 0;
+    scene.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const now = Date.now();
+      if (now - wheelLock < 140) return;
+      wheelLock = now;
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      if (delta > 0) {
+        if (state.view === 'collection') state.collectionIdx += 1;
+        else state.galleryIdx += 1;
+      } else if (delta < 0) {
+        if (state.view === 'collection') state.collectionIdx -= 1;
+        else state.galleryIdx -= 1;
+      }
+      positionRotunda();
+    }, { passive: false });
   }
 
   /* ============================================================
@@ -1696,112 +2111,178 @@
 
     let body = '';
     switch (state.view) {
-      case 'home': body = renderHome(); break;
-      case 'browse': body = renderBrowse(state.params); break;
-      case 'detail': body = renderDetail(state.params.id, state.params.season); break;
-      case 'watch': body = renderWatch(state.params.id, state.params); break;
-      case 'watchlist': body = renderWatchlist(); break;
-      case 'profile': body = renderProfile(); break;
-      default: body = renderHome();
+      case 'home':
+        body = state.homeMode === 'list' ? listModeHTML() : galleryModeHTML();
+        break;
+      case 'collection':
+        body = renderCollection(state.collectionSlug);
+        break;
+      case 'browse':
+        body = renderBrowse(state.params);
+        break;
+      case 'detail':
+        body = renderDetail(state.params.id, state.params.season);
+        break;
+      case 'watch':
+        body = renderWatch(state.params.id, state.params);
+        break;
+      case 'watchlist':
+        body = renderWatchlist();
+        break;
+      case 'profile':
+        body = renderProfile();
+        break;
+      default:
+        body = galleryModeHTML();
     }
 
-    app.innerHTML = `
-      <header id="site-header" class="cinema-header ${window.scrollY > 18 ? 'scrolled' : ''}">
-        ${headerHTML()}
-      </header>
-      ${body}
-      ${footerHTML()}
-    `;
+    app.innerHTML = `${headerHTML()}${body}${footerHTML()}`;
 
     const mobilePanel = document.querySelector('#mobile-nav .panel');
     if (mobilePanel) mobilePanel.innerHTML = mobileNavHTML();
 
-    attachPostRenderBehaviors();
-  }
-
-  /* ============================================================
-     3D INTERACTIVE TILT & SCROLL REVEAL ENGINE
-     ============================================================ */
-  function init3DTilt() {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const cards = document.querySelectorAll('.card-3d-wrap');
-    cards.forEach(wrap => {
-      const card = wrap.querySelector('.card-3d');
-      if (!card || wrap.__tiltBound) return;
-      wrap.__tiltBound = true;
-
-      wrap.addEventListener('mousemove', (e) => {
-        const rect = wrap.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        const rotX = -y * 18;
-        const rotY = x * 18;
-
-        card.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.03, 1.03, 1.03)`;
-        const glare = card.querySelector('.card-glare');
-        if (glare) {
-          glare.style.setProperty('--gx', `${((x + 0.5) * 100).toFixed(1)}%`);
-          glare.style.setProperty('--gy', `${((y + 0.5) * 100).toFixed(1)}%`);
-        }
-      }, { passive: true });
-
-      wrap.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-      }, { passive: true });
-    });
-  }
-
-  function setupScrollReveal() {
-    const els = document.querySelectorAll('.reveal:not(.in-view)');
-    if (!('IntersectionObserver' in window)) {
-      els.forEach(el => el.classList.add('in-view'));
-      return;
-    }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(en => {
-        if (en.isIntersecting) {
-          en.target.classList.add('in-view');
-          io.unobserve(en.target);
+    const mobileInput = document.getElementById('sh-mobile-search-input');
+    const mobileResults = document.getElementById('sh-mobile-search-results');
+    if (mobileInput && mobileResults && !mobileInput.dataset.bound) {
+      mobileInput.dataset.bound = '1';
+      let mTimer = null;
+      const paintMobileHits = (list) => {
+        mobileResults.innerHTML = list.slice(0, 6).map(h => `
+          <button type="button" class="sh-search-hit" data-action="open-detail" data-id="${h.id}">
+            <img src="${esc(h.poster)}" alt="">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:0.86rem;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(h.title)}</div>
+              <div class="sh-chrome-label" style="font-size:9px;">${h.year} · ★ ${Number(h.rating || 8).toFixed(1)}</div>
+            </div>
+          </button>
+        `).join('');
+      };
+      mobileInput.addEventListener('input', (e) => {
+        const q = (e.target.value || '').trim();
+        state.searchQuery = e.target.value;
+        if (!q) { mobileResults.innerHTML = ''; return; }
+        const local = TITLES.filter(t => t.title.toLowerCase().includes(q.toLowerCase()));
+        paintMobileHits(local);
+        clearTimeout(mTimer);
+        if (q.length >= 2) {
+          mTimer = setTimeout(async () => {
+            const hits = await searchTMDB(q);
+            hits.forEach(r => { if (!byId[r.id]) { TITLES.push(r); byId[r.id] = r; } });
+            const merged = new Map();
+            [...local, ...hits].forEach(x => merged.set(x.id, x));
+            paintMobileHits(Array.from(merged.values()));
+          }, 300);
         }
       });
-    }, { threshold: 0.06 });
-    els.forEach(el => io.observe(el));
+    }
+
+    bindSearchInput();
+    setupListReveal();
+    setupCursorTooltip();
+    if (state.view === 'home' && state.homeMode === 'gallery') {
+      initShutabug3DCorridor();
+    } else {
+      disposeCorridor3D();
+      setupGalleryInteractions();
+    }
+
+    const nlForm = document.getElementById('sh-newsletter-form');
+    if (nlForm && !nlForm.dataset.bound) {
+      nlForm.dataset.bound = '1';
+      nlForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('sh-newsletter-email')?.value.trim();
+        if (!email) return;
+        state.newsletterDismissed = true;
+        showToast('Subscribed to Weekly Releases!');
+        render();
+      });
+    }
   }
 
-  function attachPostRenderBehaviors() {
-    setupScrollReveal();
-    init3DTilt();
+  function runWithTransition(fn) {
+    if (document.startViewTransition && !getReducedMotion()) {
+      document.startViewTransition(fn);
+    } else {
+      fn();
+    }
   }
 
   function navigate(view, params = {}) {
-    state.view = view;
-    state.params = params;
-    state.openDropdown = null;
-    closeModals();
-    document.getElementById('mobile-nav')?.classList.remove('open');
-    window.scrollTo({ top: 0, behavior: 'auto' });
-    render();
+    runWithTransition(() => {
+      state.view = view;
+      state.params = params;
+      state.searchOpen = false;
+      state.helpOpen = false;
+      closeModals();
+      document.getElementById('mobile-nav')?.classList.remove('open');
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      render();
+    });
   }
 
-  function resetHeroTimer() {
-    clearInterval(state.heroTimer);
-    state.heroTimer = setInterval(() => {
-      if (state.view === 'home') {
-        const pool = getHeroPool();
-        state.heroIndex = (state.heroIndex + 1) % pool.length;
+  let searchDebounce = null;
+  function bindSearchInput() {
+    const input = document.getElementById('sh-search-input');
+    if (!input) return;
+
+    input.addEventListener('focus', () => {
+      if (!state.searchOpen) {
+        state.searchOpen = true;
         render();
+        const el = document.getElementById('sh-search-input');
+        if (el) {
+          el.focus();
+          el.setSelectionRange(el.value.length, el.value.length);
+        }
       }
-    }, 8000);
+    });
+
+    input.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      const box = document.getElementById('sh-search-dropdown');
+      if (box) {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = searchDropdownHTML();
+        box.replaceWith(tmp.firstElementChild);
+      }
+
+      clearTimeout(searchDebounce);
+      const q = state.searchQuery.trim();
+      if (q.length >= 2) {
+        searchDebounce = setTimeout(async () => {
+          const hits = await searchTMDB(q);
+          if (hits.length) {
+            hits.forEach(r => {
+              if (!byId[r.id]) {
+                TITLES.push(r);
+                byId[r.id] = r;
+              }
+            });
+            state.searchResults = hits;
+            const currentBox = document.getElementById('sh-search-dropdown');
+            if (currentBox) {
+              const tmp = document.createElement('div');
+              tmp.innerHTML = searchDropdownHTML();
+              currentBox.replaceWith(tmp.firstElementChild);
+            }
+          }
+        }, 300);
+      } else {
+        state.searchResults = [];
+      }
+    });
   }
 
   /* ============================================================
-     GLOBAL EVENT DELEGATION
+     GLOBAL EVENTS
      ============================================================ */
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-action]');
     if (!el) {
-      if (state.openDropdown && !e.target.closest('.nav-item')) {
-        state.openDropdown = null;
+      if ((state.searchOpen && !e.target.closest('.sh-search-wrap')) || (state.helpOpen && !e.target.closest('.sh-help-panel'))) {
+        state.searchOpen = false;
+        state.helpOpen = false;
         render();
       }
       return;
@@ -1816,10 +2297,10 @@
       if (!id) return;
       if (state.watchlist.has(id)) {
         state.watchlist.delete(id);
-        showToast('Removed from My List');
+        showToast('Removed from Saved List');
       } else {
         state.watchlist.add(id);
-        showToast('Added to My List');
+        showToast('Saved to List');
       }
       saveWatchlist();
       render();
@@ -1830,6 +2311,33 @@
       case 'go-home':
         e.preventDefault();
         navigate('home');
+        break;
+      case 'enter-collection':
+        state.collectionSlug = el.dataset.slug || 'trending';
+        state.collectionIdx = 0;
+        navigate('collection', { slug: state.collectionSlug });
+        break;
+      case 'set-home-mode':
+        runWithTransition(() => {
+          state.homeMode = el.dataset.mode === 'list' ? 'list' : 'gallery';
+          render();
+        });
+        break;
+      case 'gallery-prev':
+        if (state.view === 'collection') {
+          state.collectionIdx -= 1;
+          positionRotunda();
+        } else {
+          stepCorridor(-1);
+        }
+        break;
+      case 'gallery-next':
+        if (state.view === 'collection') {
+          state.collectionIdx += 1;
+          positionRotunda();
+        } else {
+          stepCorridor(1);
+        }
         break;
       case 'open-detail':
         navigate('detail', { id });
@@ -1858,12 +2366,6 @@
         render();
         showToast(`Switched to ${EMBED_SERVERS[state.activeServer]?.name || state.activeServer}`);
         break;
-      case 'go-watchlist':
-        navigate('watchlist');
-        break;
-      case 'go-profile':
-        navigate('profile');
-        break;
       case 'browse-type':
         navigate('browse', { type: val });
         break;
@@ -1873,59 +2375,33 @@
       case 'browse-genre':
         navigate('browse', { genre: val });
         break;
-      case 'browse-network':
-        navigate('browse', { network: val });
-        break;
-      case 'browse-year':
-        navigate('browse', { year: val });
-        break;
       case 'browse-filter':
         navigate('browse', { filter: val });
         break;
-      case 'toggle-nav-dropdown': {
-        const key = el.dataset.key;
-        state.openDropdown = state.openDropdown === key ? null : key;
+      case 'go-watchlist':
+        navigate('watchlist');
+        break;
+      case 'go-profile':
+        navigate('profile');
+        break;
+      case 'toggle-theme':
+        applyTheme(state.theme === 'dark' ? 'light' : 'dark');
         render();
         break;
-      }
-      case 'rail-scroll': {
-        const rail = document.getElementById(el.dataset.target);
-        if (rail) {
-          const dir = Number(el.dataset.dir) || 1;
-          rail.scrollBy({ left: dir * rail.clientWidth * 0.85, behavior: 'smooth' });
-        }
-        break;
-      }
-      case 'hero-goto':
-        state.heroIndex = Number(el.dataset.idx) || 0;
-        resetHeroTimer();
+      case 'toggle-help':
+        state.helpOpen = !state.helpOpen;
+        state.searchOpen = false;
         render();
-        break;
-      case 'hero-prev': {
-        const pool = getHeroPool();
-        state.heroIndex = (state.heroIndex - 1 + pool.length) % pool.length;
-        resetHeroTimer();
-        render();
-        break;
-      }
-      case 'hero-next': {
-        const pool = getHeroPool();
-        state.heroIndex = (state.heroIndex + 1) % pool.length;
-        resetHeroTimer();
-        render();
-        break;
-      }
-      case 'open-search':
-        openSearchModal();
         break;
       case 'open-trailer':
         openTrailerModal(id);
         break;
       case 'open-policy':
+        state.helpOpen = false;
         openPolicyModal(val);
         break;
       case 'close-modal':
-        if (el.classList.contains('cinema-modal-backdrop') && e.target !== el) return;
+        if (el.classList.contains('sh-modal-backdrop') && e.target !== el) return;
         closeModals();
         break;
       case 'open-mobile-nav':
@@ -1933,6 +2409,10 @@
         break;
       case 'close-mobile-nav':
         document.getElementById('mobile-nav')?.classList.remove('open');
+        break;
+      case 'close-newsletter':
+        state.newsletterDismissed = true;
+        render();
         break;
       case 'clear-history':
         localStorage.removeItem('hpstream_history');
@@ -1942,55 +2422,33 @@
     }
   });
 
-  window.addEventListener('scroll', () => {
-    const header = document.getElementById('site-header');
-    if (header) header.classList.toggle('scrolled', window.scrollY > 18);
-  }, { passive: true });
-
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      openSearchModal();
+      state.searchOpen = true;
+      render();
+      document.getElementById('sh-search-input')?.focus();
     } else if (e.key === 'Escape') {
       closeModals();
+      if (state.searchOpen || state.helpOpen) {
+        state.searchOpen = false;
+        state.helpOpen = false;
+        render();
+      }
       document.getElementById('mobile-nav')?.classList.remove('open');
+    } else if (state.view === 'home' && state.homeMode === 'gallery' && !state.searchOpen) {
+      if (e.key === 'ArrowRight') stepCorridor(1);
+      else if (e.key === 'ArrowLeft') stepCorridor(-1);
     }
   });
 
+  window.addEventListener('resize', () => {
+    if (state.view === 'home' && state.homeMode === 'gallery') positionRotunda();
+  }, { passive: true });
+
   /* ============================================================
-     BOOT & HASH ROUTING (FOR NEW-TAB WATCH)
+     BOOT
      ============================================================ */
-  async function handleInitialHash() {
-    const h = window.location.hash || '';
-    if (h.startsWith('#watch/')) {
-      const parts = h.slice(7).split('/');
-      const id = decodeURIComponent(parts[0] || '');
-      const season = Number(parts[1]) || 1;
-      const epNum = Number(parts[2]) || 1;
-
-      if (id && !byId[id] && (id.startsWith('movie-') || id.startsWith('tv-'))) {
-        const isTv = id.startsWith('tv-');
-        const tmdbId = id.replace(/^(movie|tv)-/, '');
-        try {
-          const data = await tmdbRequest(isTv ? 'tv' : 'movie', { id: tmdbId });
-          const converted = convertTMDBTitle(data, isTv ? 'series' : 'movie');
-          TITLES.unshift(converted);
-          rebuildIndex();
-        } catch {}
-      }
-
-      if (id && byId[id]) {
-        state.view = 'watch';
-        state.params = { id, season, ep: epNum };
-        render();
-        if (byId[id].type === 'series') hydrateSeriesSeasons(byId[id]);
-        return;
-      }
-    }
-    render();
-  }
-
-  handleInitialHash();
-  resetHeroTimer();
+  render();
   loadHPStreamTMDB();
 })();
