@@ -1410,6 +1410,45 @@
         colTitle.textContent = active.title;
         colLink.dataset.id = active.id;
       }
+
+      // Draw curved 3D perspective wire aligned precisely with the hanging clips
+      const wirePath = document.getElementById('sh-collection-wire-path');
+      const wireShadow = document.getElementById('sh-collection-wire-shadow');
+      const stage = track.parentElement;
+      const sampleEl = alcoves[0];
+      if (wirePath && stage && sampleEl) {
+        const sceneRect = stage.parentElement ? stage.parentElement.getBoundingClientRect() : stage.getBoundingClientRect();
+        const stageRect = stage.getBoundingClientRect();
+        const w = stageRect.width;
+        const h = stageRect.height;
+        const stageOffsetY = stageRect.top - sceneRect.top;
+        const cx = w * 0.5;
+        const topPct = window.innerWidth <= 760 ? 0.42 : 0.40;
+        const cy = stageOffsetY + h * topPct;
+        const tileH = sampleEl.offsetHeight || 340;
+        const persp = 1400;
+        // Local offset from element center to the top clip center
+        const localClipY = -tileH * 0.5 - 12;
+
+        // Subtle dynamic bounce on wire when tiles swing
+        const bounce = reduced ? 0 : rotundaAnim.sway * 0.35;
+        const pts = [];
+        const segs = 36;
+        for (let s = 0; s <= segs; s++) {
+          const d = -4.2 + (8.4 * s) / segs;
+          const ang = d * 26;
+          const rad = (ang * Math.PI) / 180;
+          const x = Math.sin(rad) * radius;
+          const z = (Math.cos(rad) - 1) * radius * 0.85;
+          const p = persp / (persp - z);
+          const sx = cx + x * p;
+          const sy = cy + (localClipY + bounce * Math.cos(rad)) * p;
+          pts.push(`${s === 0 ? 'M' : 'L'}${sx.toFixed(1)},${sy.toFixed(1)}`);
+        }
+        const dAttr = pts.join(' ');
+        wirePath.setAttribute('d', dAttr);
+        if (wireShadow) wireShadow.setAttribute('d', dAttr);
+      }
     }
 
     rotundaAnim.rafId = requestAnimationFrame(stepRotundaFrame);
@@ -1529,7 +1568,10 @@
       <section class="sh-gallery-scene" id="sh-gallery-scene" aria-label="${esc(meta.title)} Gallery">
         <div class="sh-gallery-ceiling" aria-hidden="true"></div>
         <div class="sh-gallery-wall" aria-hidden="true"></div>
-        <div class="sh-collection-wire"></div>
+        <svg class="sh-collection-wire-svg" id="sh-collection-wire-svg" aria-hidden="true">
+          <path class="sh-collection-wire-shadow" id="sh-collection-wire-shadow" d=""></path>
+          <path class="sh-collection-wire-path" id="sh-collection-wire-path" d=""></path>
+        </svg>
         <div class="sh-gallery-floor" aria-hidden="true"></div>
 
         <div class="sh-rotunda-stage">
@@ -2043,49 +2085,67 @@
     els.forEach(el => io.observe(el));
   }
 
+  let cleanupGalleryInteractions = null;
+
   function setupGalleryInteractions() {
+    if (cleanupGalleryInteractions) {
+      cleanupGalleryInteractions();
+      cleanupGalleryInteractions = null;
+    }
+
     const scene = document.getElementById('sh-gallery-scene');
     if (!scene) return;
     positionRotunda();
 
     let dragging = false;
+    let activePointerId = null;
     let startX = 0;
+    let lastX = 0;
     let moved = false;
 
-    scene.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button')) return;
+    const threshold = window.innerWidth <= 760 ? 28 : 36;
+
+    const onPointerDown = (e) => {
+      if (e.target.closest('button, a, input, form')) return;
       dragging = true;
+      activePointerId = e.pointerId;
       moved = false;
       startX = e.clientX;
-    });
+      lastX = e.clientX;
+      try { scene.setPointerCapture(e.pointerId); } catch {}
+    };
 
-    window.addEventListener('pointermove', (e) => {
+    const onPointerMove = (e) => {
       if (!dragging) return;
-      const dx = e.clientX - startX;
-      if (Math.abs(dx) > 36) {
-        moved = true;
-        const step = dx < 0 ? 1 : -1;
-        if (state.view === 'collection') state.collectionIdx += step;
-        else state.galleryIdx += step;
-        startX = e.clientX;
+      if (activePointerId !== null && e.pointerId !== activePointerId) return;
+      const dx = e.clientX - lastX;
+      if (Math.abs(e.clientX - startX) > 6) moved = true;
+      if (Math.abs(dx) >= threshold) {
+        const steps = Math.trunc(Math.abs(dx) / threshold);
+        const dir = dx < 0 ? 1 : -1;
+        if (state.view === 'collection') state.collectionIdx += dir * steps;
+        else state.galleryIdx += dir * steps;
+        lastX = e.clientX;
         positionRotunda();
       }
-    }, { passive: true });
+    };
 
-    window.addEventListener('pointerup', () => {
+    const onPointerEnd = (e) => {
+      if (activePointerId !== null && e.pointerId !== undefined && e.pointerId !== activePointerId) return;
       dragging = false;
-      setTimeout(() => { moved = false; }, 50);
-    }, { passive: true });
+      activePointerId = null;
+      setTimeout(() => { moved = false; }, 60);
+    };
 
-    scene.addEventListener('click', (e) => {
+    const onClickCapture = (e) => {
       if (moved) {
         e.stopPropagation();
         e.preventDefault();
       }
-    }, true);
+    };
 
     let wheelLock = 0;
-    scene.addEventListener('wheel', (e) => {
+    const onWheel = (e) => {
       e.preventDefault();
       const now = Date.now();
       if (now - wheelLock < 140) return;
@@ -2099,7 +2159,23 @@
         else state.galleryIdx -= 1;
       }
       positionRotunda();
-    }, { passive: false });
+    };
+
+    scene.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    window.addEventListener('pointerup', onPointerEnd, { passive: true });
+    window.addEventListener('pointercancel', onPointerEnd, { passive: true });
+    scene.addEventListener('click', onClickCapture, true);
+    scene.addEventListener('wheel', onWheel, { passive: false });
+
+    cleanupGalleryInteractions = () => {
+      scene.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerEnd);
+      window.removeEventListener('pointercancel', onPointerEnd);
+      scene.removeEventListener('click', onClickCapture, true);
+      scene.removeEventListener('wheel', onWheel);
+    };
   }
 
   /* ============================================================
